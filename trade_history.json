@@ -70056,20 +70056,28 @@
    },
    "entry_context": null,
    "grade": "A",
-   "status": "OPEN",
-   "outcome": "",
-   "closed": null,
-   "closed_ist": "",
-   "exit": null,
-   "R": null,
-   "pnl_inr": null,
-   "fees_usd": 0.005481035018,
-   "hold_h": null,
-   "best_R": 1.8260133091349056,
+   "status": "CLOSED",
+   "outcome": "SMART EXIT",
+   "closed": "2026-11-29T10:35:35+00:00",
+   "closed_ist": "29 Nov 2026, 04:05 PM IST",
+   "exit": 0.01676,
+   "R": 1.504,
+   "pnl_inr": 352.66,
+   "fees_usd": 0.01,
+   "hold_h": 29.5,
+   "best_R": 1.83,
    "worst_R": 0.0,
-   "exits": [],
-   "lesson": "",
-   "auto_feedback": "",
+   "exits": [
+    {
+     "ts": "2026-11-29T10:35:35+00:00",
+     "kind": "SMART EXIT",
+     "price": 0.01676,
+     "frac": 1.0,
+     "pnl_inr": 353.51
+    }
+   ],
+   "lesson": "Smart exit (move poora hone ke sanket (thakaan 75/100, +1.5R)): +1.5R par band kiya, taaki trade lamba na chale. Fixed rule se tulna review pack mein hoti hai.",
+   "auto_feedback": "\u2705 Achha trade: plan ke mutabik +1.5R. Best move +1.8R tak gayi, uska 82% pakda.",
    "user_rating": "",
    "user_note": "",
    "user_feedback_ist": "",
@@ -70080,6 +70088,18 @@
      "type": "OPENED",
      "price": 0.02566,
      "note": "qty 427.2046 WLFI, margin \u20b9340"
+    },
+    {
+     "time_ist": "29 Nov 2026, 04:05 PM IST",
+     "type": "SMART EXIT",
+     "price": 0.01676,
+     "note": "100% of position, P/L \u20b9354"
+    },
+    {
+     "time_ist": "29 Nov 2026, 04:05 PM IST",
+     "type": "CLOSED",
+     "price": 0.01676,
+     "note": "SMART EXIT"
     }
    ],
    "raw": {
@@ -70103,24 +70123,44 @@
     "qty_btc": 427.2046,
     "notional_usd": 10.96,
     "margin_inr": 339.74,
-    "margin_released": 0.0,
-    "rem_wallet": 1.0,
+    "margin_released": 339.74,
+    "rem_wallet": 0.0,
     "leverage": 3,
     "fx": 92.976116,
     "risk_inr": 234.49,
-    "fees_usd": 0.005481035018,
-    "realized_usd": 0.0,
+    "fees_usd": 0.01,
+    "realized_usd": 3.8021209399999996,
     "stage": 0,
-    "remaining": 1.0,
-    "mfe_R": 1.8260133091349056,
+    "remaining": 0,
+    "mfe_R": 1.83,
     "mae_R": 0.0,
-    "exits": [],
+    "exits": [
+     {
+      "ts": "2026-11-29T10:35:35+00:00",
+      "kind": "SMART EXIT",
+      "price": 0.01676,
+      "frac": 1.0,
+      "pnl_inr": 353.51
+     }
+    ],
     "events": [
      {
       "ts": "2026-11-28T05:04:08+00:00",
       "type": "OPENED",
       "price": 0.02566,
       "note": "qty 427.2046 WLFI, margin \u20b9340"
+     },
+     {
+      "ts": "2026-11-29T10:35:35+00:00",
+      "type": "SMART EXIT",
+      "price": 0.01676,
+      "note": "100% of position, P/L \u20b9354"
+     },
+     {
+      "ts": "2026-11-29T10:35:35+00:00",
+      "type": "CLOSED",
+      "price": 0.01676,
+      "note": "SMART EXIT"
      }
     ],
     "created": "2026-11-28T05:04:08+00:00",
@@ -70154,7 +70194,7 @@
     "grade": "A",
     "why": "Bade (4H) chart pe WLFI ka trend neeche hai (taakat 0.57, kam se kam 0.30 chahiye thi). Us trend ke beech bhaav thoda upar chadha (2.3 ATR ki halchal) aur ab trend ki taraf palat raha hai (pichli 1H candle trend ke saath band hui). Isliye trend ke saath SELL liya. Stop-loss 3.0\u00d7ATR door rakha taaki chhoti uthal-puthal se na toote, target risk ka 4.0 guna. Backtest mein har 3 mein ~2 trade harte hain, isliye loss normal hai.",
     "capped": false,
-    "last_px": 0.0169,
+    "last_px": 0.01676,
     "path": {
      "1h": {
       "mfe": 1.67,
@@ -70183,11 +70223,11 @@
      }
     },
     "mgmt": {
-     "status": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
-     "stage": "PROFIT DEVELOPING",
-     "uR": 1.48,
+     "status": "\ud83d\udfe0 PROFIT-BOOKING ZONE",
+     "stage": "PROFIT BOOKING",
+     "uR": 1.51,
      "mfe_R": 1.83,
-     "exhaustion": 45,
+     "exhaustion": 75,
      "reversal_flags": {
       "structure_break": false,
       "momentum_negative": false,
@@ -70198,15 +70238,35 @@
       "Volume kam ho raha hai (normal ka 0.7 guna)",
       "Pichli candle mein upar (trend ki taraf) se rejection wick hai: bhaav wahan tik nahi paya"
      ],
-     "stop_advice": "Stop breakeven ($0.02566) par le jaana soch sakte ho",
+     "stop_advice": "Stop tight karo: ATR trail $0.01983",
      "suggested_sl": 0.0,
-     "hold_vs_book": "Hold: target 2.5R door, stop tak 1.5R (R/R 1.7). Abhi book karo to +1.5R pakka.",
+     "hold_vs_book": "Hold: target 2.5R door, stop tak 0.5R (R/R 4.8). Abhi book karo to +1.5R pakka.",
      "next_zone": 0.0,
      "momentum_atr": 0.24,
      "volume_ratio": 0.7
     },
-    "mstatus": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
-    "mts": "2026-11-29T09:50:30+00:00"
+    "mstatus": "\ud83d\udfe0 PROFIT-BOOKING ZONE",
+    "mts": "2026-11-29T10:35:35+00:00",
+    "smart_reason": "move poora hone ke sanket (thakaan 75/100, +1.5R)",
+    "closed": "2026-11-29T10:35:35+00:00",
+    "outcome": "SMART EXIT",
+    "exit": 0.01676,
+    "R": 1.504,
+    "pnl_inr": 352.66,
+    "net_usd": 3.79,
+    "gross_usd": 3.8,
+    "hold_h": 29.5,
+    "lesson": "Smart exit (move poora hone ke sanket (thakaan 75/100, +1.5R)): +1.5R par band kiya, taaki trade lamba na chale. Fixed rule se tulna review pack mein hoti hai.",
+    "feedback": {
+     "auto": {
+      "result": "WIN",
+      "verdict": "\u2705 Achha trade: plan ke mutabik +1.5R. Best move +1.8R tak gayi, uska 82% pakda.",
+      "plan_followed": true,
+      "best_R": 1.83,
+      "worst_R": 0.0
+     },
+     "user": null
+    }
    }
   },
   "SB-NIGHT-LONG-20261128-001": {
@@ -71563,7 +71623,7 @@
    "pnl_inr": null,
    "fees_usd": 0.00526660365825,
    "hold_h": null,
-   "best_R": 0.3444034440344406,
+   "best_R": 0.7990159901599019,
    "worst_R": 0.5717097170971709,
    "exits": [],
    "lesson": "",
@@ -71610,7 +71670,7 @@
     "realized_usd": 0.0,
     "stage": 0,
     "remaining": 1.0,
-    "mfe_R": 0.3444034440344406,
+    "mfe_R": 0.7990159901599019,
     "mae_R": 0.5717097170971709,
     "exits": [],
     "events": [
@@ -71655,7 +71715,7 @@
     "grade": "B",
     "why": "Pichle 6 ghante bhaav ek tang box mein (1.4 ATR) ghoom raha tha. Ab 1H candle ne box ke neeche mazboot band di, volume normal ka 1.6 guna tha, aur bade (4H) trend ne iska virodh nahi kiya. Active samay mein breakout hone se follow-through ki sambhavna behtar hoti hai. Isliye SELL liya. Stop box ke doosri taraf, target 2.0R. Ye experimental hai: backtest se pehle isse sabit nahi maana jaata.",
     "capped": false,
-    "last_px": 0.000967,
+    "last_px": 0.000946,
     "path": {
      "1h": {
       "mfe": 0.1,
@@ -71685,9 +71745,9 @@
     },
     "mgmt": {
      "status": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
-     "stage": "ENTRY",
-     "uR": 0.26,
-     "mfe_R": 0.26,
+     "stage": "PROFIT DEVELOPING",
+     "uR": 0.41,
+     "mfe_R": 0.41,
      "exhaustion": 0,
      "reversal_flags": {
       "structure_break": false,
@@ -71700,7 +71760,7 @@
      ],
      "stop_advice": "Stop jaisa hai waisa rakho",
      "suggested_sl": 0.0,
-     "hold_vs_book": "Hold: target 1.7R door, stop tak 1.3R (R/R 1.4). Abhi book karo to +0.3R pakka.",
+     "hold_vs_book": "Hold: target 1.6R door, stop tak 1.4R (R/R 1.1). Abhi book karo to +0.4R pakka.",
      "next_zone": 0.0,
      "momentum_atr": 0.0,
      "volume_ratio": 1.53
@@ -71843,7 +71903,7 @@
     "grade": "A",
     "why": "Pichle 6 ghante bhaav ek tang box mein (1.8 ATR) ghoom raha tha. Ab 1H candle ne box ke upar mazboot band di, volume normal ka 2.3 guna tha, aur bade (4H) trend ne iska virodh nahi kiya. Active samay mein breakout hone se follow-through ki sambhavna behtar hoti hai. Isliye BUY liya. Stop box ke doosri taraf, target 2.0R. Ye experimental hai: backtest se pehle isse sabit nahi maana jaata.",
     "capped": false,
-    "last_px": 0.05481,
+    "last_px": 0.054922,
     "path": {
      "1h": {
       "mfe": 0.71,
@@ -71874,7 +71934,7 @@
     "mgmt": {
      "status": "\ud83d\udfe1 REVERSAL WATCH",
      "stage": "ENTRY",
-     "uR": 0.03,
+     "uR": 0.07,
      "mfe_R": 1.38,
      "exhaustion": 0,
      "reversal_flags": {
@@ -71885,11 +71945,11 @@
      "reasons": [
       "Momentum dheema pad raha hai (pichle 3 ghante -0.6 ATR)",
       "Volume theek hai (normal ka 1.9 guna)",
-      "Trade +1.4R tak gaya tha, ab 1.4R wapas de diya"
+      "Trade +1.4R tak gaya tha, ab 1.3R wapas de diya"
      ],
      "stop_advice": "Stop jaisa hai waisa rakho",
      "suggested_sl": 0.1,
-     "hold_vs_book": "Hold: target 2.0R door, stop tak 1.0R (R/R 1.9). Abhi book karo to +0.0R pakka.",
+     "hold_vs_book": "Hold: target 1.9R door, stop tak 1.1R (R/R 1.8). Abhi book karo to +0.1R pakka.",
      "next_zone": 0.1,
      "momentum_atr": -0.56,
      "volume_ratio": 1.92
@@ -71939,7 +71999,7 @@
    "pnl_inr": null,
    "fees_usd": 0.0087383950862,
    "hold_h": null,
-   "best_R": 0.29466470876162504,
+   "best_R": 0.7469407733724915,
    "worst_R": 0.6167400881057274,
    "exits": [],
    "lesson": "",
@@ -71986,7 +72046,7 @@
     "realized_usd": 0.0,
     "stage": 0,
     "remaining": 1.0,
-    "mfe_R": 0.29466470876162504,
+    "mfe_R": 0.7469407733724915,
     "mae_R": 0.6167400881057274,
     "exits": [],
     "events": [
@@ -72028,7 +72088,7 @@
     "grade": "A",
     "why": "Bade (4H) chart pe AKE ka trend neeche hai (taakat 0.48, kam se kam 0.30 chahiye thi). Us trend ke beech bhaav thoda upar chadha (2.7 ATR ki halchal) aur ab trend ki taraf palat raha hai (pichli 1H candle trend ke saath band hui). Isliye trend ke saath SELL liya. Stop-loss 3.0\u00d7ATR door rakha taaki chhoti uthal-puthal se na toote, target risk ka 4.0 guna. Backtest mein har 3 mein ~2 trade harte hain, isliye loss normal hai.",
     "capped": false,
-    "last_px": 0.000967,
+    "last_px": 0.000946,
     "path": {
      "1h": {
       "mfe": 0.09,
@@ -72053,9 +72113,9 @@
     },
     "mgmt": {
      "status": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
-     "stage": "ENTRY",
-     "uR": 0.21,
-     "mfe_R": 0.21,
+     "stage": "PROFIT DEVELOPING",
+     "uR": 0.36,
+     "mfe_R": 0.36,
      "exhaustion": 0,
      "reversal_flags": {
       "structure_break": false,
@@ -72068,7 +72128,7 @@
      ],
      "stop_advice": "Stop jaisa hai waisa rakho",
      "suggested_sl": 0.0,
-     "hold_vs_book": "Hold: target 3.8R door, stop tak 1.2R (R/R 3.1). Abhi book karo to +0.2R pakka.",
+     "hold_vs_book": "Hold: target 3.6R door, stop tak 1.4R (R/R 2.7). Abhi book karo to +0.4R pakka.",
      "next_zone": 0.0,
      "momentum_atr": 0.0,
      "volume_ratio": 1.53
@@ -72207,7 +72267,7 @@
     "grade": "B",
     "why": "Bade (4H) chart pe TRX ka trend neeche hai (taakat 0.35, kam se kam 0.30 chahiye thi). Us trend ke beech bhaav thoda upar chadha (2.9 ATR ki halchal) aur ab trend ki taraf palat raha hai (pichli 1H candle trend ke saath band hui). Isliye trend ke saath SELL liya. Stop-loss 3.0\u00d7ATR door rakha taaki chhoti uthal-puthal se na toote, target risk ka 4.0 guna. Backtest mein har 3 mein ~2 trade harte hain, isliye loss normal hai.",
     "capped": false,
-    "last_px": 0.29863,
+    "last_px": 0.29876,
     "path": {
      "1h": {
       "mfe": 0.59,
@@ -72223,8 +72283,8 @@
     "mgmt": {
      "status": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
      "stage": "PROFIT DEVELOPING",
-     "uR": 0.85,
-     "mfe_R": 0.85,
+     "uR": 0.78,
+     "mfe_R": 0.82,
      "exhaustion": 0,
      "reversal_flags": {
       "structure_break": false,
@@ -72237,7 +72297,7 @@
      ],
      "stop_advice": "Stop jaisa hai waisa rakho",
      "suggested_sl": 0.3,
-     "hold_vs_book": "Hold: target 3.1R door, stop tak 1.9R (R/R 1.7). Abhi book karo to +0.9R pakka.",
+     "hold_vs_book": "Hold: target 3.2R door, stop tak 1.8R (R/R 1.8). Abhi book karo to +0.8R pakka.",
      "next_zone": 0.3,
      "momentum_atr": 2.43,
      "volume_ratio": 0.73
@@ -72245,7 +72305,139 @@
     "mstatus": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
     "mts": "2026-11-29T08:05:12+00:00"
    }
+  },
+  "TP-WLFI-SHORT-20261129-002": {
+   "id": "TP-WLFI-SHORT-20261129-002",
+   "source": "PAPER",
+   "sym": "WLFI",
+   "strategy": "trend_pullback",
+   "label": "Trend Pullback \u00b7 WLFI",
+   "side": "SHORT",
+   "opened": "2026-11-29T10:35:35+00:00",
+   "opened_ist": "29 Nov 2026, 04:05 PM IST",
+   "entry": 0.0169,
+   "stop": 0.02059642857142857,
+   "targets": [
+    0.0021142857142857074
+   ],
+   "qty_btc": 692.6374,
+   "margin_inr": 362.66,
+   "leverage": 3,
+   "risk_inr": 237.96,
+   "why": "Bade (4H) chart pe WLFI ka trend neeche hai (taakat 0.73, kam se kam 0.30 chahiye thi). Us trend ke beech bhaav thoda upar chadha (1.6 ATR ki halchal) aur ab trend ki taraf palat raha hai (pichli 1H candle trend ke saath band hui). Isliye trend ke saath SELL liya. Stop-loss 3.0\u00d7ATR door rakha taaki chhoti uthal-puthal se na toote, target risk ka 4.0 guna. Backtest mein har 3 mein ~2 trade harte hain, isliye loss normal hai.",
+   "context": {
+    "er4": 0.73,
+    "atr_pct": 7.291,
+    "depth": 1.64,
+    "hour": 9,
+    "wd": 6,
+    "side_n": -1,
+    "side": "SHORT",
+    "funding": 0.0,
+    "regime": null
+   },
+   "entry_context": null,
+   "grade": "A",
+   "status": "OPEN",
+   "outcome": "",
+   "closed": null,
+   "closed_ist": "",
+   "exit": null,
+   "R": null,
+   "pnl_inr": null,
+   "fees_usd": 0.0058527860299999995,
+   "hold_h": null,
+   "best_R": 0.0,
+   "worst_R": 0.0,
+   "exits": [],
+   "lesson": "",
+   "auto_feedback": "",
+   "user_rating": "",
+   "user_note": "",
+   "user_feedback_ist": "",
+   "user_exit": null,
+   "timeline": [
+    {
+     "time_ist": "29 Nov 2026, 04:05 PM IST",
+     "type": "OPENED",
+     "price": 0.0169,
+     "note": "qty 692.6374 WLFI, margin \u20b9363"
+    }
+   ],
+   "raw": {
+    "id": "TP-WLFI-SHORT-20261129-002",
+    "strategy": "trend_pullback",
+    "sym": "WLFI",
+    "key": "trend_pullback@WLFI",
+    "label": "Trend Pullback \u00b7 WLFI",
+    "side": -1,
+    "entry": 0.0169,
+    "sl0": 0.02059642857142857,
+    "sl": 0.02059642857142857,
+    "risk": 0.0036964285714285727,
+    "mode": "fixed",
+    "tp": 0.0021142857142857074,
+    "t1": null,
+    "t2": null,
+    "t3": null,
+    "partial": 0.5,
+    "qty": 692.6374,
+    "qty_btc": 692.6374,
+    "notional_usd": 11.71,
+    "margin_inr": 362.66,
+    "margin_released": 0.0,
+    "rem_wallet": 1.0,
+    "leverage": 3,
+    "fx": 92.944558,
+    "risk_inr": 237.96,
+    "fees_usd": 0.0058527860299999995,
+    "realized_usd": 0.0,
+    "stage": 0,
+    "remaining": 1.0,
+    "mfe_R": 0.0,
+    "mae_R": 0.0,
+    "exits": [],
+    "events": [
+     {
+      "ts": "2026-11-29T10:35:35+00:00",
+      "type": "OPENED",
+      "price": 0.0169,
+      "note": "qty 692.6374 WLFI, margin \u20b9363"
+     }
+    ],
+    "created": "2026-11-29T10:35:35+00:00",
+    "last_ts": 1795948200000.0,
+    "expiry_h": 120,
+    "cfg": {
+     "enabled": true,
+     "label": "Trend Pullback",
+     "risk_pct": 0.5,
+     "long_risk_mult": 0.5,
+     "stop_atr": 3.0,
+     "target_r": 4.0,
+     "expiry_hours": 120,
+     "cooldown_hours": 24,
+     "leverage": 3,
+     "fee_per_side": 0.0005
+    },
+    "ctx": {
+     "er4": 0.73,
+     "atr_pct": 7.291,
+     "depth": 1.64,
+     "hour": 9,
+     "wd": 6,
+     "side_n": -1,
+     "side": "SHORT",
+     "funding": 0.0,
+     "regime": null
+    },
+    "entry_ctx": null,
+    "confirm_lvl": null,
+    "grade": "A",
+    "why": "Bade (4H) chart pe WLFI ka trend neeche hai (taakat 0.73, kam se kam 0.30 chahiye thi). Us trend ke beech bhaav thoda upar chadha (1.6 ATR ki halchal) aur ab trend ki taraf palat raha hai (pichli 1H candle trend ke saath band hui). Isliye trend ke saath SELL liya. Stop-loss 3.0\u00d7ATR door rakha taaki chhoti uthal-puthal se na toote, target risk ka 4.0 guna. Backtest mein har 3 mein ~2 trade harte hain, isliye loss normal hai.",
+    "capped": false
+   }
   }
  },
- "updated": "2026-11-29T10:31:00+00:00"
+ "updated": "2026-11-29T10:36:03+00:00"
 }
