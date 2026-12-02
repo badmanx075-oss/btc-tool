@@ -5,24 +5,27 @@ Optional (only if YOU add them to the Streamlit Cloud secrets): TG_TOKEN + TG_CH
 import os, json, time, threading, tempfile, datetime as dt
 import requests
 
-USERS = ("A", "V")
+USERS = ("A", "V", "X")                                         # X = a third person / guest. A user only exists if a password for that name is set in the secrets
 FILE = os.path.join(tempfile.gettempdir(), "btc_tool_chat.json")
 KEEP = 500
 _LOCK = threading.Lock()
-_SEEN = {}                                                       # user -> last heartbeat (epoch s)
 
 
 def _load():
-    try: return json.load(open(FILE))[-KEEP:]
-    except Exception: return []
+    try:
+        d = json.load(open(FILE))
+        if isinstance(d, list): return d[-KEEP:], {}                 # older file format: messages only
+        return d.get("msgs", [])[-KEEP:], {k: float(v) for k, v in d.get("seen", {}).items()}
+    except Exception: return [], {}
 
 
-_MSGS = _load()
+_MSGS, _SEEN = _load()                                           # _SEEN: user -> last heartbeat (epoch s), also kept across restarts for "last seen"
+_SAVED = [0.0]
 
 
 def _save():
     try:
-        tmp = FILE + ".tmp"; json.dump(_MSGS[-KEEP:], open(tmp, "w")); os.replace(tmp, FILE)
+        tmp = FILE + ".tmp"; json.dump(dict(msgs=_MSGS[-KEEP:], seen=_SEEN), open(tmp, "w")); os.replace(tmp, FILE); _SAVED[0] = time.time()
     except Exception: pass
 
 
@@ -49,7 +52,19 @@ def recent(n=100):
 
 
 def heartbeat(user):
-    if user in USERS: _SEEN[user] = time.time()
+    if user in USERS:
+        _SEEN[user] = time.time()
+        if time.time() - _SAVED[0] > 20:
+            with _LOCK: _save()
+
+
+def last_seen_text(user):
+    t = _SEEN.get(user)
+    if not t: return "abhi tak nahi aaya"
+    s = time.time() - t
+    if s <= 15: return "online"
+    ago = f"{int(s // 60)} min pehle" if s < 3600 else f"{int(s // 3600)} ghante pehle" if s < 86400 else f"{int(s // 86400)} din pehle"
+    return f"last seen {_ist(t)} IST ({ago})"
 
 
 def online(user, within=15): return time.time() - _SEEN.get(user, 0) <= within
@@ -78,6 +93,47 @@ def check(user, typed, pin):
     return False, "Galat password."
 
 
+NOTIFY_BTN = """<div style="font-family:sans-serif"><button id=b style="padding:6px 12px;border-radius:8px;border:1px solid #888;background:transparent;color:inherit;cursor:pointer">🔔 Browser notification chalu karo</button> <span id=s style="font-size:12px;opacity:.7"></span></div>
+<script>(function(){var T;try{T=window.top.Notification?window.top:window.parent}catch(e){T=window.parent}var N=T.Notification,b=document.getElementById('b'),s=document.getElementById('s');
+if(!N){b.style.display='none';s.textContent='Is browser me notification support nahi.';return}
+function u(){if(N.permission==='granted'){b.style.display='none';s.textContent='🔔 Notification chalu hai'}else if(N.permission==='denied'){b.style.display='none';s.textContent='Notification browser me block hai (site settings se allow karo)'}}
+u();b.onclick=function(){N.requestPermission().then(u)}})();</script>"""
+
+NOTIFY_JS = """<script>(function(){
+var ME=%ME%, MSGS=%MSGS%, NONCE=%NONCE%;   /* NONCE changes every run, so the browser re-runs this script and the badge clears within ~3 s of opening the chat tab */
+try{
+ var P=window.parent, D=P.document, TOP=null; try{ if(window.top.document) TOP=window.top }catch(e){}
+ var W=TOP||P, key='btcchat_seen_'+ME, nkey='btcchat_notified_'+ME;
+ var base=(P.__btcBaseTitle=P.__btcBaseTitle||W.document.title.replace(/^\\(\\d+\\) .*? - /,''));
+ var seen=parseFloat(W.sessionStorage.getItem(key)||'0'), noted=parseFloat(W.sessionStorage.getItem(nkey)||'0');
+ var tabs=[].slice.call(D.querySelectorAll('[role="tab"]')).filter(function(t){return t.textContent.indexOf('Chat')>=0});
+ var sel=tabs.length&&tabs[0].getAttribute('aria-selected')==='true';
+ var active=(D.visibilityState==='visible')&&D.hasFocus()&&sel;
+ var latest=MSGS.length?MSGS[MSGS.length-1].ts:0;
+ if(!W.sessionStorage.getItem(key)) {W.sessionStorage.setItem(key,String(latest)); seen=latest; noted=latest;}   // first visit: do not announce old history
+ if(active){W.sessionStorage.setItem(key,String(latest)); seen=latest}
+ var unread=MSGS.filter(function(m){return m.ts>seen}), n=unread.length;
+ tabs.forEach(function(t){var tx=t.textContent.replace(/ \\(\\d+\\)$/,'').replace(/ 🔴$/,''); var want=n?tx+' 🔴':tx; if(t.__lab!==want){t.__lab=want; var p=t.querySelector('p')||t; p.textContent=want}});
+ try{W.document.title=n?('('+n+') 💬 Naya message - '+base):base}catch(e){}
+ if(n&&latest>noted&&W.Notification&&W.Notification.permission==='granted'){
+   W.sessionStorage.setItem(nkey,String(latest)); var m=unread[unread.length-1];
+   var x=new W.Notification('💬 '+m.u+' ka message',{body:m.t.slice(0,120),tag:'btcchat'}); x.onclick=function(){try{W.focus();x.close()}catch(e){}};
+ }
+}catch(e){try{console.warn('btcchat',String(e))}catch(_){}}
+})();</script>"""
+
+
+def notify_button(st):
+    import streamlit.components.v1 as components
+    components.html(NOTIFY_BTN, height=44)
+
+
+def notify_js(st, me, others_msgs):
+    """Browser-side only: tab title '(N) 💬 Naya message', a red dot on the Chat tab and (if allowed) a desktop/phone notification while this dashboard is open in another tab/app."""
+    import streamlit.components.v1 as components
+    components.html(NOTIFY_JS.replace("%ME%", json.dumps(me)).replace("%NONCE%", str(int(time.time() * 1000))).replace("%MSGS%", json.dumps([dict(u=m["u"], t=m["t"], ts=m["ts"]) for m in others_msgs[-30:]])), height=0)
+
+
 def render(st):
     st.subheader("👥 Chat: A aur V")
     P = pins(st)
@@ -85,27 +141,30 @@ def render(st):
         st.warning("🔒 Chat abhi band hai kyunki password set nahi hai.\n\nStreamlit Cloud → App → Settings → Secrets me ye likho aur Save karo:\n\n`CHAT_PIN_A = \"A-ka-password\"`\n\n`CHAT_PIN_V = \"V-ka-password\"`\n\n(Dono ka ek hi chahiye to sirf `CHAT_PIN = \"...\"`.) Password code ya GitHub me mat likhna.")
         return
     me = st.session_state.get("chat_user")
-    if me not in USERS:                                          # ---- login screen (shown every time the tab is opened in a new session)
+    avail = [u for u in USERS if P.get(u)]
+    if me not in avail:                                          # ---- login screen (shown every time the tab is opened in a new session)
         st.info("🔐 Chat secure hai. Naam chuno aur password daalo.")
         with st.form("chat_login"):
-            u = st.radio("Tum kaun ho?", USERS, horizontal=True); pw = st.text_input("Password", type="password"); ok = st.form_submit_button("Login")
+            u = st.radio("Tum kaun ho?", avail, horizontal=True); pw = st.text_input("Password", type="password"); ok = st.form_submit_button("Login")
         if ok:
             good, msg = check(u, pw, P.get(u, ""))
             if good: st.session_state["chat_user"] = u; st.rerun()
             else: st.error(msg)
         return
+    notify_button(st)
     c1, c2 = st.columns([5, 1]); c1.success(f"Login: **{me}**")
     if c2.button("Logout", key="chat_logout"): st.session_state.pop("chat_user", None); st.rerun()
     tg = (_secret(st, "TG_TOKEN"), _secret(st, "TG_CHAT_ID"))
-    other = USERS[1] if me == USERS[0] else USERS[0]
+    others = [u for u in USERS if u != me and P.get(u)]
     st.caption("Dono apne-apne device par yehi dashboard kholo aur login karo. Naye message ~3 second me dikhte hain." + (" Har message Telegram par bhi jata hai." if tg[0] and tg[1] else ""))
 
     def feed():
         heartbeat(me)
-        st.caption(("🟢" if online(other) else "⚪") + f" {other} " + ("online" if online(other) else "abhi nahi dikha"))
+        st.caption("  ·  ".join(("🟢" if online(o) else "⚪") + f" **{o}** {last_seen_text(o)}" for o in others) or "Dusra koi user abhi set nahi hai.")
         box = st.container(height=420)
         ms = recent(100)
         if not ms: box.info("Abhi koi message nahi. Pehla message tum likho.")
+        notify_js(st, me, [m for m in ms if m["u"] != me])
         for m in ms:
             with box.chat_message("user" if m["u"] == me else "assistant", avatar="🧑" if m["u"] == me else "👤"):
                 st.markdown(f"**{m['u']}** · {_ist(m['ts'])}\n\n{m['t']}")

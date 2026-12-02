@@ -251,11 +251,11 @@ Har (strategy, LONG/SHORT) bucket apne hi live results se khud band/chalu hota h
 - Shadow plain stop/target par chalte hain (smart exit nahi), isliye ye sirf mota andaza hai. Koi data delete nahi hota. Review pack me `auto_gate` status aata hai.
 - Pehle se maujooda data par: Trend Pullback LONG (last 20: -0.22R, z -2.1) turant band hoga.
 
-## Update: A & V chat (26 Nov 2026)
-Dashboard me naya tab **👥 Chat**, password se secure. Tab kholte hi naam (A/V) + password maangta hai; bina login ke koi message na padh sakta hai na likh sakta hai.
-- **Password set karna zaroori hai** (code/GitHub me kabhi mat likhna, repo public hai): Streamlit Cloud → App → Settings → Secrets me likho:
-  `CHAT_PIN_A = "A-ka-password"` aur `CHAT_PIN_V = "V-ka-password"` (ya dono ke liye ek: `CHAT_PIN = "..."`). Save karo. Jab tak ye set nahi, chat band rehti hai.
-- 5 galat try par 5 minute ka lock. Logout button hai. Har naya browser/session me phir se login.
-- Naye message ~3 second me dikhte hain, dusra online hai ya nahi ye bhi dikhta hai.
-- Optional: `TG_TOKEN` + `TG_CHAT_ID` (bot wali same values) secrets me daalo to har message Telegram par bhi jayega (notification + permanent copy).
-- Limit: Streamlit Cloud app ko sula de ya redeploy kare to purani history ud sakti hai.
+## Update: A, V & X chat (26 Nov 2026, last seen + notification 29 Nov)
+Dashboard me **👥 Chat** tab, password se secure. Naam chuno (A, V ya X) + password.
+- **Password** (code/GitHub me kabhi mat likhna, repo public hai): Streamlit Cloud → App → Settings → Secrets:
+  `CHAT_PIN_A = "..."`, `CHAT_PIN_V = "..."`, `CHAT_PIN_X = "..."` (ya sabke liye ek: `CHAT_PIN = "..."`). **Jis naam ka password set nahi, wo naam login me dikhta hi nahi** (X chahiye to CHAT_PIN_X zaroor daalo). Jab tak koi password set nahi, chat band rehti hai.
+- 5 galat try par 5 minute ka lock; Logout button; har naye browser me phir login.
+- **Last seen:** har user ke aage 🟢 online ya "last seen 10:42 IST (5 min pehle)". Restart ke baad bhi yaad rehta hai.
+- **Notification (dashboard kisi browser tab me khula ho tab hi):** naya message aane par (1) browser tab ka title "(1) 💬 Naya message - BTC Tool" ho jata hai, (2) Chat tab ke aage 🔴 aa jata hai, (3) "🔔 Browser notification chalu karo" button dabane par (ek baar allow karna hota hai) desktop/phone notification bhi aata hai; click karke dashboard par aa jao. Chat tab kholne par ~3 second me sab saaf.
+- **Limit:** dashboard tab band ho ya browser band ho to notification nahi aayega (iske liye Telegram chahiye: `TG_TOKEN` + `TG_CHAT_ID` secrets me daalo, har message Telegram par bhi jayega). Streamlit Cloud app ko sula de ya redeploy kare to history ud sakti hai.
