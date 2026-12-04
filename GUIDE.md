@@ -259,3 +259,8 @@ Dashboard me **👥 Chat** tab, password se secure. Naam chuno (A, V ya X) + pas
 - **Last seen:** har user ke aage 🟢 online ya "last seen 10:42 IST (5 min pehle)". Restart ke baad bhi yaad rehta hai.
 - **Notification (dashboard kisi browser tab me khula ho tab hi):** naya message aane par (1) browser tab ka title "(1) 💬 Naya message - BTC Tool" ho jata hai, (2) Chat tab ke aage 🔴 aa jata hai, (3) "🔔 Browser notification chalu karo" button dabane par (ek baar allow karna hota hai) desktop/phone notification bhi aata hai; click karke dashboard par aa jao. Chat tab kholne par ~3 second me sab saaf.
 - **Limit:** dashboard tab band ho ya browser band ho to notification nahi aayega (iske liye Telegram chahiye: `TG_TOKEN` + `TG_CHAT_ID` secrets me daalo, har message Telegram par bhi jayega). Streamlit Cloud app ko sula de ya redeploy kare to history ud sakti hai.
+
+## Update: Auto-gate reopen ab zyada sakht (4 Dec 2026)
+- Pehle reopen 10 shadow signals ke avg +0.15R par ho jata tha. Shadow me ek 4R winner se avg bahut hil jata hai, isliye Trend Pullback LONG 1 Dec ko kismat se dobara chalu hua aur live me 12 trades -0.27R (-₹385) raha.
+- Ab reopen ke liye: kam se kam 20 shadows, avg ≥ +0.15R **aur z ≥ 1.5**, aur band hue 72 ghante guzar chuke ho. Reopen ke baad probation: sirf **10 live trades** ke baad dobara judge hota hai (pehle 20).
+- config.json `auto_gate`: reopen_shadows 20, reopen_z 1.5, cooldown_hours 72, probation_trades 10.
