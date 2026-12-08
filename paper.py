@@ -310,7 +310,8 @@ def run(S, send, now, scan=None):
         if "R" not in sh and "mode" in sh:
             h_ = h15_of(sh.get("sym", "BTC"))
             if h_ is not None: shadow_step(sh, h_, now, fee)
-    del P["shadow"][:-100]
+    keep = {id(x) for x in [x for x in P["shadow"] if "R" in x][-100:] + [x for x in P["shadow"] if "R" not in x][-300:]}      # never drop an UNFINISHED shadow early (slow 4R winners would vanish and bias the auto-gate re-open decision)
+    P["shadow"][:] = [x for x in P["shadow"] if id(x) in keep]
     for m in learn.check_filters(P): send(m)
     for name, t in list(P["pos"].items()):
         fd = feed(t) if t else None

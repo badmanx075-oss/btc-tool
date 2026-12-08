@@ -264,3 +264,6 @@ Dashboard me **👥 Chat** tab, password se secure. Naam chuno (A, V ya X) + pas
 - Pehle reopen 10 shadow signals ke avg +0.15R par ho jata tha. Shadow me ek 4R winner se avg bahut hil jata hai, isliye Trend Pullback LONG 1 Dec ko kismat se dobara chalu hua aur live me 12 trades -0.27R (-₹385) raha.
 - Ab reopen ke liye: kam se kam 20 shadows, avg ≥ +0.15R **aur z ≥ 1.5**, aur band hue 72 ghante guzar chuke ho. Reopen ke baad probation: sirf **10 live trades** ke baad dobara judge hota hai (pehle 20).
 - config.json `auto_gate`: reopen_shadows 20, reopen_z 1.5, cooldown_hours 72, probation_trades 10.
+
+## Update: shadow list bug fix (8 Dec 2026)
+Shadow list 100 par kat jati thi aur auto-gate ke shadows se bhar gayi (near-miss/filter shadows ke liye jagah nahi bachi). Slow resolve hone wale (4R winner wale) unfinished shadows nikal jate the, sirf jaldi stop hone wale bachte the, isliye Trend Pullback SHORT ka shadow avg -1.02R (7 signals) jhoothi tarah kharab dikh raha tha. Ab: aakhri 100 finished + saare unfinished (max 300) rakhte hain. Purane evict ho chuke shadows wapas nahi aayenge, nayi list saaf banegi.
