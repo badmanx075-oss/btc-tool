@@ -31,9 +31,12 @@ def update(P, C, now, send):
         for k in (1, -1):
             b = bucket(name, k); g = G.setdefault(b, dict(open=True, since="", recent=[], history=[]))
             # shadows of this bucket that finished (only exist while it was closed)
+            if g.get("v") != 2: g["recent"] = []; g["v"] = 2                  # one-time reset: the old window was biased toward quick stop-outs
             seen = {r[0] for r in g["recent"]}
-            for s in P.get("shadow", []):
-                if s.get("gate") == b and "R" in s and s.get("id") not in seen: g["recent"].append([s["id"], float(s["R"])]); seen.add(s["id"])
+            for s in P.get("shadow", []):                             # creation order; stop at the first unfinished shadow, so slow 4R winners are never skipped in favour of quick losers
+                if s.get("gate") != b: continue
+                if "R" not in s: break
+                if s.get("id") not in seen: g["recent"].append([s["id"], float(s["R"])]); seen.add(s["id"])
             g["recent"] = g["recent"][-30:]
             if g["open"]:
                 live = [t["R"] for t in P.get("closed", []) if t.get("strategy") == name and t.get("side") == k and t.get("R") is not None and (t.get("closed") or "") > g["since"]]

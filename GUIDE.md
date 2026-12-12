@@ -267,3 +267,6 @@ Dashboard me **👥 Chat** tab, password se secure. Naam chuno (A, V ya X) + pas
 
 ## Update: shadow list bug fix (8 Dec 2026)
 Shadow list 100 par kat jati thi aur auto-gate ke shadows se bhar gayi (near-miss/filter shadows ke liye jagah nahi bachi). Slow resolve hone wale (4R winner wale) unfinished shadows nikal jate the, sirf jaldi stop hone wale bachte the, isliye Trend Pullback SHORT ka shadow avg -1.02R (7 signals) jhoothi tarah kharab dikh raha tha. Ab: aakhri 100 finished + saare unfinished (max 300) rakhte hain. Purane evict ho chuke shadows wapas nahi aayenge, nayi list saaf banegi.
+
+## Update: gate shadow window bias fix (13 Dec 2026)
+Band bucket ke shadow results "jo pehle khatam hue" us order me ginte the, isliye jaldi stop hone wale (-1R) pehle aate aur der se 4R tak jane wale baad me. Window jhooth-moothe kharab dikhta tha. Ab shadows **banne ke order me** ginte hain aur pehle unfinished shadow par ruk jate hain (dheemi jeet kabhi skip nahi hoti). Purani biased window ek baar reset hoti hai.
