@@ -270,3 +270,8 @@ Shadow list 100 par kat jati thi aur auto-gate ke shadows se bhar gayi (near-mis
 
 ## Update: gate shadow window bias fix (13 Dec 2026)
 Band bucket ke shadow results "jo pehle khatam hue" us order me ginte the, isliye jaldi stop hone wale (-1R) pehle aate aur der se 4R tak jane wale baad me. Window jhooth-moothe kharab dikhta tha. Ab shadows **banne ke order me** ginte hain aur pehle unfinished shadow par ruk jate hain (dheemi jeet kabhi skip nahi hoti). Purani biased window ek baar reset hoti hai.
+
+## Update: V14 daily strategies backtest (13 Dec 2026)
+7 naye strategy families (Donchian breakout, time-series momentum, cross-sectional momentum, short-term reversal, RSI2 mean reversion, Bollinger squeeze, EMA trend cross), ~20 coins, daily data, fees+slippage ke saath. Sirf BACKTEST hai, live me kuch nahi lagta.
+- Chalane ke liye: Actions → **research_v14** → Run workflow (10-20 minute). Khatam hone par repo me `backtest_v14_summary.txt` (chhota, wahi bhejo) aur `backtest_v14_results.json` aate hain.
+- PROMISING tabhi jab test hisse me Sharpe ≥ 0.8, market-beta hata ke alpha t ≥ 2.0 aur test ke dono aadhe hisse positive hon. Naye signal live paper me tabhi jayenge jab ye pass ho.
