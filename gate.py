@@ -13,6 +13,7 @@ def bucket(name, k): return f"{name}:{SIDE.get(k, k)}"
 
 def closed(P, C, name, k):
     g = (C.get("auto_gate") or {})
+    if name in (g.get("exclude") or []): return False
     return bool(g.get("enabled")) and (P.get("gate", {}).get(bucket(name, k), {}).get("open", True) is False)
 
 
@@ -27,7 +28,7 @@ def update(P, C, now, send):
     if not cfg.get("enabled"): return
     G = P.setdefault("gate", {}); iso = now.replace(microsecond=0).isoformat()
     names = {t.get("strategy") for t in P.get("closed", [])} | {s.get("strategy") for s in P.get("shadow", []) if s.get("gate")}
-    for name in sorted(n for n in names if n):
+    for name in sorted(n for n in names if n and n not in (cfg.get("exclude") or [])):      # daily strategies are excluded: their shadows cannot copy the close-based exits, so the gate would judge them unfairly
         for k in (1, -1):
             b = bucket(name, k); g = G.setdefault(b, dict(open=True, since="", recent=[], history=[]))
             # shadows of this bucket that finished (only exist while it was closed)

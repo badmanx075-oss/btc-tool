@@ -73,7 +73,7 @@ def review(t):
             f"Entry {f(t['entry'])} SL {f(t['sl0'])} T1 {f(t['t1'])} T2 {f(t['t2'])} T3 {f(t['t3'])}\n"
             f"MFE {f(t['mfe'])} MAE {f(t['mae'])} pts\nSystem outcome: {t['outcome'] or 'open'}\nUser: {t['user']}\n\nTimeline:\n{tl}")
 
-HELP = ("📖 COMMANDS\n/status  wallet + position + radar\n/wallet /ledger /trades  money, every rupee movement, trade list\n/ind  BTC/ETH/SOL ka indication\n/coins  har coin ka win rate alag-alag\n/perps  saare perpetuals me kaun BUY/SELL ke kareeb\n/report  total + strategy-wise + coin-wise win rate/profit\n/strategies  har strategy ka result alag\n/history [n]  last n trades (permanent record)\n/timeline ID  full story of one trade\n"
+HELP = ("📖 COMMANDS\n/status  wallet + position + radar\n/wallet /ledger /trades  money, every rupee movement, trade list\n/sw  har strategy ke wallet | /why [strategy]  kab aur kyu profit/loss | /regime  market ka nature\n/ind  BTC/ETH/SOL ka indication\n/coins  har coin ka win rate alag-alag\n/perps  saare perpetuals me kaun BUY/SELL ke kareeb\n/report  total + strategy-wise + coin-wise win rate/profit\n/strategies  har strategy ka result alag\n/history [n]  last n trades (permanent record)\n/timeline ID  full story of one trade\n"
         "/stats  win rate, avg R, drawdown, streaks (+ honest verdict)\n/today  today's summary\n/analysis  market analysis\n/active  open early-signal alerts\n/review ID  review an alert\n"
         "/note ID text  add your remark | /myexit ID price  your own exit\n/pause  stop NEW trades and alerts (open trades keep being managed) | /resume\n"
         "/config /set name value /notify name on|off  settings\n/lessons /approve N /revert N  what the tool learned\n/weekly  weekly report\n/ask sawaal  KOI BHI sawaal (upar/neeche, stop-loss kitna, analog AI engine) (ya seedha message bhejo) | /daily  kal kitna upar/neeche gaya | /daily 14, /daily stats, /daily csv  saved daily history\n/radar  good move aane wala hai? | /flow  aggressive buy/sell kahan | /levels  timeframe-wise support/resistance | /methods  saare tareeke ka vote | /timing  kis samay kitni move hoti hai | /export  review pack (file) to send to Claude | /readiness  kitna data bacha\n/settings  notification ON/OFF buttons | /deliveries  last sends\n/demo  test the pipeline\n/ping  is the bot alive\n/resetwallet confirm")
@@ -173,6 +173,9 @@ def handle_updates(timeout=0):
         elif c == "/active": send("\n".join(f"{i}: {t['signal']} {t['status']}" for i, t in S["trades"].items() if not t["outcome"]) or "No active old-style signals")
         elif c == "/review" and len(txt) > 1 and txt[1] in S["trades"]: send(review(S["trades"][txt[1]]))
         elif c == "/wallet": send(wallet.summary(S.get('paper') or {}))
+        elif c in ("/sw", "/wallets"): send(wallet.strategies_text(S.get("paper") or {}, config.load()))
+        elif c == "/why": send(__import__("explain").text(S.get("paper") or {}, config.load(), (txt[1] if len(txt) > 1 else None)))
+        elif c == "/regime": R_ = (S.get("paper") or {}).get("regime") or {}; send(("🌐 MARKET KA NATURE\n" + R_["text"] + "\n💡 " + R_["tip"]) if R_ else "Regime abhi bana nahi: agle scan par aayega.")
         elif c == "/ledger": send(paper.ledger_text(S.get("paper") or {}))
         elif c == "/trades": send(wallet.trades_text(S.get("paper") or {}))
         elif c == "/analysis": send(analysis.text(S.get("analysis")))

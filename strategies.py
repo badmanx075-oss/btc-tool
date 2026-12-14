@@ -121,4 +121,5 @@ def bb_rsi_vol(env, sc):
         return dict(side=k, entry=e, sl=e - k * risk, tp=e + k * sc.get("target_r", 1.5) * risk, confirm=e + k * 0.5 * a, risk=risk, mode="fixed", ctx=ctx, why=why)
     return None
 
-SIGNALS = {"trend_pullback": trend_pullback, "early_signal": early_signal, "session_breakout": session_breakout, "confluence": confluence, "analog_edge": analog_edge, "bb_rsi_vol": bb_rsi_vol}
+import daily as _daily
+SIGNALS = {"donchian_trend": _daily.donchian_trend, "rsi2_pullback": _daily.rsi2_pullback, "trend_pullback": trend_pullback, "early_signal": early_signal, "session_breakout": session_breakout, "confluence": confluence, "analog_edge": analog_edge, "bb_rsi_vol": bb_rsi_vol}

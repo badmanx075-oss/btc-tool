@@ -275,3 +275,17 @@ Band bucket ke shadow results "jo pehle khatam hue" us order me ginte the, isliy
 7 naye strategy families (Donchian breakout, time-series momentum, cross-sectional momentum, short-term reversal, RSI2 mean reversion, Bollinger squeeze, EMA trend cross), ~20 coins, daily data, fees+slippage ke saath. Sirf BACKTEST hai, live me kuch nahi lagta.
 - Chalane ke liye: Actions → **research_v14** → Run workflow (10-20 minute). Khatam hone par repo me `backtest_v14_summary.txt` (chhota, wahi bhejo) aur `backtest_v14_results.json` aate hain.
 - PROMISING tabhi jab test hisse me Sharpe ≥ 0.8, market-beta hata ke alpha t ≥ 2.0 aur test ke dono aadhe hisse positive hon. Naye signal live paper me tabhi jayenge jab ye pass ho.
+
+
+## Update 14 Dec: Strategy Wallets + Daily strategies + Market Regime + "Kab/Kyu" analysis
+
+**Upload (Add file -> Upload files, replace):** wallet.py, paper.py, daily.py, regime.py, explain.py, strategies.py, config.py, gate.py, review.py, worker.py, app.py. Naya code agle chained run (<=5.5h) se lagta hai; jaldi lagana ho to current run cancel karke "Run workflow".
+
+1. **Har strategy ka apna wallet** (start `wallet.per_strategy_start_inr` = 50,000). Aapne "$50000" likha tha par tool ka wallet ₹ me hai, isliye ₹50,000 rakha. Dollar jitna chahiye to config.json me `"wallet": {"per_strategy_start_inr": 4400000}` jaisa ek number badlo.
+   - Purane closed trades apni strategy ke wallet me BACKFILL hue (kuch delete nahi hua). Puraana shared wallet ka ledger "total ledger" ban gaya.
+   - Total (`P["wallet"]`) = sab wallets ka jod, isliye purane screens/commands chalte rahe.
+   - Daily loss limit ab har strategy ka apna (3% of uska wallet). Open positions ki limit bhi har strategy ki apni (5, daily ke liye 8).
+2. **Do daily strategies** (long-only, 20 coins, risk 0.2%): `donchian_trend` (20-din closing breakout, stop 10-din low jo roz upar khisakta hai) aur `rsi2_pullback` (RSI2<5, 200-din average ke upar, exit RSI2>60 / 10 din / 3xATR stop). V14 backtest me ye "pakki" nahi thi: ye forward-test hai. Backtest sirf close use karta tha, live me real stop hai, isliye thoda fark. Auto-gate inpe nahi lagta (config `auto_gate.exclude`), 10h stall smart-exit bhi nahi.
+3. **Market Regime** (`regime.py`): trend (up/down/sideways), volatility, breadth, har scan par. Home tab, digest aur har naye trade par tag. Sirf batata hai, trade rokta nahi.
+4. **Kab/kyu**: har trade band hone par Telegram me "Kab/kyu" line. Dashboard ka naya tab **💼 Strategy Wallets**: wallet table, equity curve, reason/regime/ghante/coin/exit ke hisaab se breakdown, best/worst 5 trades. Telegram: `/sw`, `/why [strategy]`, `/regime`.
+5. Regime ka breakdown sirf naye trades se banega (purane trades par tag nahi hai); baaki analysis purane trades par bhi chalta hai.
