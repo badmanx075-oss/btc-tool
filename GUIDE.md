@@ -289,3 +289,11 @@ Band bucket ke shadow results "jo pehle khatam hue" us order me ginte the, isliy
 3. **Market Regime** (`regime.py`): trend (up/down/sideways), volatility, breadth, har scan par. Home tab, digest aur har naye trade par tag. Sirf batata hai, trade rokta nahi.
 4. **Kab/kyu**: har trade band hone par Telegram me "Kab/kyu" line. Dashboard ka naya tab **💼 Strategy Wallets**: wallet table, equity curve, reason/regime/ghante/coin/exit ke hisaab se breakdown, best/worst 5 trades. Telegram: `/sw`, `/why [strategy]`, `/regime`.
 5. Regime ka breakdown sirf naye trades se banega (purane trades par tag nahi hai); baaki analysis purane trades par bhi chalta hai.
+
+
+## Update 15 Dec: wapas ONE shared wallet + regime fix
+- Extra per-strategy wallets (₹50,000 x 7) hata diye: ab phir ek hi wallet (start `wallet.start_inr` = 50,000). Equity wahi rahi (≈₹46.3k), trades aur ledger safe; purane alag wallets `paper.wallets_archive` me archive. Naya scan pehle cycle me khud collapse kar dega.
+- Strategy-wise hisaab ab bhi milta hai (closed trades se): dashboard tab **💼 Strategy Wallets** (naam wahi), Telegram `/sw`, `/why`.
+- Position limit pehle jaisi: global 5 (daily strategies ki apni alag limit 8, taaki slots na chheenein).
+- Regime: ab "DOWN" tab bhi dikhata hai jab >=70% coins girte hon + BTC 7 din me -2% se zyada + 50h average ke neeche (UP ka ulta).
+- Dobara per-strategy wallet chahiye to config `wallet.per_strategy_wallets: true`.

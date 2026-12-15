@@ -12,6 +12,10 @@ def _ema(c, n): return pd.Series(c).ewm(span=n, adjust=False).mean().values
 
 def classify(h1, coins=None):
     """h1: BTC 1H frame (needs c,h,l). coins: {sym: 1H frame} for breadth. Returns the regime dict."""
+    breadth_hint = None
+    try:
+        _n = [(f.c.values[-2] > f.c.values[-26]) for f in (coins or {}).values() if len(f) > 30]; breadth_hint = round(sum(_n) / len(_n) * 100) if len(_n) >= 8 else None
+    except Exception: pass
     c = h1.c.values.astype(float); i = len(c) - 2                               # last CLOSED candle
     cc = c[:i + 1]; px = float(cc[-1]); r24 = (px / cc[-25] - 1) * 100 if len(cc) > 25 else 0.0; r7 = (px / cc[-169] - 1) * 100 if len(cc) > 169 else r24
     er1, er4 = _er(cc, 24), _er(cc, 96); e50, e200 = float(_ema(cc, 50)[-1]), float(_ema(cc, 200)[-1]) if len(cc) >= 200 else float(_ema(cc, 50)[-1])
@@ -20,6 +24,8 @@ def classify(h1, coins=None):
     elif er4 >= 0.22 and dn_stack: trend = "DOWN"
     elif er4 >= 0.15 and r7 > 2 and px > e50: trend = "UP"
     elif er4 >= 0.15 and r7 < -2 and px < e50: trend = "DOWN"
+    elif breadth_hint is not None and breadth_hint <= 30 and r7 < -2 and px < e50: trend = "DOWN"        # most coins falling together + BTC below its 50h average and down on the week
+    elif breadth_hint is not None and breadth_hint >= 70 and r7 > 2 and px > e50: trend = "UP"
     else: trend = "RANGE"
     strength = "strong" if er4 >= 0.35 else "weak" if er4 < 0.22 else "medium"
     pc = np.r_[cc[0], cc[:-1]]; hh, ll = h1.h.values[:i + 1].astype(float), h1.l.values[:i + 1].astype(float)

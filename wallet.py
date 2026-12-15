@@ -30,6 +30,7 @@ def _both(P, now, typ, tid, amt, note, name):
 
 def of(P, C, name, now):
     """The wallet of one strategy (created on first use with per_strategy_start_inr)."""
+    if not C["wallet"].get("per_strategy_wallets") and "wallets" not in P: return P["wallet"]            # default: ONE shared wallet (as before 14 Dec)
     Ws = P.setdefault("wallets", {})
     if name not in Ws:
         start = float(C["wallet"].get("per_strategy_start_inr", 50000))
@@ -93,11 +94,32 @@ def mark(W):
     e = eq(W); W["peak"] = max(W.get("peak", W["start"]), e); W["max_dd_pct"] = max(W.get("max_dd_pct", 0.0), round((W["peak"] - e) / W["peak"] * 100, 2))
 
 def strategies_text(P, C=None):
-    Ws = P.get("wallets") or {}
-    if not Ws: return summary(P)
-    L = ["💼 STRATEGY WALLETS (har strategy ka apna paisa)"]; tot = 0; st = 0
-    for n, W in sorted(Ws.items()):
-        e = eq(W); tot += e; st += W["start"]; ts = [t for t in P.get("closed", []) if t.get("strategy") == n]; wins = sum(1 for t in ts if t.get("R", 0) > 0)
-        lab = ((C or {}).get("strategies", {}).get(n) or {}).get("label", n)
-        L.append(f"{'🟢' if e >= W['start'] else '🔴'} {lab}: ₹{e:,.0f} ({(e / W['start'] - 1) * 100:+.1f}%) | trades {len(ts)} win {wins * 100 // max(len(ts), 1)}% | max DD {W.get('max_dd_pct', 0)}% | open ₹{W['margin']:,.0f}")
-    L.append(f"\nTOTAL: ₹{tot:,.0f} ({(tot / st - 1) * 100:+.1f}% on ₹{st:,.0f})"); return "\n".join(L)
+    R = strat_rows(P, C)
+    if not R: return summary(P)
+    L = ["💼 STRATEGY-WISE RESULT (paisa ek hi shared wallet me; hisaab har strategy ka alag)"]
+    for r in R: L.append(f"{'🟢' if r['net'] >= 0 else '🔴'} {r['label']}: net ₹{r['net']:+,.0f} | trades {r['n']} win {r['win']}% avg {r['avgR']:+.2f}R | worst giravat ₹{r['dd']:,.0f} | open ₹{r['open_margin']:,.0f}")
+    L.append("\n" + summary(P)); return "\n".join(L)
+
+def collapse(P, C, now):
+    """Per-strategy wallets OFF again: the extra start deposits are removed and everything goes back into ONE shared wallet (start = wallet.start_inr).
+    Trades, P&L, margin and the full ledger are kept; the separate wallets are archived in P['wallets_archive'] (nothing is deleted)."""
+    Ws = P.get("wallets")
+    if not Ws: return False
+    A = P["wallet"]; start = float(C["wallet"]["start_inr"]); cash = round(sum(w["cash"] for w in Ws.values()) - sum(w["start"] for w in Ws.values()) + start, 2); margin = round(sum(w["margin"] for w in Ws.values()), 2)
+    P["wallets_archive"] = dict(ts=now.isoformat(timespec="seconds"), wallets=Ws); P.pop("wallets")
+    A.update(start=start, cash=cash, margin=margin, touched=True)
+    A["ledger"].append(dict(ts=now.isoformat(timespec="seconds"), type="COLLAPSE", trade_id="", amount=0.0, cash=cash, margin=margin, equity=round(cash + margin, 2), note=f"Extra per-strategy deposits removed: back to ONE shared wallet (start {start:,.0f}). Equity kept: {cash + margin:,.2f}", strategy=""))
+    eqv = pk = start                                                   # real peak of the shared wallet from its closed trades (not the 7x-deposit peak)
+    for t in sorted(P.get("closed", []), key=lambda t: t.get("closed") or ""): eqv += t.get("pnl_inr", 0.0); pk = max(pk, eqv)
+    P["peak"] = round(max(pk, cash + margin), 2); sync(P); return True
+
+def strat_rows(P, C=None):
+    """Per-strategy results from closed trades (works with ONE shared wallet: the money is shared, the numbers are separate)."""
+    rows = []; Cs = (C or {}).get("strategies", {})
+    for n in sorted({t.get("strategy") for t in P.get("closed", []) if t.get("strategy")}):
+        ts = sorted([t for t in P["closed"] if t.get("strategy") == n and t.get("R") is not None], key=lambda t: t.get("closed") or "")
+        eqv = pk = dd = 0.0
+        for t in ts: eqv += t.get("pnl_inr", 0.0); pk = max(pk, eqv); dd = max(dd, pk - eqv)
+        w = sum(1 for t in ts if t["R"] > 0); mg = sum(t["margin_inr"] - t.get("margin_released", 0) for t in (P.get("pos") or {}).values() if t and t.get("strategy") == n)
+        rows.append(dict(name=n, label=Cs.get(n, {}).get("label", n), n=len(ts), win=round(w * 100 / len(ts)) if ts else 0, avgR=round(sum(t["R"] for t in ts) / len(ts), 3) if ts else 0, net=round(eqv), dd=round(dd), open_margin=round(mg)))
+    return rows

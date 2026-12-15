@@ -702,27 +702,23 @@ with tG:
 
 import explain as EXP, wallet as WAL
 with tSW:
-    st.caption("Har strategy ka APNA wallet (virtual, har ek ₹ start amount config me `wallet.per_strategy_start_inr`). Yahan dekho: kaun si strategy kab aur kyu jeeti/haari. Koi asli order nahi. 30 se kam trade = sirf andaaza.")
+    st.caption("Strategy-wise hisaab (virtual wallet). Yahan dekho: kaun si strategy kab aur kyu jeeti/haari. Koi asli order nahi. 30 se kam trade = sirf andaaza.")
     _RG = P.get("regime") or {}
     if _RG:
         _c1, _c2, _c3, _c4 = st.columns(4); _c1.metric("Trend", {"UP": "UPTREND", "DOWN": "DOWNTREND", "RANGE": "SIDEWAYS"}.get(_RG["trend"], _RG["trend"]), _RG["strength"]); _c2.metric("Volatility", _RG["vol"], f"percentile {_RG['vol_pct']}")
         _c3.metric("Breadth (coins upar)", f"{_RG['breadth']}%" if _RG.get("breadth") is not None else "n/a", _RG["breadth_text"]); _c4.metric("BTC 24h / 7d", f"{_RG['r24']:+.1f}%", f"{_RG['r7']:+.1f}% (7d)")
         st.caption("💡 " + _RG["tip"])
-    _WS = P.get("wallets") or {}
-    if not _WS: st.info("Strategy wallets agle scan par ban jayenge (worker naya code chalayega tab).")
+    _WS = P.get("wallets") or {}; _SR = WAL.strat_rows(P, CFG); _names = [r["name"] for r in _SR]
+    if not _SR: st.info("Abhi koi closed trade nahi: pehla trade band hone ke baad yahan strategy-wise hisaab banega.")
     else:
-        _rows = []
-        for _n, _w in sorted(_WS.items()):
-            _e = _w["cash"] + _w["margin"]; _ts = [t for t in CL if t.get("strategy") == _n]; _wn = sum(1 for t in _ts if t.get("R", 0) > 0)
-            _rows.append({"Strategy": CFG["strategies"].get(_n, {}).get("label", _n), "Equity ₹": round(_e), "Start ₹": round(_w["start"]), "Return %": round((_e / _w["start"] - 1) * 100, 2), "Max DD %": _w.get("max_dd_pct", 0), "Free ₹": round(_w["cash"]), "Open ₹": round(_w["margin"]),
-                          "Trades": len(_ts), "Win %": round(_wn / len(_ts) * 100) if _ts else 0, "Avg R": round(sum(t["R"] for t in _ts) / len(_ts), 3) if _ts else 0})
-        st.dataframe(pd.DataFrame(_rows), hide_index=True, use_container_width=True)
+        st.caption("Paisa ek hi shared wallet me hai; neeche har strategy ka hisaab alag dikhta hai (kitna kamaya/gawaya, kab/kyu)." if not _WS else "Har strategy ka apna wallet.")
+        st.dataframe(pd.DataFrame([{"Strategy": r["label"], "Trades": r["n"], "Win %": r["win"], "Avg R": r["avgR"], "Net ₹": r["net"], "Sabse badi giravat ₹": r["dd"], "Abhi open ₹": r["open_margin"]} for r in _SR]), hide_index=True, use_container_width=True)
         _cv = {}
-        for _n, _w in _WS.items():
-            _pts = sorted([(t["closed"], t.get("pnl_inr", 0)) for t in CL if t.get("strategy") == _n and t.get("closed")]); _eqv = _w["start"]
+        for _n in _names:
+            _pts = sorted([(t["closed"], t.get("pnl_inr", 0)) for t in CL if t.get("strategy") == _n and t.get("closed")]); _eqv = 0.0
             if _pts: _cv[CFG["strategies"].get(_n, {}).get("label", _n)] = pd.Series([(_eqv := _eqv + p) for _, p in _pts], index=pd.to_datetime([d for d, _ in _pts], utc=True)).groupby(level=0).last()
-        if _cv: st.line_chart(pd.DataFrame(_cv).sort_index().ffill(), height=260); st.caption("Equity curve (closed trades ke hisaab se). Seedhi upar = achha; zigzag ke saath neeche = loss.")
-        _pick = st.selectbox("Strategy ka deep analysis", ["Sab"] + sorted(_WS), format_func=lambda x: x if x == "Sab" else CFG["strategies"].get(x, {}).get("label", x))
+        if _cv: st.line_chart(pd.DataFrame(_cv).sort_index().ffill(), height=260); st.caption("Har strategy ka cumulative net ₹ (closed trades). Seedhi upar = achha; neeche = loss.")
+        _pick = st.selectbox("Strategy ka deep analysis", ["Sab"] + _names, format_func=lambda x: x if x == "Sab" else CFG["strategies"].get(x, {}).get("label", x))
         _rep = EXP.report(CL, None if _pick == "Sab" else _pick); st.success(_rep["text"])
         _CN = EXP.CAUSES
         def _tb(d, nm, mp=None): return pd.DataFrame([{nm: (mp or {}).get(k, k), "Trades": v["n"], "Win %": v["win"], "Avg R": v["meanR"], "Net ₹": v["pnl"], "PF": v["pf"]} for k, v in d.items()])
@@ -747,6 +743,6 @@ with tSW:
             _rowsT = [{"Closed (IST)": t["closed"][5:16].replace("T", " "), "Strategy": t.get("label", t.get("strategy")), "Coin": t.get("sym", "BTC"), "Side": "LONG" if t["side"] == 1 else "SHORT", "R": t["R"], "₹": t.get("pnl_inr"), "Exit": t.get("outcome"),
                        "Market": ((t.get("regime") or {}).get("trend") or "-"), "Kyu": (t.get("explain") or EXP.trade(t))["text"]} for t in CL[::-1] if (_pick == "Sab" or t.get("strategy") == _pick) and t.get("closed") and t.get("R") is not None][:60]
             st.dataframe(pd.DataFrame(_rowsT), hide_index=True, use_container_width=True)
-        with st.expander("🧾 Is wallet ki ledger (last 40 entries)"):
-            _lg = (_WS[_pick]["ledger"] if _pick != "Sab" else (W.get("ledger") or []))[-40:][::-1]; st.dataframe(pd.DataFrame(_lg), hide_index=True, use_container_width=True)
+        with st.expander("🧾 Ledger (last 40 entries)"):
+            _lg = [e for e in (W.get("ledger") or []) if _pick == "Sab" or e.get("strategy") == _pick][-40:][::-1]; st.dataframe(pd.DataFrame(_lg), hide_index=True, use_container_width=True)
     st.caption("Honest note: koi strategy abhi 'proven' nahi hai. Daily strategies (Donchian, RSI2) V14 backtest me sirf 'shuruaati sanket' thi, isliye chhote risk par forward-test ho rahi hain.")

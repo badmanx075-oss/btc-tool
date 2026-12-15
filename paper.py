@@ -186,7 +186,7 @@ def finalize(P, C, t, now, send):
         btn = [[{"text": "👍 Achha trade", "callback_data": f"fbgood|{t['id']}"}, {"text": "👎 Galat trade", "callback_data": f"fbbad|{t['id']}"}]] if C["alerts"].get("feedback_buttons") else None
         send(f"📝 PAPER ORDER CLOSED (virtual)  🕒 {config.ist(now, C)} IST\n{fmt.sline(t)}\nOrder ID: {t['id']}\nAction: {act}\nQty: {t['qty']} {SY(t)} | opened {config.ist(dt.datetime.fromisoformat(t['created']), C)}\n"
              f"Entry ${t['entry']:,.{D(t)}f} → avg exit ${t['exit']:,.{D(t)}f}  [{outcome}]\nExits: {ex}\nGross ${t['gross_usd']:+,.2f} | Fees ${t['fees_usd']:,.2f} | Net {'+' if t['pnl_inr'] >= 0 else '-'}{inr(abs(t['pnl_inr']))} ({R:+.2f}R)\n"
-             f"💼 {t.get('label', t['strategy'])} wallet: {inr(Wl['cash'] + Wl['margin'])} ({((Wl['cash'] + Wl['margin']) / Wl['start'] - 1) * 100:+.1f}% since start) | free {inr(Wl['cash'])} | max drawdown {Wl.get('max_dd_pct', 0)}%\n🔎 Kab/kyu: {t.get('explain', {}).get('text', '')}\n"
+             f"💼 {t.get('label', t['strategy']) + ' wallet' if P.get('wallets') else 'Wallet'}: {inr(Wl['cash'] + Wl['margin'])} ({((Wl['cash'] + Wl['margin']) / Wl['start'] - 1) * 100:+.1f}% since start) | free {inr(Wl['cash'])} | max drawdown {Wl.get('max_dd_pct', 0)}%\n🔎 Kab/kyu: {t.get('explain', {}).get('text', '')}\n"
              f"💬 Kya hua: {t['lesson']}\n📝 Feedback: {t['feedback']['auto']['verdict']}\nRate it with the buttons, or send: /note {t['id']} your remark" + ("\n💡 New filter idea. Send /lessons." if len(P["proposals"]) > npro else ""), buttons=btn)
 
 def manage(P, C, t, h15, px, now, send):
@@ -216,14 +216,14 @@ def open_position(P, C, name, sg, now, h15, fxr, send, sym="BTC"):
              risk_inr=round(qty * sg["risk"] * fxr, 2), fees_usd=fee_usd, realized_usd=0.0, stage=0, remaining=1.0, mfe_R=0.0, mae_R=0.0, exits=[], events=[], created=iso(now),
              last_ts=float(h15.ts.iloc[-1]), expiry_h=sc["expiry_hours"], cfg=config.snapshot(C, name), ctx=sg["ctx"], entry_ctx=sg.get("entry_ctx"), confirm_lvl=sg.get("confirm"), grade=review.grade(name, sg["ctx"]), why=sg["why"], capped=bool(capped))
     ev(t, now, "OPENED", e, f"qty {qty} {sym}, margin {inr(margin)}"); t["regime"] = regime.tag(P); wallet.lock(P, now, tid, margin, fee_usd * fxr, strat=name); P["pos"][key] = t; P["last_entry"][key] = now.timestamp() * 1000
-    order(P, now, tid, "BUY" if k == 1 else "SELL", qty, e, "entry (market, paper fill)"); jlog(P, now, "OPENED", f"{tid} {side} {qty} {sym} at ${e:,.{D(t)}f} (margin {inr(margin)})"); Wl = P["wallets"][name]
+    order(P, now, tid, "BUY" if k == 1 else "SELL", qty, e, "entry (market, paper fill)"); jlog(P, now, "OPENED", f"{tid} {side} {qty} {sym} at ${e:,.{D(t)}f} (margin {inr(margin)})"); Wl = wallet.of(P, C, name, now)
     d_ = D(t); plan = (f"Stop-loss ${t['sl']:,.{d_}f} | Target ${t['tp']:,.{d_}f} ({sc.get('target_r')}R)" if sg["mode"] == "fixed" else
             f"Stop-loss ${t['sl']:,.{d_}f} | T1 ${t['t1']:,.{d_}f} ({sc['partial_pct']}% booked, stop to entry) | T2 ${t['t2']:,.{d_}f} (rest)")
     if C["alerts"].get("paper_open"):
         send(f"📝 PAPER ORDER PLACED (virtual)  🕒 {config.ist(now, C)} IST\n{fmt.sline(t)} | Grade {t['grade']}\nOrder ID: {tid}\nAction: {'BUY' if k == 1 else 'SELL'} ({side}) {sym}USDT Perpetual\nQty: {qty} {sym} @ ${e:,.{d_}f}\n"
              f"Position value ${config.pf(notional)} ({inr(notional * fxr)}) | margin locked {inr(margin)} ({lev}x) | entry fee {inr(fee_usd * fxr)}\n{plan}\n"
              f"Risk {inr(t['risk_inr'])} ({round(rpct, 3)}% of equity)" + (" | size capped by free balance" if capped else "") + f"\n💬 Kyun liya: {t['why']}\n🧩 Doosri raay: {(t.get('entry_ctx') or {}).get('methods_text', 'n/a')}\n"
-             f"💼 {sc.get('label', name)} wallet: free {inr(Wl['cash'])} | in trades {inr(Wl['margin'])} | equity {inr(Wl['cash'] + Wl['margin'])}\n🌐 Market: {(t.get('regime') or {}).get('text', 'n/a')}")
+             f"💼 {sc.get('label', name) + ' wallet' if P.get('wallets') else 'Wallet'}: free {inr(Wl['cash'])} | in trades {inr(Wl['margin'])} | equity {inr(Wl['cash'] + Wl['margin'])}\n🌐 Market: {(t.get('regime') or {}).get('text', 'n/a')}")
     return True
 
 def shadow_step(sh, h15, now, fee):  # a signal skipped by a learned filter is still simulated, to verify the filter helps
@@ -255,7 +255,7 @@ def run(S, send, now, scan=None):
     for key, v in dict(closed=[], pos={}, n={}, last_entry={}, filters=[], proposals=[], shadow=[], lessons={}, journal=[], orders=[], peak=0.0, max_dd_pct=0.0).items(): P.setdefault(key, v)
     if not isinstance(P["n"], dict): P["n"] = {"trend_pullback": P["n"]}
     old_open, old_last = P.get("open"), P.pop("last_entry_ts", None)           # data from the previous version: kept, never discarded
-    wallet.init(P, C, now); wallet.init_strategies(P, C, now, [n for n, v in C["strategies"].items() if v.get("enabled")]); P["peak"] = max(P["peak"], P["balance"]); P.pop("open", None)
+    wallet.init(P, C, now); (wallet.init_strategies(P, C, now, [n for n, v in C["strategies"].items() if v.get("enabled")]) if C["wallet"].get("per_strategy_wallets") else wallet.collapse(P, C, now)); P["peak"] = max(P["peak"], P["balance"]); P.pop("open", None)
     if old_last and "trend_pullback" not in P["last_entry"]: P["last_entry"]["trend_pullback"] = float(old_last) + 3.6e6
     if old_open and not P["pos"].get("trend_pullback"): migrate_open(P, C, old_open, now)
     h15, hr = E.candles("15m", 300), E.candles("1H", 300); px = float(h15.c.iloc[-1]); fee = C["wallet"]["fee_rate_per_side"]
@@ -356,7 +356,10 @@ def run(S, send, now, scan=None):
             if sym != "BTC" and name not in (C.get("assets", {}).get("strategies") or []): continue          # early_signal / confluence / analog_edge read BTC-only data
             if S.get("paused") or not sc.get("enabled") or P["pos"].get(key) or name not in ST.SIGNALS: continue
             if now.timestamp() * 1000 - P["last_entry"].get(key, 0) < sc.get("cooldown_hours", 1) * 3.6e6: continue
-            if sum(1 for t_ in positions(P) if t_.get("strategy") == name) >= sc.get("max_open", C["wallet"].get("max_open_per_strategy", C["wallet"]["max_open_positions"])): continue
+            if P.get("wallets"): capn = sum(1 for t_ in positions(P) if t_.get("strategy") == name) >= sc.get("max_open", C["wallet"].get("max_open_per_strategy", 5))
+            elif name in daily.STRATS: capn = sum(1 for t_ in positions(P) if t_.get("strategy") == name) >= sc.get("max_open", 8)          # daily strategies: own limit, so they never steal the slots of the others
+            else: capn = sum(1 for t_ in positions(P) if t_.get("strategy") not in daily.STRATS) >= C["wallet"]["max_open_positions"]       # shared wallet: global limit as before
+            if capn: continue
             sg = ST.SIGNALS[name](dict(h1=h1_, i=i_, S=S if sym == "BTC" else dict(market={}), scan=scan_, now=now, tcls=tcls, mI=mI_, sym=sym), sc)
             if not sg: continue
             P["last_entry"][key] = now.timestamp() * 1000; blk = learn.blocked_by(P, sg["ctx"], name) if sym == "BTC" else None
