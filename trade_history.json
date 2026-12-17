@@ -103573,20 +103573,28 @@
    },
    "entry_context": null,
    "grade": "B",
-   "status": "OPEN",
-   "outcome": "",
-   "closed": null,
-   "closed_ist": "",
-   "exit": null,
-   "R": null,
-   "pnl_inr": null,
-   "fees_usd": 0.006437322815,
-   "hold_h": null,
-   "best_R": 0.8987049980931031,
-   "worst_R": 0.17151940815341565,
-   "exits": [],
-   "lesson": "",
-   "auto_feedback": "",
+   "status": "CLOSED",
+   "outcome": "SMART EXIT",
+   "closed": "2026-12-17T04:34:05+00:00",
+   "closed_ist": "17 Dec 2026, 10:04 AM IST",
+   "exit": 3.6582,
+   "R": -0.119,
+   "pnl_inr": -16.59,
+   "fees_usd": 0.01,
+   "hold_h": 14.6,
+   "best_R": 0.9,
+   "worst_R": 0.48,
+   "exits": [
+    {
+     "ts": "2026-12-17T04:34:05+00:00",
+     "kind": "SMART EXIT",
+     "price": 3.6582,
+     "frac": 1.0,
+     "pnl_inr": -15.4
+    }
+   ],
+   "lesson": "Smart exit (15 ghante mein trade ne kuch nahi kiya (stall, -0.1R)): -0.1R par band kiya, taaki trade lamba na chale. Fixed rule se tulna review pack mein hoti hai.",
+   "auto_feedback": "\u26aa Lagbhag barabari: fees ke baad profit/loss ~0.",
    "user_rating": "",
    "user_note": "",
    "user_feedback_ist": "",
@@ -103597,6 +103605,18 @@
      "type": "OPENED",
      "price": 3.6113,
      "note": "qty 3.5651 BTW, margin \u20b9395"
+    },
+    {
+     "time_ist": "17 Dec 2026, 10:04 AM IST",
+     "type": "SMART EXIT",
+     "price": 3.6582,
+     "note": "100% of position, P/L -\u20b915"
+    },
+    {
+     "time_ist": "17 Dec 2026, 10:04 AM IST",
+     "type": "CLOSED",
+     "price": 3.6582,
+     "note": "SMART EXIT"
     }
    ],
    "raw": {
@@ -103620,28 +103640,48 @@
     "qty_btc": 3.5651,
     "notional_usd": 12.87,
     "margin_inr": 395.16,
-    "margin_released": 0.0,
-    "rem_wallet": 1.0,
+    "margin_released": 395.16,
+    "rem_wallet": 0.0,
     "leverage": 3,
     "fx": 92.078227,
     "risk_inr": 138.95,
-    "fees_usd": 0.006437322815,
-    "realized_usd": 0.0,
+    "fees_usd": 0.01,
+    "realized_usd": -0.1672031899999998,
     "stage": 0,
-    "remaining": 1.0,
-    "mfe_R": 0.8987049980931031,
-    "mae_R": 0.17151940815341565,
-    "exits": [],
+    "remaining": 0,
+    "mfe_R": 0.9,
+    "mae_R": 0.48,
+    "exits": [
+     {
+      "ts": "2026-12-17T04:34:05+00:00",
+      "kind": "SMART EXIT",
+      "price": 3.6582,
+      "frac": 1.0,
+      "pnl_inr": -15.4
+     }
+    ],
     "events": [
      {
       "ts": "2026-12-16T14:00:05+00:00",
       "type": "OPENED",
       "price": 3.6113,
       "note": "qty 3.5651 BTW, margin \u20b9395"
+     },
+     {
+      "ts": "2026-12-17T04:34:05+00:00",
+      "type": "SMART EXIT",
+      "price": 3.6582,
+      "note": "100% of position, P/L -\u20b915"
+     },
+     {
+      "ts": "2026-12-17T04:34:05+00:00",
+      "type": "CLOSED",
+      "price": 3.6582,
+      "note": "SMART EXIT"
      }
     ],
     "created": "2026-12-16T14:00:05+00:00",
-    "last_ts": 1797461100000.0,
+    "last_ts": 1797480900000.0,
     "expiry_h": 24,
     "cfg": {
      "enabled": true,
@@ -103683,7 +103723,7 @@
      "text": "DOWNTREND (weak) | volatility NORMAL | breadth 50% coins upar (mixed (sab alag-alag)) | BTC 24h -4.4%, 7d -11.7%",
      "ts": "2026-12-16T14:00:05+00:00"
     },
-    "last_px": 3.2587,
+    "last_px": 3.6582,
     "path": {
      "1h": {
       "mfe": 0.56,
@@ -103712,29 +103752,64 @@
      }
     },
     "mgmt": {
-     "status": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
-     "stage": "PROFIT DEVELOPING",
-     "uR": 0.83,
+     "status": "\ud83d\udfe2 HOLD: THESIS INTACT",
+     "stage": "ENTRY",
+     "uR": -0.11,
      "mfe_R": 0.9,
-     "exhaustion": 25,
+     "exhaustion": 0,
      "reversal_flags": {
       "structure_break": false,
       "momentum_negative": false,
-      "gave_back": false
+      "gave_back": true
      },
      "reasons": [
-      "Momentum trend ke saath chal raha hai (pichle 3 ghante +0.4 ATR)",
-      "Volume kam ho raha hai (normal ka 0.3 guna)"
+      "Momentum dheema pad raha hai (pichle 3 ghante +0.1 ATR)",
+      "Volume theek hai (normal ka 1.0 guna)",
+      "Trade +0.9R tak gaya tha, ab 1.0R wapas de diya"
      ],
      "stop_advice": "Stop jaisa hai waisa rakho",
      "suggested_sl": 4.0,
-     "hold_vs_book": "Hold: target 1.2R door, stop tak 1.8R (R/R 0.6). Abhi book karo to +0.8R pakka.",
+     "hold_vs_book": "Hold: target 2.1R door, stop tak 0.9R (R/R 2.4). Abhi book karo to +-0.1R pakka.",
      "next_zone": 3.0,
-     "momentum_atr": 0.42,
-     "volume_ratio": 0.35
+     "momentum_atr": 0.06,
+     "volume_ratio": 1.0
     },
-    "mstatus": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
-    "mts": "2026-12-16T18:00:57+00:00"
+    "mstatus": "\ud83d\udfe2 HOLD: THESIS INTACT",
+    "mts": "2026-12-17T04:34:05+00:00",
+    "smart_reason": "15 ghante mein trade ne kuch nahi kiya (stall, -0.1R)",
+    "closed": "2026-12-17T04:34:05+00:00",
+    "outcome": "SMART EXIT",
+    "exit": 3.6582,
+    "R": -0.119,
+    "pnl_inr": -16.59,
+    "net_usd": -0.18,
+    "gross_usd": -0.17,
+    "hold_h": 14.6,
+    "regime_exit": {
+     "trend": "RANGE",
+     "strength": "weak",
+     "vol": "NORMAL",
+     "breadth": 70,
+     "r24": 0.64,
+     "text": "SIDEWAYS (range) (weak) | volatility NORMAL | breadth 70% coins upar (zyada coins upar) | BTC 24h +0.6%, 7d -7.7%",
+     "ts": "2026-12-17T04:34:05+00:00"
+    },
+    "explain": {
+     "cause": "time_stall",
+     "kind": "loss",
+     "text": "15h tak trade ne kuch khaas nahi kiya, isliye time/stall par band (-0.12R). Entry ke time market: DOWNTREND (weak) | volatility NORMAL | breadth 50% coins upar (mixed (sab alag-alag)) | BTC 24h -4.4%, 7d -11.7%."
+    },
+    "lesson": "Smart exit (15 ghante mein trade ne kuch nahi kiya (stall, -0.1R)): -0.1R par band kiya, taaki trade lamba na chale. Fixed rule se tulna review pack mein hoti hai.",
+    "feedback": {
+     "auto": {
+      "result": "FLAT",
+      "verdict": "\u26aa Lagbhag barabari: fees ke baad profit/loss ~0.",
+      "plan_followed": true,
+      "best_R": 0.9,
+      "worst_R": 0.48
+     },
+     "user": null
+    }
    }
   },
   "SB-SOXS-SHORT-20261216-003": {
@@ -103779,7 +103854,7 @@
    "pnl_inr": null,
    "fees_usd": 0.010583246,
    "hold_h": null,
-   "best_R": 1.4456440406199869,
+   "best_R": 1.6970603955104184,
    "worst_R": 0.8919294494922502,
    "exits": [],
    "lesson": "",
@@ -103826,7 +103901,7 @@
     "realized_usd": 0.0,
     "stage": 0,
     "remaining": 1.0,
-    "mfe_R": 1.4456440406199869,
+    "mfe_R": 1.6970603955104184,
     "mae_R": 0.8919294494922502,
     "exits": [],
     "events": [
@@ -103838,7 +103913,7 @@
      }
     ],
     "created": "2026-12-16T14:00:05+00:00",
-    "last_ts": 1797461100000.0,
+    "last_ts": 1797480900000.0,
     "expiry_h": 24,
     "cfg": {
      "enabled": true,
@@ -103880,7 +103955,7 @@
      "text": "DOWNTREND (weak) | volatility NORMAL | breadth 50% coins upar (mixed (sab alag-alag)) | BTC 24h -4.4%, 7d -11.7%",
      "ts": "2026-12-16T14:00:05+00:00"
     },
-    "last_px": 42.86,
+    "last_px": 41.61,
     "path": {
      "1h": {
       "mfe": 0.56,
@@ -103909,29 +103984,29 @@
      }
     },
     "mgmt": {
-     "status": "\ud83d\udfe2 HOLD: MOMENTUM STRONG",
-     "stage": "MOMENTUM STRONG",
-     "uR": 1.2,
-     "mfe_R": 1.45,
-     "exhaustion": 10,
+     "status": "\ud83d\udfe1 HOLD BUT PROTECT PROFIT",
+     "stage": "TARGET APPROACHING",
+     "uR": 1.57,
+     "mfe_R": 1.7,
+     "exhaustion": 0,
      "reversal_flags": {
       "structure_break": false,
       "momentum_negative": false,
       "gave_back": false
      },
      "reasons": [
-      "Momentum trend ke saath chal raha hai (pichle 3 ghante +0.5 ATR)",
-      "Volume theek hai (normal ka 1.8 guna)"
+      "Momentum trend ke saath chal raha hai (pichle 3 ghante +0.7 ATR)",
+      "Volume theek hai (normal ka 0.7 guna)"
      ],
      "stop_advice": "Stop breakeven ($46.87) par le jaana soch sakte ho",
      "suggested_sl": 46.9,
-     "hold_vs_book": "Hold: target 0.8R door, stop tak 1.2R (R/R 0.7). Abhi book karo to +1.2R pakka.",
+     "hold_vs_book": "Hold: target 0.4R door, stop tak 1.6R (R/R 0.3). Abhi book karo to +1.6R pakka.",
      "next_zone": 41.9,
-     "momentum_atr": 0.55,
-     "volume_ratio": 1.76
+     "momentum_atr": 0.66,
+     "volume_ratio": 0.74
     },
-    "mstatus": "\ud83d\udfe2 HOLD: MOMENTUM STRONG",
-    "mts": "2026-12-16T19:01:06+00:00"
+    "mstatus": "\ud83d\udfe1 HOLD BUT PROTECT PROFIT",
+    "mts": "2026-12-17T04:34:05+00:00"
    }
   },
   "SB-NEAR-SHORT-20261216-001": {
@@ -103967,20 +104042,28 @@
    },
    "entry_context": null,
    "grade": "B",
-   "status": "OPEN",
-   "outcome": "",
-   "closed": null,
-   "closed_ist": "",
-   "exit": null,
-   "R": null,
-   "pnl_inr": null,
-   "fees_usd": 0.0182454881,
-   "hold_h": null,
-   "best_R": 0.8691552062868336,
-   "worst_R": 0.6821218074656167,
-   "exits": [],
-   "lesson": "",
-   "auto_feedback": "",
+   "status": "CLOSED",
+   "outcome": "STOP-LOSS",
+   "closed": "2026-12-17T04:34:05+00:00",
+   "closed_ist": "17 Dec 2026, 10:04 AM IST",
+   "exit": 2.2888928571428573,
+   "R": -1.025,
+   "pnl_inr": -142.38,
+   "fees_usd": 0.04,
+   "hold_h": 14.6,
+   "best_R": 0.87,
+   "worst_R": 1.0,
+   "exits": [
+    {
+     "ts": "2026-12-17T04:34:05+00:00",
+     "kind": "STOP-LOSS",
+     "price": 2.2888928571428573,
+     "frac": 1.0,
+     "pnl_inr": -138.95
+    }
+   ],
+   "lesson": "Dheere-dheere haar (15 ghante, best +0.9R): trend kamzor pad gaya aur bhaav kabhi hamare favour mein nahi gaya.",
+   "auto_feedback": "\ud83d\udfe1 Normal haar: sirf tay risk (-1.0R) gaya. Is tarah ki strategy mein aksar 3 mein 2 trade harte hain.",
    "user_rating": "",
    "user_note": "",
    "user_feedback_ist": "",
@@ -103991,6 +104074,18 @@
      "type": "OPENED",
      "price": 2.198,
      "note": "qty 16.6019 NEAR, margin \u20b91,120"
+    },
+    {
+     "time_ist": "17 Dec 2026, 10:04 AM IST",
+     "type": "STOP-LOSS",
+     "price": 2.28889,
+     "note": "100% of position, P/L -\u20b9139"
+    },
+    {
+     "time_ist": "17 Dec 2026, 10:04 AM IST",
+     "type": "CLOSED",
+     "price": 2.28889,
+     "note": "STOP-LOSS"
     }
    ],
    "raw": {
@@ -104014,28 +104109,48 @@
     "qty_btc": 16.6019,
     "notional_usd": 36.49,
     "margin_inr": 1120.01,
-    "margin_released": 0.0,
-    "rem_wallet": 1.0,
+    "margin_released": 1120.01,
+    "rem_wallet": 0.0,
     "leverage": 3,
     "fx": 92.078227,
     "risk_inr": 138.95,
-    "fees_usd": 0.0182454881,
-    "realized_usd": 0.0,
+    "fees_usd": 0.04,
+    "realized_usd": -1.5089941250000032,
     "stage": 0,
-    "remaining": 1.0,
-    "mfe_R": 0.8691552062868336,
-    "mae_R": 0.6821218074656167,
-    "exits": [],
+    "remaining": 0,
+    "mfe_R": 0.87,
+    "mae_R": 1.0,
+    "exits": [
+     {
+      "ts": "2026-12-17T04:34:05+00:00",
+      "kind": "STOP-LOSS",
+      "price": 2.2888928571428573,
+      "frac": 1.0,
+      "pnl_inr": -138.95
+     }
+    ],
     "events": [
      {
       "ts": "2026-12-16T14:00:05+00:00",
       "type": "OPENED",
       "price": 2.198,
       "note": "qty 16.6019 NEAR, margin \u20b91,120"
+     },
+     {
+      "ts": "2026-12-17T04:34:05+00:00",
+      "type": "STOP-LOSS",
+      "price": 2.28889,
+      "note": "100% of position, P/L -\u20b9139"
+     },
+     {
+      "ts": "2026-12-17T04:34:05+00:00",
+      "type": "CLOSED",
+      "price": 2.28889,
+      "note": "STOP-LOSS"
      }
     ],
     "created": "2026-12-16T14:00:05+00:00",
-    "last_ts": 1797461100000.0,
+    "last_ts": 1797480900000.0,
     "expiry_h": 24,
     "cfg": {
      "enabled": true,
@@ -104077,7 +104192,7 @@
      "text": "DOWNTREND (weak) | volatility NORMAL | breadth 50% coins upar (mixed (sab alag-alag)) | BTC 24h -4.4%, 7d -11.7%",
      "ts": "2026-12-16T14:00:05+00:00"
     },
-    "last_px": 2.243,
+    "last_px": 2.302,
     "path": {
      "1h": {
       "mfe": 0.47,
@@ -104130,7 +104245,40 @@
      "volume_ratio": 0.99
     },
     "mstatus": "\ud83d\udd34 REVERSAL RISK: CONSIDER EXIT",
-    "mts": "2026-12-16T23:01:44+00:00"
+    "mts": "2026-12-16T23:01:44+00:00",
+    "closed": "2026-12-17T04:34:05+00:00",
+    "outcome": "STOP-LOSS",
+    "exit": 2.2888928571428573,
+    "R": -1.025,
+    "pnl_inr": -142.38,
+    "net_usd": -1.55,
+    "gross_usd": -1.51,
+    "hold_h": 14.6,
+    "regime_exit": {
+     "trend": "DOWN",
+     "strength": "weak",
+     "vol": "NORMAL",
+     "breadth": 61,
+     "r24": -2.57,
+     "text": "DOWNTREND (weak) | volatility NORMAL | breadth 61% coins upar (zyada coins upar) | BTC 24h -2.6%, 7d -12.8%",
+     "ts": "2026-12-16T23:01:44+00:00"
+    },
+    "explain": {
+     "cause": "other_loss",
+     "kind": "loss",
+     "text": "Stop-loss laga (-1.02R, 15h, best 0.9R). Normal loss: har strategy me kuch loss aate hi hain. Entry ke time market: DOWNTREND (weak) | volatility NORMAL | breadth 50% coins upar (mixed (sab alag-alag)) | BTC 24h -4.4%, 7d -11.7%."
+    },
+    "lesson": "Dheere-dheere haar (15 ghante, best +0.9R): trend kamzor pad gaya aur bhaav kabhi hamare favour mein nahi gaya.",
+    "feedback": {
+     "auto": {
+      "result": "LOSS",
+      "verdict": "\ud83d\udfe1 Normal haar: sirf tay risk (-1.0R) gaya. Is tarah ki strategy mein aksar 3 mein 2 trade harte hain.",
+      "plan_followed": true,
+      "best_R": 0.87,
+      "worst_R": 1.0
+     },
+     "user": null
+    }
    }
   },
   "SB-LINK-SHORT-20261216-002": {
@@ -104166,20 +104314,28 @@
    },
    "entry_context": null,
    "grade": "A",
-   "status": "OPEN",
-   "outcome": "",
-   "closed": null,
-   "closed_ist": "",
-   "exit": null,
-   "R": null,
-   "pnl_inr": null,
-   "fees_usd": 0.0265940908,
-   "hold_h": null,
-   "best_R": 0.6651933701657485,
-   "worst_R": 0.5569060773480649,
-   "exits": [],
-   "lesson": "",
-   "auto_feedback": "",
+   "status": "CLOSED",
+   "outcome": "STOP-LOSS",
+   "closed": "2026-12-17T04:34:05+00:00",
+   "closed_ist": "17 Dec 2026, 10:04 AM IST",
+   "exit": 7.029928571428572,
+   "R": -1.036,
+   "pnl_inr": -143.9,
+   "fees_usd": 0.05,
+   "hold_h": 13.6,
+   "best_R": 0.67,
+   "worst_R": 1.03,
+   "exits": [
+    {
+     "ts": "2026-12-17T04:34:05+00:00",
+     "kind": "STOP-LOSS",
+     "price": 7.029928571428572,
+     "frac": 1.0,
+     "pnl_inr": -138.94
+    }
+   ],
+   "lesson": "Dheere-dheere haar (14 ghante, best +0.7R): trend kamzor pad gaya aur bhaav kabhi hamare favour mein nahi gaya.",
+   "auto_feedback": "\ud83d\udfe1 Normal haar: sirf tay risk (-1.0R) gaya. Is tarah ki strategy mein aksar 3 mein 2 trade harte hain.",
    "user_rating": "",
    "user_note": "",
    "user_feedback_ist": "",
@@ -104190,6 +104346,18 @@
      "type": "OPENED",
      "price": 6.836,
      "note": "qty 7.7806 LINK, margin \u20b91,632"
+    },
+    {
+     "time_ist": "17 Dec 2026, 10:04 AM IST",
+     "type": "STOP-LOSS",
+     "price": 7.02993,
+     "note": "100% of position, P/L -\u20b9139"
+    },
+    {
+     "time_ist": "17 Dec 2026, 10:04 AM IST",
+     "type": "CLOSED",
+     "price": 7.02993,
+     "note": "STOP-LOSS"
     }
    ],
    "raw": {
@@ -104213,28 +104381,48 @@
     "qty_btc": 7.7806,
     "notional_usd": 53.19,
     "margin_inr": 1632.49,
-    "margin_released": 0.0,
-    "rem_wallet": 1.0,
+    "margin_released": 1632.49,
+    "rem_wallet": 0.0,
     "leverage": 3,
     "fx": 92.078227,
     "risk_inr": 138.94,
-    "fees_usd": 0.0265940908,
-    "realized_usd": 0.0,
+    "fees_usd": 0.05,
+    "realized_usd": -1.5088806428571446,
     "stage": 0,
-    "remaining": 1.0,
-    "mfe_R": 0.6651933701657485,
-    "mae_R": 0.5569060773480649,
-    "exits": [],
+    "remaining": 0,
+    "mfe_R": 0.67,
+    "mae_R": 1.03,
+    "exits": [
+     {
+      "ts": "2026-12-17T04:34:05+00:00",
+      "kind": "STOP-LOSS",
+      "price": 7.029928571428572,
+      "frac": 1.0,
+      "pnl_inr": -138.94
+     }
+    ],
     "events": [
      {
       "ts": "2026-12-16T15:00:13+00:00",
       "type": "OPENED",
       "price": 6.836,
       "note": "qty 7.7806 LINK, margin \u20b91,632"
+     },
+     {
+      "ts": "2026-12-17T04:34:05+00:00",
+      "type": "STOP-LOSS",
+      "price": 7.02993,
+      "note": "100% of position, P/L -\u20b9139"
+     },
+     {
+      "ts": "2026-12-17T04:34:05+00:00",
+      "type": "CLOSED",
+      "price": 7.02993,
+      "note": "STOP-LOSS"
      }
     ],
     "created": "2026-12-16T15:00:13+00:00",
-    "last_ts": 1797461100000.0,
+    "last_ts": 1797480900000.0,
     "expiry_h": 24,
     "cfg": {
      "enabled": true,
@@ -104276,7 +104464,7 @@
      "text": "DOWNTREND (medium) | volatility NORMAL | breadth 50% coins upar (mixed (sab alag-alag)) | BTC 24h -3.6%, 7d -14.1%",
      "ts": "2026-12-16T15:00:13+00:00"
     },
-    "last_px": 6.928,
+    "last_px": 7.312,
     "path": {
      "1h": {
       "mfe": 0.51,
@@ -104329,7 +104517,40 @@
      "volume_ratio": 0.65
     },
     "mstatus": "\ud83d\udd34 REVERSAL RISK: CONSIDER EXIT",
-    "mts": "2026-12-16T23:01:44+00:00"
+    "mts": "2026-12-16T23:01:44+00:00",
+    "closed": "2026-12-17T04:34:05+00:00",
+    "outcome": "STOP-LOSS",
+    "exit": 7.029928571428572,
+    "R": -1.036,
+    "pnl_inr": -143.9,
+    "net_usd": -1.56,
+    "gross_usd": -1.51,
+    "hold_h": 13.6,
+    "regime_exit": {
+     "trend": "DOWN",
+     "strength": "weak",
+     "vol": "NORMAL",
+     "breadth": 61,
+     "r24": -2.57,
+     "text": "DOWNTREND (weak) | volatility NORMAL | breadth 61% coins upar (zyada coins upar) | BTC 24h -2.6%, 7d -12.8%",
+     "ts": "2026-12-16T23:01:44+00:00"
+    },
+    "explain": {
+     "cause": "other_loss",
+     "kind": "loss",
+     "text": "Stop-loss laga (-1.04R, 14h, best 0.7R). Normal loss: har strategy me kuch loss aate hi hain. Entry ke time market: DOWNTREND (medium) | volatility NORMAL | breadth 50% coins upar (mixed (sab alag-alag)) | BTC 24h -3.6%, 7d -14.1%."
+    },
+    "lesson": "Dheere-dheere haar (14 ghante, best +0.7R): trend kamzor pad gaya aur bhaav kabhi hamare favour mein nahi gaya.",
+    "feedback": {
+     "auto": {
+      "result": "LOSS",
+      "verdict": "\ud83d\udfe1 Normal haar: sirf tay risk (-1.0R) gaya. Is tarah ki strategy mein aksar 3 mein 2 trade harte hain.",
+      "plan_followed": true,
+      "best_R": 0.67,
+      "worst_R": 1.03
+     },
+     "user": null
+    }
    }
   },
   "SB-MSTR-SHORT-20261216-001": {
@@ -104365,20 +104586,28 @@
    },
    "entry_context": null,
    "grade": "A",
-   "status": "OPEN",
-   "outcome": "",
-   "closed": null,
-   "closed_ist": "",
-   "exit": null,
-   "R": null,
-   "pnl_inr": null,
-   "fees_usd": 0.019599564,
-   "hold_h": null,
-   "best_R": 0.8921212121212105,
-   "worst_R": 0.5236363636363629,
-   "exits": [],
-   "lesson": "",
-   "auto_feedback": "",
+   "status": "CLOSED",
+   "outcome": "STOP-LOSS",
+   "closed": "2026-12-17T04:34:05+00:00",
+   "closed_ist": "17 Dec 2026, 10:04 AM IST",
+   "exit": 55.6425,
+   "R": -1.026,
+   "pnl_inr": -142.62,
+   "fees_usd": 0.04,
+   "hold_h": 13.6,
+   "best_R": 0.89,
+   "worst_R": 1.37,
+   "exits": [
+    {
+     "ts": "2026-12-17T04:34:05+00:00",
+     "kind": "STOP-LOSS",
+     "price": 55.6425,
+     "frac": 1.0,
+     "pnl_inr": -138.94
+    }
+   ],
+   "lesson": "Dheere-dheere haar (14 ghante, best +0.9R): trend kamzor pad gaya aur bhaav kabhi hamare favour mein nahi gaya.",
+   "auto_feedback": "\ud83d\udfe1 Normal haar: sirf tay risk (-1.0R) gaya. Is tarah ki strategy mein aksar 3 mein 2 trade harte hain.",
    "user_rating": "",
    "user_note": "",
    "user_feedback_ist": "",
@@ -104389,6 +104618,18 @@
      "type": "OPENED",
      "price": 53.58,
      "note": "qty 0.7316 MSTR, margin \u20b91,203"
+    },
+    {
+     "time_ist": "17 Dec 2026, 10:04 AM IST",
+     "type": "STOP-LOSS",
+     "price": 55.6425,
+     "note": "100% of position, P/L -\u20b9139"
+    },
+    {
+     "time_ist": "17 Dec 2026, 10:04 AM IST",
+     "type": "CLOSED",
+     "price": 55.6425,
+     "note": "STOP-LOSS"
     }
    ],
    "raw": {
@@ -104412,28 +104653,48 @@
     "qty_btc": 0.7316,
     "notional_usd": 39.2,
     "margin_inr": 1203.13,
-    "margin_released": 0.0,
-    "rem_wallet": 1.0,
+    "margin_released": 1203.13,
+    "rem_wallet": 0.0,
     "leverage": 3,
     "fx": 92.078227,
     "risk_inr": 138.94,
-    "fees_usd": 0.019599564,
-    "realized_usd": 0.0,
+    "fees_usd": 0.04,
+    "realized_usd": -1.508925,
     "stage": 0,
-    "remaining": 1.0,
-    "mfe_R": 0.8921212121212105,
-    "mae_R": 0.5236363636363629,
-    "exits": [],
+    "remaining": 0,
+    "mfe_R": 0.89,
+    "mae_R": 1.37,
+    "exits": [
+     {
+      "ts": "2026-12-17T04:34:05+00:00",
+      "kind": "STOP-LOSS",
+      "price": 55.6425,
+      "frac": 1.0,
+      "pnl_inr": -138.94
+     }
+    ],
     "events": [
      {
       "ts": "2026-12-16T15:00:13+00:00",
       "type": "OPENED",
       "price": 53.58,
       "note": "qty 0.7316 MSTR, margin \u20b91,203"
+     },
+     {
+      "ts": "2026-12-17T04:34:05+00:00",
+      "type": "STOP-LOSS",
+      "price": 55.6425,
+      "note": "100% of position, P/L -\u20b9139"
+     },
+     {
+      "ts": "2026-12-17T04:34:05+00:00",
+      "type": "CLOSED",
+      "price": 55.6425,
+      "note": "STOP-LOSS"
      }
     ],
     "created": "2026-12-16T15:00:13+00:00",
-    "last_ts": 1797461100000.0,
+    "last_ts": 1797480900000.0,
     "expiry_h": 24,
     "cfg": {
      "enabled": true,
@@ -104475,7 +104736,7 @@
      "text": "DOWNTREND (medium) | volatility NORMAL | breadth 50% coins upar (mixed (sab alag-alag)) | BTC 24h -3.6%, 7d -14.1%",
      "ts": "2026-12-16T15:00:13+00:00"
     },
-    "last_px": 54.2,
+    "last_px": 56.28,
     "path": {
      "1h": {
       "mfe": 0.86,
@@ -104527,7 +104788,40 @@
      "volume_ratio": 0.8
     },
     "mstatus": "\ud83d\udfe2 HOLD: THESIS INTACT",
-    "mts": "2026-12-16T23:01:44+00:00"
+    "mts": "2026-12-16T23:01:44+00:00",
+    "closed": "2026-12-17T04:34:05+00:00",
+    "outcome": "STOP-LOSS",
+    "exit": 55.6425,
+    "R": -1.026,
+    "pnl_inr": -142.62,
+    "net_usd": -1.55,
+    "gross_usd": -1.51,
+    "hold_h": 13.6,
+    "regime_exit": {
+     "trend": "DOWN",
+     "strength": "weak",
+     "vol": "NORMAL",
+     "breadth": 61,
+     "r24": -2.57,
+     "text": "DOWNTREND (weak) | volatility NORMAL | breadth 61% coins upar (zyada coins upar) | BTC 24h -2.6%, 7d -12.8%",
+     "ts": "2026-12-16T23:01:44+00:00"
+    },
+    "explain": {
+     "cause": "other_loss",
+     "kind": "loss",
+     "text": "Stop-loss laga (-1.03R, 14h, best 0.9R). Normal loss: har strategy me kuch loss aate hi hain. Entry ke time market: DOWNTREND (medium) | volatility NORMAL | breadth 50% coins upar (mixed (sab alag-alag)) | BTC 24h -3.6%, 7d -14.1%."
+    },
+    "lesson": "Dheere-dheere haar (14 ghante, best +0.9R): trend kamzor pad gaya aur bhaav kabhi hamare favour mein nahi gaya.",
+    "feedback": {
+     "auto": {
+      "result": "LOSS",
+      "verdict": "\ud83d\udfe1 Normal haar: sirf tay risk (-1.0R) gaya. Is tarah ki strategy mein aksar 3 mein 2 trade harte hain.",
+      "plan_followed": true,
+      "best_R": 0.89,
+      "worst_R": 1.37
+     },
+     "user": null
+    }
    }
   },
   "BTC-LONG-20261216-002": {
@@ -104549,10 +104843,10 @@
    "regime": "UNCLEAR / NO-TRADE",
    "why": "For: price near range low, failed breakdown / liquidity sweep, selling volume fading, momentum turning up | Against: no higher low yet, no compression",
    "status": "OPEN",
-   "outcome": "T1 REACHED",
+   "outcome": "T2 REACHED",
    "closed": null,
    "closed_ist": "",
-   "best_move_pts": 1219.0999999999985,
+   "best_move_pts": 2361.5999999999985,
    "worst_dip_pts": 435.40000000000146,
    "user_rating": "",
    "user_note": "",
@@ -104580,6 +104874,18 @@
      "type": "EXHAUSTION WATCH",
      "price": 43824.1,
      "note": ""
+    },
+    {
+     "time_ist": "17 Dec 2026, 10:04 AM IST",
+     "type": "T2 HIT",
+     "price": 44863.594285714295,
+     "note": ""
+    },
+    {
+     "time_ist": "17 Dec 2026, 10:04 AM IST",
+     "type": "SL MOVED",
+     "price": 43935.497142857144,
+     "note": ""
     }
    ],
    "raw": {
@@ -104603,7 +104909,7 @@
      42911.601428571434,
      43039.33285714286
     ],
-    "sl": 43007.4,
+    "sl": 43935.497142857144,
     "sl0": 42388.66857142857,
     "t1": 43935.497142857144,
     "t2": 44863.594285714295,
@@ -104613,11 +104919,11 @@
     "move_class": "LARGE",
     "risk": "Medium",
     "created": "2026-12-16T17:20:31+00:00",
-    "last_ts": 1797462000000.0,
-    "mfe": 1219.0999999999985,
+    "last_ts": 1797481800000.0,
+    "mfe": 2361.5999999999985,
     "mae": 435.40000000000146,
-    "status": "HOLD / PROTECT PROFIT",
-    "outcome": "T1 REACHED",
+    "status": "EXTENDED MOVE WATCH",
+    "outcome": "T2 REACHED",
     "events": [
      {
       "id": "BTC-LONG-20261216-002-1",
@@ -104646,11 +104952,25 @@
       "ts": "2026-12-16T20:56:23+00:00",
       "price": 43824.1,
       "note": ""
+     },
+     {
+      "id": "BTC-LONG-20261216-002-5",
+      "type": "T2 HIT",
+      "ts": "2026-12-17T04:34:05+00:00",
+      "price": 44863.594285714295,
+      "note": ""
+     },
+     {
+      "id": "BTC-LONG-20261216-002-6",
+      "type": "SL MOVED",
+      "ts": "2026-12-17T04:34:05+00:00",
+      "price": 43935.497142857144,
+      "note": ""
      }
     ],
     "user": {}
    }
   }
  },
- "updated": "2026-12-16T23:02:24+00:00"
+ "updated": "2026-12-17T04:34:40+00:00"
 }
