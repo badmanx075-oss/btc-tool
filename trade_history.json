@@ -105006,7 +105006,7 @@
     "move_class": "LARGE",
     "risk": "Medium",
     "created": "2026-12-16T17:20:31+00:00",
-    "last_ts": 1797522900000.0,
+    "last_ts": 1797523200000.0,
     "mfe": 3126.0,
     "mae": 435.40000000000146,
     "status": "EXHAUSTION WATCH",
@@ -105105,20 +105105,28 @@
    },
    "entry_context": null,
    "grade": "A",
-   "status": "OPEN",
-   "outcome": "",
-   "closed": null,
-   "closed_ist": "",
-   "exit": null,
-   "R": null,
-   "pnl_inr": null,
-   "fees_usd": 0.03662326125,
-   "hold_h": null,
-   "best_R": 1.6497297297297309,
-   "worst_R": 0.3178378378378367,
-   "exits": [],
-   "lesson": "",
-   "auto_feedback": "",
+   "status": "CLOSED",
+   "outcome": "SMART EXIT",
+   "closed": "2026-12-17T16:02:16+00:00",
+   "closed_ist": "17 Dec 2026, 09:32 PM IST",
+   "exit": 3.104,
+   "R": 1.783,
+   "pnl_inr": 246.79,
+   "fees_usd": 0.07,
+   "hold_h": 3.0,
+   "best_R": 1.85,
+   "worst_R": 0.32,
+   "exits": [
+    {
+     "ts": "2026-12-17T16:02:16+00:00",
+     "kind": "SMART EXIT",
+     "price": 3.104,
+     "frac": 1.0,
+     "pnl_inr": 253.42
+    }
+   ],
+   "lesson": "Smart exit (move poora hone ke sanket (thakaan 10/100, +1.8R)): +1.8R par band kiya, taaki trade lamba na chale. Fixed rule se tulna review pack mein hoti hai.",
+   "auto_feedback": "\u2705 Achha trade: plan ke mutabik +1.8R. Best move +1.9R tak gayi, uska 96% pakda.",
    "user_rating": "",
    "user_note": "",
    "user_feedback_ist": "",
@@ -105129,6 +105137,18 @@
      "type": "OPENED",
      "price": 3.225,
      "note": "qty 22.7121 NG, margin \u20b92,251"
+    },
+    {
+     "time_ist": "17 Dec 2026, 09:32 PM IST",
+     "type": "SMART EXIT",
+     "price": 3.104,
+     "note": "100% of position, P/L \u20b9253"
+    },
+    {
+     "time_ist": "17 Dec 2026, 09:32 PM IST",
+     "type": "CLOSED",
+     "price": 3.104,
+     "note": "SMART EXIT"
     }
    ],
    "raw": {
@@ -105152,28 +105172,48 @@
     "qty_btc": 22.7121,
     "notional_usd": 73.25,
     "margin_inr": 2251.44,
-    "margin_released": 0.0,
-    "rem_wallet": 1.0,
+    "margin_released": 2251.44,
+    "rem_wallet": 0.0,
     "leverage": 3,
     "fx": 92.213571,
     "risk_inr": 138.38,
-    "fees_usd": 0.03662326125,
-    "realized_usd": 0.0,
+    "fees_usd": 0.07,
+    "realized_usd": 2.7481641,
     "stage": 0,
-    "remaining": 1.0,
-    "mfe_R": 1.6497297297297309,
-    "mae_R": 0.3178378378378367,
-    "exits": [],
+    "remaining": 0,
+    "mfe_R": 1.85,
+    "mae_R": 0.32,
+    "exits": [
+     {
+      "ts": "2026-12-17T16:02:16+00:00",
+      "kind": "SMART EXIT",
+      "price": 3.104,
+      "frac": 1.0,
+      "pnl_inr": 253.42
+     }
+    ],
     "events": [
      {
       "ts": "2026-12-17T13:01:16+00:00",
       "type": "OPENED",
       "price": 3.225,
       "note": "qty 22.7121 NG, margin \u20b92,251"
+     },
+     {
+      "ts": "2026-12-17T16:02:16+00:00",
+      "type": "SMART EXIT",
+      "price": 3.104,
+      "note": "100% of position, P/L \u20b9253"
+     },
+     {
+      "ts": "2026-12-17T16:02:16+00:00",
+      "type": "CLOSED",
+      "price": 3.104,
+      "note": "SMART EXIT"
      }
     ],
     "created": "2026-12-17T13:01:16+00:00",
-    "last_ts": 1797521400000.0,
+    "last_ts": 1797522300000.0,
     "expiry_h": 24,
     "cfg": {
      "enabled": true,
@@ -105215,7 +105255,7 @@
      "text": "SIDEWAYS (range) (weak) | volatility NORMAL | breadth 83% coins upar (sab coins ek saath upar) | BTC 24h +3.4%, 7d -5.5%",
      "ts": "2026-12-17T13:01:16+00:00"
     },
-    "last_px": 3.117,
+    "last_px": 3.104,
     "path": {
      "1h": {
       "mfe": 0.8,
@@ -105229,10 +105269,10 @@
      }
     },
     "mgmt": {
-     "status": "\ud83d\udfe1 HOLD BUT PROTECT PROFIT",
-     "stage": "TARGET APPROACHING",
-     "uR": 1.63,
-     "mfe_R": 1.63,
+     "status": "\ud83d\udfe0 PROFIT-BOOKING ZONE",
+     "stage": "PROFIT BOOKING",
+     "uR": 1.83,
+     "mfe_R": 1.83,
      "exhaustion": 10,
      "reversal_flags": {
       "structure_break": false,
@@ -105240,18 +105280,53 @@
       "gave_back": false
      },
      "reasons": [
-      "Momentum trend ke saath chal raha hai (pichle 3 ghante +4.4 ATR)",
-      "Volume theek hai (normal ka 2.9 guna)"
+      "Momentum trend ke saath chal raha hai (pichle 3 ghante +2.9 ATR)",
+      "Volume theek hai (normal ka 2.7 guna)",
+      "Target bahut paas hai"
      ],
      "stop_advice": "Stop breakeven ($3.225) par le jaana soch sakte ho",
      "suggested_sl": 3.2,
-     "hold_vs_book": "Hold: target 0.4R door, stop tak 1.6R (R/R 0.2). Abhi book karo to +1.6R pakka.",
+     "hold_vs_book": "Hold: target 0.2R door, stop tak 1.8R (R/R 0.1). Abhi book karo to +1.8R pakka.",
      "next_zone": 3.1,
-     "momentum_atr": 4.35,
-     "volume_ratio": 2.88
+     "momentum_atr": 2.92,
+     "volume_ratio": 2.69
     },
     "mstatus": "\ud83d\udfe1 HOLD BUT PROTECT PROFIT",
-    "mts": "2026-12-17T15:52:13+00:00"
+    "mts": "2026-12-17T15:52:13+00:00",
+    "smart_reason": "move poora hone ke sanket (thakaan 10/100, +1.8R)",
+    "closed": "2026-12-17T16:02:16+00:00",
+    "outcome": "SMART EXIT",
+    "exit": 3.104,
+    "R": 1.783,
+    "pnl_inr": 246.79,
+    "net_usd": 2.68,
+    "gross_usd": 2.75,
+    "hold_h": 3.0,
+    "regime_exit": {
+     "trend": "RANGE",
+     "strength": "weak",
+     "vol": "NORMAL",
+     "breadth": 90,
+     "r24": 6.28,
+     "text": "SIDEWAYS (range) (weak) | volatility NORMAL | breadth 90% coins upar (sab coins ek saath upar) | BTC 24h +6.3%, 7d -3.6%",
+     "ts": "2026-12-17T16:02:16+00:00"
+    },
+    "explain": {
+     "cause": "clean_win",
+     "kind": "win",
+     "text": "Smart-exit ne move poora hone par kamaya (+1.78R, best 1.9R tak gaya). Entry ke time market: SIDEWAYS (range) (weak) | volatility NORMAL | breadth 83% coins upar (sab coins ek saath upar) | BTC 24h +3.4%, 7d -5.5%."
+    },
+    "lesson": "Smart exit (move poora hone ke sanket (thakaan 10/100, +1.8R)): +1.8R par band kiya, taaki trade lamba na chale. Fixed rule se tulna review pack mein hoti hai.",
+    "feedback": {
+     "auto": {
+      "result": "WIN",
+      "verdict": "\u2705 Achha trade: plan ke mutabik +1.8R. Best move +1.9R tak gayi, uska 96% pakda.",
+      "plan_followed": true,
+      "best_R": 1.85,
+      "worst_R": 0.32
+     },
+     "user": null
+    }
    }
   },
   "SB-GRAM-SHORT-20261217-001": {
@@ -105355,7 +105430,7 @@
      }
     ],
     "created": "2026-12-17T14:01:29+00:00",
-    "last_ts": 1797521400000.0,
+    "last_ts": 1797522300000.0,
     "expiry_h": 24,
     "cfg": {
      "enabled": true,
@@ -105397,18 +105472,23 @@
      "text": "SIDEWAYS (range) (weak) | volatility NORMAL | breadth 83% coins upar (sab coins ek saath upar) | BTC 24h +4.0%, 7d -5.4%",
      "ts": "2026-12-17T14:01:29+00:00"
     },
-    "last_px": 0.7544,
+    "last_px": 0.7558,
     "path": {
      "1h": {
       "mfe": 0.0,
       "mae": 0.57,
       "uR": -0.54
+     },
+     "2h": {
+      "mfe": 0.0,
+      "mae": 0.64,
+      "uR": -0.37
      }
     },
     "mgmt": {
      "status": "\ud83d\udfe2 HOLD: THESIS INTACT",
      "stage": "ENTRY",
-     "uR": -0.32,
+     "uR": -0.37,
      "mfe_R": 0.0,
      "exhaustion": 0,
      "reversal_flags": {
@@ -105417,15 +105497,15 @@
       "gave_back": false
      },
      "reasons": [
-      "Momentum trend ke saath chal raha hai (pichle 3 ghante +0.7 ATR)",
-      "Volume theek hai (normal ka 1.3 guna)"
+      "Momentum trend ke saath chal raha hai (pichle 3 ghante +0.8 ATR)",
+      "Volume theek hai (normal ka 1.6 guna)"
      ],
      "stop_advice": "Stop jaisa hai waisa rakho",
      "suggested_sl": 0.8,
-     "hold_vs_book": "Hold: target 2.3R door, stop tak 0.7R (R/R 3.4). Abhi book karo to +-0.3R pakka.",
+     "hold_vs_book": "Hold: target 2.4R door, stop tak 0.6R (R/R 3.7). Abhi book karo to +-0.4R pakka.",
      "next_zone": 0.7,
-     "momentum_atr": 0.71,
-     "volume_ratio": 1.34
+     "momentum_atr": 0.78,
+     "volume_ratio": 1.64
     },
     "mstatus": "\ud83d\udfe2 HOLD: THESIS INTACT",
     "mts": "2026-12-17T14:06:32+00:00"
@@ -105532,7 +105612,7 @@
      }
     ],
     "created": "2026-12-17T15:01:43+00:00",
-    "last_ts": 1797521400000.0,
+    "last_ts": 1797522300000.0,
     "expiry_h": 24,
     "cfg": {
      "enabled": true,
@@ -105574,13 +105654,19 @@
      "text": "SIDEWAYS (range) (weak) | volatility NORMAL | breadth 86% coins upar (sab coins ek saath upar) | BTC 24h +5.9%, 7d -3.9%",
      "ts": "2026-12-17T15:01:43+00:00"
     },
-    "last_px": 36.01,
-    "path": {},
+    "last_px": 35.98,
+    "path": {
+     "1h": {
+      "mfe": 0.31,
+      "mae": 0.1,
+      "uR": 0.16
+     }
+    },
     "mgmt": {
      "status": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
      "stage": "ENTRY",
-     "uR": 0.15,
-     "mfe_R": 0.15,
+     "uR": 0.16,
+     "mfe_R": 0.16,
      "exhaustion": 10,
      "reversal_flags": {
       "structure_break": false,
@@ -105588,15 +105674,15 @@
       "gave_back": false
      },
      "reasons": [
-      "Momentum trend ke saath chal raha hai (pichle 3 ghante +2.8 ATR)",
-      "Volume theek hai (normal ka 2.2 guna)"
+      "Momentum trend ke saath chal raha hai (pichle 3 ghante +3.0 ATR)",
+      "Volume theek hai (normal ka 2.5 guna)"
      ],
      "stop_advice": "Stop jaisa hai waisa rakho",
      "suggested_sl": 39.5,
      "hold_vs_book": "Hold: target 1.8R door, stop tak 1.2R (R/R 1.6). Abhi book karo to +0.2R pakka.",
      "next_zone": 31.9,
-     "momentum_atr": 2.76,
-     "volume_ratio": 2.19
+     "momentum_atr": 2.96,
+     "volume_ratio": 2.51
     },
     "mstatus": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
     "mts": "2026-12-17T15:57:13+00:00"
@@ -105644,7 +105730,7 @@
    "pnl_inr": null,
    "fees_usd": 0.020805091999999997,
    "hold_h": null,
-   "best_R": 0.3436363636363627,
+   "best_R": 0.37545454545454265,
    "worst_R": 0.01909090909090979,
    "exits": [],
    "lesson": "",
@@ -105691,7 +105777,7 @@
     "realized_usd": 0.0,
     "stage": 0,
     "remaining": 1.0,
-    "mfe_R": 0.3436363636363627,
+    "mfe_R": 0.37545454545454265,
     "mae_R": 0.01909090909090979,
     "exits": [],
     "events": [
@@ -105703,7 +105789,7 @@
      }
     ],
     "created": "2026-12-17T15:01:43+00:00",
-    "last_ts": 1797521400000.0,
+    "last_ts": 1797522300000.0,
     "expiry_h": 24,
     "cfg": {
      "enabled": true,
@@ -105745,13 +105831,19 @@
      "text": "SIDEWAYS (range) (weak) | volatility NORMAL | breadth 86% coins upar (sab coins ek saath upar) | BTC 24h +5.9%, 7d -3.9%",
      "ts": "2026-12-17T15:01:43+00:00"
     },
-    "last_px": 43.27,
-    "path": {},
+    "last_px": 43.25,
+    "path": {
+     "1h": {
+      "mfe": 0.38,
+      "mae": 0.02,
+      "uR": 0.21
+     }
+    },
     "mgmt": {
      "status": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
      "stage": "ENTRY",
-     "uR": 0.2,
-     "mfe_R": 0.2,
+     "uR": 0.21,
+     "mfe_R": 0.21,
      "exhaustion": 10,
      "reversal_flags": {
       "structure_break": false,
@@ -105759,20 +105851,20 @@
       "gave_back": false
      },
      "reasons": [
-      "Momentum trend ke saath chal raha hai (pichle 3 ghante +2.2 ATR)",
-      "Volume theek hai (normal ka 1.2 guna)"
+      "Momentum trend ke saath chal raha hai (pichle 3 ghante +3.0 ATR)",
+      "Volume theek hai (normal ka 1.5 guna)"
      ],
      "stop_advice": "Stop jaisa hai waisa rakho",
      "suggested_sl": 45.2,
      "hold_vs_book": "Hold: target 1.8R door, stop tak 1.2R (R/R 1.5). Abhi book karo to +0.2R pakka.",
      "next_zone": 41.2,
-     "momentum_atr": 2.21,
-     "volume_ratio": 1.23
+     "momentum_atr": 3.0,
+     "volume_ratio": 1.5
     },
     "mstatus": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
     "mts": "2026-12-17T15:06:44+00:00"
    }
   }
  },
- "updated": "2026-12-17T15:57:41+00:00"
+ "updated": "2026-12-17T16:02:49+00:00"
 }
