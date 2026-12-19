@@ -297,3 +297,27 @@ Band bucket ke shadow results "jo pehle khatam hue" us order me ginte the, isliy
 - Position limit pehle jaisi: global 5 (daily strategies ki apni alag limit 8, taaki slots na chheenein).
 - Regime: ab "DOWN" tab bhi dikhata hai jab >=70% coins girte hon + BTC 7 din me -2% se zyada + 50h average ke neeche (UP ka ulta).
 - Dobara per-strategy wallet chahiye to config `wallet.per_strategy_wallets: true`.
+
+
+## Update 19 Dec: strategy wallets wapas ON
+- `config.py`: `wallet.per_strategy_wallets = True`. Sirf CHALU strategies ko ₹50,000 wallet milta hai (Trend Pullback, Session Breakout, Donchian, RSI2 = total ₹2,00,000). Band strategies (BB, Confluence, Early Signal) ka record sirf report me.
+- Purane trades unki strategy ke wallet me jud jaate hain (Trend Pullback ≈₹47.4k, Session Breakout ≈₹50.1k).
+- Wapas ek wallet chahiye to `per_strategy_wallets: False`.
+
+
+## Update 19 Dec (2): 10 nayi strategies + har strategy ka section + Notes
+**Upload:** newstrats.py (NAYA), notes.py (NAYA), daily.py, strategies.py, config.py, paper.py, explain.py, app.py. Phir scan cancel -> Run workflow.
+
+1. **10 nayi paper strategies**, har ek ka apna ₹50,000 wallet (kul 14 wallet = ₹7,00,000 virtual). Sab UNPROVEN, risk chhota (intraday 0.3%, daily 0.2% apne wallet ka):
+   Liquidity Sweep+MSS, Value Area+VWAP, Multi-Timeframe, Breakout+Retest, Z-Score Reversion, Momentum Acceleration, Volatility Squeeze, ETH/BTC Relative Strength (sirf ETH), Momentum 20d (daily), EMA 10/30 cross (daily).
+   Intraday wali 10 bade coins par (BTC ETH SOL BNB XRP DOGE ADA AVAX LINK LTC), max 3 positions, 6h cooldown, stop/2R target/48h expiry. Auto-gate unpar lagta hai (20 trade ke baad); daily wali gate se bahar.
+2. **Nahi jodi:** Order Book Imbalance, Cross-Exchange Arbitrage, Liquidation, CVD, Absorption (free data me history/tick data nahi: nakli result banta). Funding+OI aur Adaptive-Regime alag se (regime module already hai).
+3. **Dashboard:** "💼 Strategy Wallets" tab me har strategy ka apna expander-section (wallet, kya karti hai, kab chalti/fail hoti hai, kyu jeeti/haari, last 10 trades). Naya tab nahi joda.
+4. **🔒 Notes:** sidebar (upar-left ka > arrow) me. Password sirf Streamlit Secrets me `NOTES_PIN = "..."`. File server par encrypted (cryptography ho to). Streamlit sleep/redeploy par kho sakti hai: "Backup" download ya Telegram backup use karo.
+
+
+## V15 backtest (8 nayi intraday strategies)
+1. `backtest_v15.py` repo ke main folder me, `research_v15.yml` `.github/workflows/` me upload karo. (newstrats.py, daily.py, strategies.py, config.py bhi upload ho chuki honi chahiye: backtest wahi live code chalata hai.)
+2. GitHub -> Actions -> **research_v15** -> Run workflow (months = 24). ~15-25 minute.
+3. Khatam hone par `backtest_v15_summary.txt` repo me aa jaata hai: use khol ke yahan paste karo.
+- Koi setting tune nahi hui; last 40% out-of-sample hai. PROMISING sirf tab jab n>=100, t>=2.5 aur dono hisse positive. Funding model nahi hai.
