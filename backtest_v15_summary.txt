@@ -1,0 +1,23 @@
+V15 BACKTEST: 8 new intraday strategies, live code + live default settings, 10 coins, 24 months of 1H data.
+Period 2024-12-16 -> 2026-12-19; split at 2026-03-01 (first 60% / last 40%).
+Costs 0.07%/side. Stop is checked before target in the same candle. No tuning on this data. Funding not modelled.
+
+liq_sweep_mss: n=797 win 42.2% (breakeven 41.3%) avgR +0.019 PF 1.03 t=0.43 sumR +14.9 maxDD 27.0R hold 28.4h
+    first60: n=499 avgR +0.023 | last40: n=298 avgR +0.011 | LONG n=401 +0.009 | SHORT n=396 +0.029  -> not proven
+vwap_profile: n=2333 win 36.3% (breakeven 42.6%) avgR -0.164 PF 0.77 t=-5.94 sumR -383.7 maxDD 383.5R hold 10.8h
+    first60: n=1464 avgR -0.147 | last40: n=869 avgR -0.194 | LONG n=1173 -0.150 | SHORT n=1160 -0.179  -> not proven
+mtf_confluence: n=657 win 38.2% (breakeven 37.7%) avgR +0.012 PF 1.02 t=0.24 sumR +7.8 maxDD 46.0R hold 23.5h
+    first60: n=424 avgR +0.061 | last40: n=233 avgR -0.077 | LONG n=139 +0.260 | SHORT n=518 -0.055  -> not proven
+breakout_retest: n=2729 win 36.5% (breakeven 38.7%) avgR -0.057 PF 0.91 t=-2.22 sumR -156.2 maxDD 182.1R hold 16.5h
+    first60: n=1653 avgR -0.062 | last40: n=1076 avgR -0.050 | LONG n=1267 -0.074 | SHORT n=1462 -0.043  -> not proven
+zscore_reversion: n=962 win 33.7% (breakeven 35.9%) avgR -0.068 PF 0.91 t=-1.4 sumR -65.4 maxDD 76.1R hold 15.1h
+    first60: n=586 avgR -0.116 | last40: n=376 avgR +0.007 | LONG n=500 -0.202 | SHORT n=462 +0.077  -> not proven
+momentum_accel: n=1121 win 35.3% (breakeven 36.5%) avgR -0.036 PF 0.95 t=-0.84 sumR -39.9 maxDD 67.8R hold 11.0h
+    first60: n=697 avgR -0.016 | last40: n=424 avgR -0.067 | LONG n=524 +0.106 | SHORT n=597 -0.160  -> not proven
+vol_squeeze: n=1677 win 36.0% (breakeven 38.1%) avgR -0.061 PF 0.91 t=-1.79 sumR -102.3 maxDD 120.0R hold 13.5h
+    first60: n=951 avgR +0.001 | last40: n=726 avgR -0.143 | LONG n=800 -0.098 | SHORT n=877 -0.027  -> not proven
+btc_eth_rs: n=238 win 42.0% (breakeven 36.5%) avgR +0.162 PF 1.26 t=1.71 sumR +38.4 maxDD 17.7R hold 13.6h
+    first60: n=152 avgR +0.329 | last40: n=86 avgR -0.135 | LONG n=126 +0.111 | SHORT n=112 +0.218  -> not proven
+
+VERDICT: NO strategy passed (n>=100, t>=2.5, both periods positive). Treat all of them as unproven; see live paper results.
+Remember: 8 strategies were tried, so one can look good by luck. A pass here only earns a small-risk live test.
