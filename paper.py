@@ -1,7 +1,7 @@
 """Paper trading engine: virtual wallet with ledger, strategy registry, staged exits, remarks + feedback. NO real orders are ever placed.
 Rules live in config.json (settings), strategies.py (entries) and lifecycle.py (exits)."""
 import datetime as dt, requests, time
-import universe, fmt, gate, regime, explain, daily
+import universe, fmt, gate, regime, explain, daily, newstrats
 import moveradar as MR, methods as MT, timing as TM, confirm as CF, engine as E, backtest_v4 as W4, learn, config, wallet, lifecycle, advisor, review, strategies as ST
 from config import inr
 
@@ -209,7 +209,7 @@ def open_position(P, C, name, sg, now, h15, fxr, send, sym="BTC"):
     rpct = sc["risk_pct"] * (float(sc.get("long_risk_mult", 1.0)) if k == 1 else 1.0); qty = (Wl["cash"] + Wl["margin"]) * rpct / 100 / (sg["risk"] * fxr); cap = Wl["cash"] * 0.99 / (e * fxr * (1 / lev + fee)); capped = qty > cap; qty = min(qty, cap)
     step = C["wallet"].get("qty_step", 0.0001); qty = round(int(qty / step) * step, 6)
     if qty < step: jlog(P, now, "SKIPPED", f"{name} {'LONG' if k == 1 else 'SHORT'} signal skipped: not enough free balance"); return False
-    P["n"][key] = P["n"].get(key, 0) + 1; side = "LONG" if k == 1 else "SHORT"; tid = f"{ {'trend_pullback': 'TP', 'session_breakout': 'SB', 'confluence': 'CF', 'analog_edge': 'AE', 'bb_rsi_vol': 'BB', 'donchian_trend': 'DT', 'rsi2_pullback': 'R2'}.get(name, 'ES') }{'' if sym == 'BTC' else '-' + sym}-{side}-{now.strftime('%Y%m%d')}-{P['n'][key]:03d}"
+    P["n"][key] = P["n"].get(key, 0) + 1; side = "LONG" if k == 1 else "SHORT"; tid = f"{ {'trend_pullback': 'TP', 'session_breakout': 'SB', 'confluence': 'CF', 'analog_edge': 'AE', 'bb_rsi_vol': 'BB', 'donchian_trend': 'DT', 'rsi2_pullback': 'R2', 'liq_sweep_mss': 'LS', 'vwap_profile': 'VP', 'mtf_confluence': 'MT', 'breakout_retest': 'BR', 'zscore_reversion': 'ZR', 'momentum_accel': 'MA', 'vol_squeeze': 'VS', 'btc_eth_rs': 'RS', 'tsmom_daily': 'TM', 'ema_cross_daily': 'EC'}.get(name, 'ES') }{'' if sym == 'BTC' else '-' + sym}-{side}-{now.strftime('%Y%m%d')}-{P['n'][key]:03d}"
     notional = qty * e; margin = notional * fxr / lev; fee_usd = fee * notional
     t = dict(id=tid, strategy=name, sym=sym, key=key, label=sc.get("label", name) + ("" if sym == "BTC" else f" · {sym}"), side=k, entry=e, sl0=sg["sl"], sl=sg["sl"], risk=sg["risk"], mode=sg["mode"], tp=sg.get("tp"), t1=sg.get("t1"), t2=sg.get("t2"), t3=sg.get("t3"),
              partial=sc.get("partial_pct", 50) / 100, qty=qty, qty_btc=qty, notional_usd=round(notional, 2), margin_inr=round(margin, 2), margin_released=0.0, rem_wallet=1.0, leverage=lev, fx=fxr,
@@ -217,7 +217,7 @@ def open_position(P, C, name, sg, now, h15, fxr, send, sym="BTC"):
              last_ts=float(h15.ts.iloc[-1]), expiry_h=sc["expiry_hours"], cfg=config.snapshot(C, name), ctx=sg["ctx"], entry_ctx=sg.get("entry_ctx"), confirm_lvl=sg.get("confirm"), grade=review.grade(name, sg["ctx"]), why=sg["why"], capped=bool(capped))
     ev(t, now, "OPENED", e, f"qty {qty} {sym}, margin {inr(margin)}"); t["regime"] = regime.tag(P); wallet.lock(P, now, tid, margin, fee_usd * fxr, strat=name); P["pos"][key] = t; P["last_entry"][key] = now.timestamp() * 1000
     order(P, now, tid, "BUY" if k == 1 else "SELL", qty, e, "entry (market, paper fill)"); jlog(P, now, "OPENED", f"{tid} {side} {qty} {sym} at ${e:,.{D(t)}f} (margin {inr(margin)})"); Wl = wallet.of(P, C, name, now)
-    d_ = D(t); plan = (f"Stop-loss ${t['sl']:,.{d_}f} | Target ${t['tp']:,.{d_}f} ({sc.get('target_r')}R)" if sg["mode"] == "fixed" else
+    d_ = D(t); plan = (f"Stop-loss ${t['sl']:,.{d_}f} | {('Target $' + format(t['tp'], ',.' + str(d_) + 'f') + ' (' + str(sc.get('target_r')) + 'R)') if sc.get('target_r') else 'Koi fixed target nahi: exit signal/trailing stop se'}" if sg["mode"] == "fixed" else
             f"Stop-loss ${t['sl']:,.{d_}f} | T1 ${t['t1']:,.{d_}f} ({sc['partial_pct']}% booked, stop to entry) | T2 ${t['t2']:,.{d_}f} (rest)")
     if C["alerts"].get("paper_open"):
         send(f"📝 PAPER ORDER PLACED (virtual)  🕒 {config.ist(now, C)} IST\n{fmt.sline(t)} | Grade {t['grade']}\nOrder ID: {tid}\nAction: {'BUY' if k == 1 else 'SELL'} ({side}) {sym}USDT Perpetual\nQty: {qty} {sym} @ ${e:,.{d_}f}\n"
@@ -329,6 +329,7 @@ def run(S, send, now, scan=None):
         if t.get("strategy") in daily.STRATS:                       # daily strategies: own exits (trailing N-day low / RSI2 back up); the 10h stall smart-exit would kill them
             if daily.step(P, C, t, fd[2], now, send, apply_exit, finalize): continue
             continue
+        if t.get("strategy") in newstrats.INTRADAY: continue          # new intraday strategies: plain stop / 2R target / 48h expiry (no stall smart-exit; stats first, tuning later)
         if C["alerts"].get("advice"): advise(P, C, t, fd[1], fd[2], now, send)
         if smart_exit(S, P, C, t, fd[1], fd[2], now, send): continue
         if SY(t) == "BTC":

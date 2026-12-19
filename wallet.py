@@ -44,7 +44,7 @@ def init_strategies(P, C, now, names):
     if "wallets" not in P:
         P["wallets"] = {}; old = dict(P["wallet"]); P["wallet_old"] = dict(start=old.get("start"), cash=old.get("cash"), margin=old.get("margin"), note="single shared wallet before per-strategy wallets (14 Dec); its ledger continues as the TOTAL ledger")
         start = float(C["wallet"].get("per_strategy_start_inr", 50000)); closed = P.get("closed") or []
-        for name in sorted(set(names) | {t.get("strategy") for t in closed if t.get("strategy")}):
+        for name in sorted(set(names) | {t.get("strategy") for t in (P.get("pos") or {}).values() if t and t.get("strategy")}):      # only ACTIVE strategies (+ any with an open trade) get a wallet; stopped strategies stay in the report only
             W = P["wallets"][name] = dict(start=start, cash=0.0, margin=0.0, touched=True, ledger=[], peak=start, max_dd_pct=0.0, created=now.isoformat(timespec="seconds"))
             mine = [t for t in closed if t.get("strategy") == name]; eq = start; pk = start; dd = 0.0
             for t in sorted(mine, key=lambda x: x.get("closed") or ""):
@@ -96,8 +96,14 @@ def mark(W):
 def strategies_text(P, C=None):
     R = strat_rows(P, C)
     if not R: return summary(P)
-    L = ["💼 STRATEGY-WISE RESULT (paisa ek hi shared wallet me; hisaab har strategy ka alag)"]
-    for r in R: L.append(f"{'🟢' if r['net'] >= 0 else '🔴'} {r['label']}: net ₹{r['net']:+,.0f} | trades {r['n']} win {r['win']}% avg {r['avgR']:+.2f}R | worst giravat ₹{r['dd']:,.0f} | open ₹{r['open_margin']:,.0f}")
+    Ws = P.get("wallets") or {}
+    L = ["💼 STRATEGY WALLETS (har chalu strategy ka apna ₹ wallet)" if Ws else "💼 STRATEGY-WISE RESULT (paisa ek hi shared wallet me; hisaab har strategy ka alag)"]
+    for n, W_ in sorted(Ws.items()): e_ = eq(W_); L.append(f"{'🟢' if e_ >= W_['start'] else '🔴'} {((C or {}).get('strategies', {}).get(n) or {}).get('label', n)}: wallet ₹{e_:,.0f} ({(e_ / W_['start'] - 1) * 100:+.1f}%) | free ₹{W_['cash']:,.0f} | open ₹{W_['margin']:,.0f} | max DD {W_.get('max_dd_pct', 0)}%")
+    if Ws: L.append("\nPurani/band strategies ka record (sirf report):")
+    for r in R:
+        if r["name"] in Ws: continue
+        L.append(f"{'🟢' if r['net'] >= 0 else '🔴'} {r['label']}: net ₹{r['net']:+,.0f} | trades {r['n']} win {r['win']}% avg {r['avgR']:+.2f}R")
+    for r in ([] if Ws else R): L.append(f"{'🟢' if r['net'] >= 0 else '🔴'} {r['label']}: net ₹{r['net']:+,.0f} | trades {r['n']} win {r['win']}% avg {r['avgR']:+.2f}R | worst giravat ₹{r['dd']:,.0f} | open ₹{r['open_margin']:,.0f}")
     L.append("\n" + summary(P)); return "\n".join(L)
 
 def collapse(P, C, now):

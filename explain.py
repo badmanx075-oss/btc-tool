@@ -76,3 +76,21 @@ def report(closed, name=None):
 def text(P, C, name=None):
     cl = P.get("closed", []); names = [name] if name else sorted({t.get("strategy") for t in cl if t.get("strategy")})
     return "\n\n".join(("🔎 " + (C["strategies"].get(n, {}).get("label", n))) + "\n" + report(cl, n)["text"] for n in names)
+
+INFO = {
+ "trend_pullback": ("4H trend ke beech chhoti giravat/chadhav ke baad trend ki taraf wapsi pakadta hai (1H).", "Saaf trend me; sideways ya jhatke wale market me stop hota hai."),
+ "session_breakout": ("6 ghante ke tang box ka volume ke saath breakout, active samay me (1H).", "Shaant ke baad asli move me; jhoothe breakout wale din me stop."),
+ "bb_rsi_vol": ("Bollinger+RSI+Volume reversal (band hai, backtest me edge nahi mila).", "-"),
+ "donchian_trend": ("Daily 20-din ke closing high ka breakout, 10-din low par trailing stop (long-only).", "Lambe trend me; sideways me kai chhote loss."),
+ "rsi2_pullback": ("Upar ke trend (200-din average ke upar) me daily RSI2<5 ki tez giravat par buy.", "Trend me dip-buy; girte market me signal nahi aata."),
+ "liq_sweep_mss": ("Pichhle high/low ke stop-loss level ka sweep + market structure shift ke baad palat (1H).", "Fake-move ke baad palat me; seedhe chalte trend me galat."),
+ "vwap_profile": ("48h volume profile ka value area (VAL/POC/VAH): bahar se wapas andar band hone par POC tak mean-reversion.", "Range/rotation me; breakout wale din me haarta hai."),
+ "mtf_confluence": ("Daily + 4H + 1H teeno ek taraf ho tabhi 12h breakout (VWAP ke saath).", "Saaf trending market; timeframe conflict me trade hi nahi leta."),
+ "breakout_retest": ("Volume wala breakout, level ka retest hold, phir entry (jhootha breakout rokta hai).", "Mazboot trend me; choppy market me retest fail."),
+ "zscore_reversion": ("Bhaav 48h average se 2.5 std door + palti candle: average par wapsi (strong trend me nahi).", "Range me; zor ke trend me 'girta chaaku'."),
+ "momentum_accel": ("12h ROC badh raha, volume 1.3x, 4H trend saath, RSI thaka nahi.", "Tez trend me; late entry par reversal me stop."),
+ "vol_squeeze": ("Tang Bollinger band ke baad volume + ATR ke saath band se bahar close.", "Shanti ke baad badi move me; jhoothi expansion me stop."),
+ "btc_eth_rs": ("ETH/BTC relative strength z-score (correlation tootne par band), sirf ETH.", "Jab ETH-BTC saath chalein par ETH tez/kamzor ho."),
+ "tsmom_daily": ("Daily 20-din ka return negative se positive ho to long, wapas negative ho to exit.", "Trending coins me; sideways me whipsaw."),
+ "ema_cross_daily": ("Daily EMA10 ne EMA30 ko upar kaata to long, neeche kaate to exit.", "Lambe trend me; sideways me kai chhote loss."),
+}
