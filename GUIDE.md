@@ -321,3 +321,7 @@ Band bucket ke shadow results "jo pehle khatam hue" us order me ginte the, isliy
 2. GitHub -> Actions -> **research_v15** -> Run workflow (months = 24). ~15-25 minute.
 3. Khatam hone par `backtest_v15_summary.txt` repo me aa jaata hai: use khol ke yahan paste karo.
 - Koi setting tune nahi hui; last 40% out-of-sample hai. PROMISING sirf tab jab n>=100, t>=2.5 aur dono hisse positive. Funding model nahi hai.
+
+
+## V15 result (19 Dec) -> action
+24 mahine, 10 coins, fees ke baad: koi strategy pass nahi hui. Saaf negative (t<=-1.8): vwap_profile (-0.16R, t=-5.9), breakout_retest (-0.06R, t=-2.2), vol_squeeze (-0.06R, t=-1.8) -> config me `enabled: false`. Baaki (liq_sweep_mss, mtf_confluence ~0R; zscore, momentum thode negative par pakka nahi; btc_eth_rs +0.16R par t=1.7 aur last-40% negative) chhote risk par live paper me data dene ke liye chalu.
