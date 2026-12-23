@@ -116,6 +116,32 @@ def main():
         if not S_.get("n"): L.append(f"{name}: 0 trades"); continue
         L.append(f"{name}: n={S_['n']} win {S_['win']}% (breakeven {S_['breakeven_win']}%) avgR {S_['meanR']:+.3f} PF {S_['pf']} t={S_['t']} sumR {S_['sumR']:+.1f} maxDD {S_['maxDD_R']}R hold {S_['avg_hold_h']}h")
         L.append(f"    first60: n={A.get('n', 0)} avgR {A.get('meanR', 0):+.3f} | last40: n={B.get('n', 0)} avgR {B.get('meanR', 0):+.3f} | LONG n={lg.get('n', 0)} {lg.get('meanR', 0):+.3f} | SHORT n={sh.get('n', 0)} {sh.get('meanR', 0):+.3f}  -> {'PROMISING' if ok else 'not proven'}")
+    # ---- by market type (the same regime module as the live tool, but without the coin-breadth input; BTC candles only, causal)
+    import regime as RG
+    B = data["BTC"].reset_index(drop=True); bts = B.ts.values; rc = {}
+    def reg_at(ts):
+        j = int(np.searchsorted(bts, ts, side="right") - 1)
+        if j < 300: return None
+        if j not in rc:
+            w = B.iloc[j - 299:j + 1].copy(); nx = w.iloc[[-1]].copy(); nx["ts"] += 3600000; w = pd.concat([w, nx], ignore_index=True)
+            try: rc[j] = RG.classify(w, None)["trend"]
+            except Exception: rc[j] = None
+        return rc[j]
+    for tr in allr.values():
+        for t in tr: t["reg"] = reg_at(t["ts"])
+    share = {}
+    for j in range(300, len(B), 24): r = reg_at(float(bts[j])); share[r] = share.get(r, 0) + 1
+    tot = max(sum(share.values()), 1); TN = {"UP": "UPTREND", "DOWN": "DOWNTREND", "RANGE": "SIDEWAYS"}
+    L += ["MARKET TYPE (BTC) share of time: " + ", ".join(f"{TN.get(k, k)} {v * 100 // tot}%" for k, v in sorted(share.items(), key=lambda kv: -kv[1]) if k), "",
+          "STRATEGY x MARKET TYPE (avg R after costs, n trades, t-stat). Cells with n<60 are noise. 8 strategies x 3 types = 24 cells: some will look good by luck.", ""]
+    reg_out = {}
+    for name in newstrats_names():
+        row = []
+        for tr_ in ("UP", "DOWN", "RANGE"):
+            x = stats([t for t in allr.get(name, []) if t.get("reg") == tr_]); reg_out.setdefault(name, {})[tr_] = x
+            row.append(f"{TN[tr_]}: " + (f"{x['meanR']:+.3f}R n={x['n']} t={x['t']}" if x.get("n") else "n=0"))
+        L.append(f"{name}: " + " | ".join(row))
+    out["_by_regime"] = reg_out; out["_regime_share"] = share
     L += ["", "VERDICT: " + (("PROMISING (still only a backtest, not a promise): " + ", ".join(prom)) if prom else "NO strategy passed (n>=100, t>=2.5, both periods positive). Treat all of them as unproven; see live paper results."),
           "Remember: 8 strategies were tried, so one can look good by luck. A pass here only earns a small-risk live test."]
     json.dump(out, open("backtest_v15_results.json", "w"), indent=1); open("backtest_v15_summary.txt", "w").write("\n".join(L)); print("\n".join(L))

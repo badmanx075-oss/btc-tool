@@ -175,7 +175,7 @@ def handle_updates(timeout=0):
         elif c == "/wallet": send(wallet.summary(S.get('paper') or {}))
         elif c in ("/sw", "/wallets"): send(wallet.strategies_text(S.get("paper") or {}, config.load()))
         elif c == "/why": send(__import__("explain").text(S.get("paper") or {}, config.load(), (txt[1] if len(txt) > 1 else None)))
-        elif c == "/regime": R_ = (S.get("paper") or {}).get("regime") or {}; send(("🌐 MARKET KA NATURE\n" + R_["text"] + "\n💡 " + R_["tip"]) if R_ else "Regime abhi bana nahi: agle scan par aayega.")
+        elif c == "/regime": R_ = (S.get("paper") or {}).get("regime") or {}; send(("🌐 MARKET KA NATURE\n" + R_["text"] + "\n💡 " + R_["tip"] + "\n\n📊 Live results ke hisaab se kaun si strategy kis market me:\n" + __import__("explain").advice((S.get("paper") or {}).get("closed", []), {k: v.get("label", k) for k, v in config.load()["strategies"].items()})) if R_ else "Regime abhi bana nahi: agle scan par aayega.")
         elif c == "/ledger": send(paper.ledger_text(S.get("paper") or {}))
         elif c == "/trades": send(wallet.trades_text(S.get("paper") or {}))
         elif c == "/analysis": send(analysis.text(S.get("analysis")))

@@ -325,3 +325,12 @@ Band bucket ke shadow results "jo pehle khatam hue" us order me ginte the, isliy
 
 ## V15 result (19 Dec) -> action
 24 mahine, 10 coins, fees ke baad: koi strategy pass nahi hui. Saaf negative (t<=-1.8): vwap_profile (-0.16R, t=-5.9), breakout_retest (-0.06R, t=-2.2), vol_squeeze (-0.06R, t=-1.8) -> config me `enabled: false`. Baaki (liq_sweep_mss, mtf_confluence ~0R; zscore, momentum thode negative par pakka nahi; btc_eth_rs +0.16R par t=1.7 aur last-40% negative) chhote risk par live paper me data dene ke liye chalu.
+
+
+## Update 23 Dec: regime-router, permanent Notes/Chat, Telegram file, wallet balance table
+**Upload:** router.py (NAYA), store.py (NAYA), notes.py, chat.py, paper.py, config.py, explain.py, app.py, worker.py, backtest_v15.py.
+1. **Market-nature ke hisaab se strategy:** `router.py`. Har (strategy, LONG/SHORT, market type) ka alag hisaab: 30+ live trade me avg <= -0.10R aur z <= -1.5 ho to us market me wo strategy band (signal "regime shadow" ban jaata hai); 20 shadow me avg >= +0.15R, z >= 1.5 ho to dobara khulti hai. Pehle se koi maan-yata (jaise 'uptrend me trend strategy jeetegi') nahi: sirf data. Dashboard (Strategy Wallets tab) me "🧭 Market ke nature ke hisaab se strategy" table + Telegram `/regime` me bhi. Config: `regime_router`; `manual_block: {"RANGE": ["liq_sweep_mss"]}` se zabardasti band kar sakte ho.
+2. **Backtest by market type:** `backtest_v15.py` ab har strategy ka UP/DOWN/SIDEWAYS wise result bhi deta hai. Dobara chalao (research_v15) aur summary paste karo: us se tay hoga ki kaun si strategy kis market me chalaani hai (24 cells = kuch kismat se achhe dikhenge, isliye n>=60 dekho).
+3. **Notes/Chat hamesha rahe:** Streamlit ki disk temporary hai. Free hal: PRIVATE GitHub repo (jaise `btc-tool-data`) + token. Steps: (a) GitHub me naya PRIVATE repo banao. (b) Settings -> Developer settings -> Fine-grained tokens -> sirf us repo, Contents = Read and write. (c) Streamlit Secrets me: `GH_TOKEN = "..."`, `DATA_REPO = "badmanx075-oss/btc-tool-data"` (optional `DATA_KEY`, warna NOTES_PIN se encrypt). Repo private na ho to kuch store nahi hota. Token kabhi repo me mat likhna.
+4. **Telegram par file:** Notes me "📎 Notes ki file Telegram par bhejo"; Chat tab me "💾 Chat history" expander me Download + "📎 File Telegram par bhejo" (TG_TOKEN / TG_CHAT_ID secrets chahiye).
+5. **Wallet me kitna bacha:** Strategy Wallets tab ke upar table: har strategy ka equity, free (bacha), trades me laga, return, max DD + total.

@@ -4,6 +4,7 @@ Honest limits: if Streamlit Cloud puts the app to sleep or redeploys it, the his
 Optional (only if YOU add them to the Streamlit Cloud secrets): TG_TOKEN + TG_CHAT_ID (same values as the bot) -> every message is also forwarded to Telegram (so the other person gets a notification and a permanent copy)."""
 import os, json, time, threading, tempfile, datetime as dt
 import requests
+import store
 
 USERS = ("A", "V", "X")                                         # X = a third person / guest. A user only exists if a password for that name is set in the secrets
 FILE = os.path.join(tempfile.gettempdir(), "btc_tool_chat.json")
@@ -23,6 +24,34 @@ _MSGS, _SEEN = _load()                                           # _SEEN: user -
 _SAVED = [0.0]
 
 
+_REM = {"restored": False, "dirty": False, "last": 0.0}
+
+
+def restore(st):
+    """Once per process: if the temp file is gone (sleep / redeploy) take the history from the private data repo."""
+    if _REM["restored"]: return
+    _REM["restored"] = True
+    if _MSGS: return
+    b = store.get(st, "chat.json")
+    if b:
+        try:
+            d = json.loads(b.decode()); ms = d.get("msgs", [])[-KEEP:]
+            with _LOCK: _MSGS[:] = ms; _SEEN.update({k: float(v) for k, v in d.get("seen", {}).items()}); _save()
+        except Exception as ex: print("chat restore error", type(ex).__name__)
+
+
+def flush(st, force=False):
+    """Permanent copy (private repo): at most every 20 s while there are new messages."""
+    if _REM["dirty"] and (force or time.time() - _REM["last"] > 20):
+        with _LOCK: data = json.dumps(dict(msgs=_MSGS[-KEEP:], seen=_SEEN), ensure_ascii=False).encode()
+        _REM["last"] = time.time()
+        if store.put(st, "chat.json", data, "chat"): _REM["dirty"] = False
+
+
+def export_text():
+    return "\n".join(f"[{_ist(m['ts'])} IST] {m['u']}: {m['t']}" for m in recent(KEEP)) or "(koi message nahi)"
+
+
 def _save():
     try:
         tmp = FILE + ".tmp"; json.dump(dict(msgs=_MSGS[-KEEP:], seen=_SEEN), open(tmp, "w")); os.replace(tmp, FILE); _SAVED[0] = time.time()
@@ -40,7 +69,7 @@ def add(user, text, tg=None):
     text = (text or "").strip()[:1000]
     if user not in USERS or not text: return None
     m = dict(u=user, t=text, ts=time.time())
-    with _LOCK: _MSGS.append(m); del _MSGS[:-KEEP]; _save()
+    with _LOCK: _MSGS.append(m); del _MSGS[:-KEEP]; _save(); _REM["dirty"] = True
     if tg and tg[0] and tg[1]:
         try: requests.post(f"https://api.telegram.org/bot{tg[0]}/sendMessage", data=dict(chat_id=tg[1], text=f"🤖 Notified from BTC Tool\n💬 {user}: {text}"), timeout=8)
         except Exception: pass                                    # never let a Telegram problem break the chat (and never print the token)
@@ -135,7 +164,7 @@ def notify_js(st, me, others_msgs):
 
 
 def render(st):
-    st.subheader("👥 Chat: A aur V")
+    st.subheader("👥 Chat: A aur V"); restore(st); flush(st)
     P = pins(st)
     if not any(P.values()):
         st.warning("🔒 Chat abhi band hai kyunki password set nahi hai.\n\nStreamlit Cloud → App → Settings → Secrets me ye likho aur Save karo:\n\n`CHAT_PIN_A = \"A-ka-password\"`\n\n`CHAT_PIN_V = \"V-ka-password\"`\n\n(Dono ka ek hi chahiye to sirf `CHAT_PIN = \"...\"`.) Password code ya GitHub me mat likhna.")
@@ -159,7 +188,7 @@ def render(st):
     st.caption("Dono apne-apne device par yehi dashboard kholo aur login karo. Naye message ~3 second me dikhte hain." + (" Har message Telegram par bhi jata hai." if tg[0] and tg[1] else ""))
 
     def feed():
-        heartbeat(me)
+        heartbeat(me); flush(st)
         st.caption("  ·  ".join(("🟢" if online(o) else "⚪") + f" **{o}** {last_seen_text(o)}" for o in others) or "Dusra koi user abhi set nahi hai.")
         box = st.container(height=420)
         ms = recent(100)
@@ -172,4 +201,8 @@ def render(st):
     else: feed(); st.button("🔄 Refresh", key="chat_refresh")
     with st.form("chat_form", clear_on_submit=True):
         c1, c2 = st.columns([6, 1]); txt = c1.text_input("Message", label_visibility="collapsed", placeholder=f"{me} ke naam se likho…"); go = c2.form_submit_button("Send")
-    if go and txt.strip(): add(me, txt, tg); st.rerun()
+    if go and txt.strip(): add(me, txt, tg); flush(st, True); st.rerun()
+    with st.expander("💾 Chat history: save / Telegram"):
+        st.caption("💾 " + store.ready(st)[1]); b1, b2 = st.columns(2)
+        b1.download_button("⬇️ Download", export_text(), file_name="btc_tool_chat.txt", key="chat_dl")
+        if b2.button("📎 File Telegram par bhejo", key="chat_tgfile"): ok, msg = store.tg_file(st, "btc_tool_chat.txt", export_text().encode(), "💬 Chat history"); (st.success if ok else st.error)(msg)

@@ -94,3 +94,30 @@ INFO = {
  "tsmom_daily": ("Daily 20-din ka return negative se positive ho to long, wapas negative ho to exit.", "Trending coins me; sideways me whipsaw."),
  "ema_cross_daily": ("Daily EMA10 ne EMA30 ko upar kaata to long, neeche kaate to exit.", "Lambe trend me; sideways me kai chhote loss."),
 }
+
+
+TN = {"UP": "UPTREND", "DOWN": "DOWNTREND", "RANGE": "SIDEWAYS"}
+
+def regime_matrix(closed):
+    """{strategy: {trend: stats}} from LIVE trades that carry a regime tag (old trades have none)."""
+    out = {}
+    for t in closed:
+        tr = (t.get("regime") or {}).get("trend")
+        if tr and t.get("R") is not None and t.get("strategy"): out.setdefault(t["strategy"], {}).setdefault(tr, []).append(t)
+    return {n: {tr: _stats(v) for tr, v in d.items()} for n, d in out.items()}
+
+def advice(closed, labels=None, min_n=15):
+    """Plain-language 'which strategy suits which market' - ONLY from live results with at least min_n trades per cell; else it says there is not enough data yet."""
+    M = regime_matrix(closed); L = []; lab = lambda n: (labels or {}).get(n, n)
+    for tr in ("UP", "DOWN", "RANGE"):
+        cells = [(n, d[tr]) for n, d in M.items() if tr in d and d[tr]["n"] >= min_n]
+        good = sorted([c for c in cells if c[1]["meanR"] > 0.05], key=lambda c: -c[1]["meanR"]); bad = sorted([c for c in cells if c[1]["meanR"] < -0.10], key=lambda c: c[1]["meanR"])
+        n_all = sum(d[tr]["n"] for d in M.values() if tr in d)
+        s = f"{TN[tr]}: "
+        if not cells: s += f"abhi kam data ({n_all} tagged trade; har strategy ke {min_n}+ chahiye)."
+        else:
+            if good: s += "achhi chal rahi: " + ", ".join(f"{lab(n)} ({st['meanR']:+.2f}R, {st['n']})" for n, st in good[:4]) + ". "
+            if bad: s += "kharab: " + ", ".join(f"{lab(n)} ({st['meanR']:+.2f}R, {st['n']})" for n, st in bad[:4]) + ". "
+            if not good and not bad: s += "koi saaf jeet/haar nahi."
+        L.append(s)
+    return "\n".join(L)

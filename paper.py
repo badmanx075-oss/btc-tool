@@ -1,7 +1,7 @@
 """Paper trading engine: virtual wallet with ledger, strategy registry, staged exits, remarks + feedback. NO real orders are ever placed.
 Rules live in config.json (settings), strategies.py (entries) and lifecycle.py (exits)."""
 import datetime as dt, requests, time
-import universe, fmt, gate, regime, explain, daily, newstrats
+import universe, fmt, gate, regime, explain, daily, newstrats, router
 import moveradar as MR, methods as MT, timing as TM, confirm as CF, engine as E, backtest_v4 as W4, learn, config, wallet, lifecycle, advisor, review, strategies as ST
 from config import inr
 
@@ -372,11 +372,14 @@ def run(S, send, now, scan=None):
             if bh and not blk and now.hour in bh:                                         # 30 Oct review: early_signal in 01-07 UTC (Asia) won 1/13 paper + 2/12 alerts; blocked trades are tracked as shadows so the data keeps coming
                 blk = dict(id="hour", text=f"{now.hour:02d}:00 UTC (Asia ghante): is strategy ne in ghanto mein ~15% trade jite (50 mein se ~10 nahi)")
             if not blk and gate.closed(P, C, name, sg["side"]): blk = dict(id="gate", text=f"auto-gate: {gate.bucket(name, sg['side'])} abhi band (haar raha hai)")
+            if not blk and name != "early_signal":
+                rb = router.blocked(P, C, name, sg["side"], now)
+                if rb: blk = dict(id="regime", text=rb)
             if blk:
                 sh = lifecycle.new_state(sg["side"], sg["entry"], sg["sl"], sg["mode"], sg.get("tp"), sg.get("t1"), sg.get("t2"), sc.get("partial_pct", 50) / 100)
-                sh.update(sym=sym, id=f"SHADOW-{name[:2].upper()}{'' if sym == 'BTC' else '-' + sym}-{now.strftime('%Y%m%d%H%M')}", strategy=name, filter=blk["text"], gate=(gate.bucket(name, sg["side"]) if blk["id"] == "gate" else None), ctx=sg["ctx"], exits=[], last_ts=float(h15_().ts.iloc[-1]), created=iso(now), expiry_h=sc["expiry_hours"])
+                sh.update(sym=sym, id=f"SHADOW-{name[:2].upper()}{'' if sym == 'BTC' else '-' + sym}-{now.strftime('%Y%m%d%H%M')}", strategy=name, filter=blk["text"], gate=(gate.bucket(name, sg["side"]) if blk["id"] == "gate" else None), regime_cell=(router.cell(name, sg["side"], (P.get("regime") or {}).get("trend")) if blk["id"] == "regime" else None), ctx=sg["ctx"], exits=[], last_ts=float(h15_().ts.iloc[-1]), created=iso(now), expiry_h=sc["expiry_hours"])
                 P["shadow"].append(sh); jlog(P, now, "FILTERED", f"{name} signal skipped by filter #{blk['id']}")
-                (blk["id"] != "gate") and send(f"🧠 Signal skipped by {'tight-stop rule' if blk['id'] == 'stop' else 'hour rule' if blk['id'] == 'hour' else 'learned filter #' + str(blk['id'])}: {blk['text']}\nIt is tracked as a shadow trade to check whether the filter really helps.", cat="setup"); continue
+                (blk["id"] not in ("gate", "regime")) and send(f"🧠 Signal skipped by {'tight-stop rule' if blk['id'] == 'stop' else 'hour rule' if blk['id'] == 'hour' else 'learned filter #' + str(blk['id'])}: {blk['text']}\nIt is tracked as a shadow trade to check whether the filter really helps.", cat="setup"); continue
             if sym == "BTC":
                 try: sg["entry_ctx"] = review.entry_ctx(S, now)
                 except Exception as e: print("ctx error", e)
