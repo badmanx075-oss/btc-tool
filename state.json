@@ -6883,7 +6883,7 @@
    "move_class": "VERY LARGE",
    "risk": "Medium",
    "created": "2026-12-22T23:30:19+00:00",
-   "last_ts": 1798044900000.0,
+   "last_ts": 1798045200000.0,
    "mfe": 1973.199999999997,
    "mae": 47.0,
    "status": "EARLY SETUP",
@@ -6961,35 +6961,35 @@
   "morning": "2026-12-23",
   "weekly": "2026-12-20"
  },
- "last_price": 46842.8,
+ "last_price": 46750.1,
  "market": {
-  "price": 46842.8,
+  "price": 46750.1,
   "regime": "RANGE",
   "signal": "NO TRADE",
   "side": "LONG",
-  "score": 30,
+  "score": 15,
   "scores": {
-   "LONG": 30,
+   "LONG": 15,
    "SHORT": 15
   },
-  "atr1h": 406.29285714285805,
+  "atr1h": 367.735714285715,
   "atr4h": 1086.0357142857154,
   "reversal": "none",
   "tf": {
    "5m": {
-    "er": 0.05,
-    "label": "FLAT"
-   },
-   "15m": {
     "er": 0.16,
     "label": "FLAT"
    },
+   "15m": {
+    "er": 0.19,
+    "label": "FLAT"
+   },
    "30m": {
-    "er": 0.08,
+    "er": 0.01,
     "label": "FLAT"
    },
    "1H": {
-    "er": 0.12,
+    "er": 0.17,
     "label": "FLAT"
    },
    "4H": {
@@ -6998,18 +6998,18 @@
    }
   },
   "funding": 0.0001,
-  "oi": 1551581331.2712085,
+  "oi": 1543466325.0314085,
   "pro": [
-   "selling volume fading",
-   "momentum turning up"
+   "selling volume fading"
   ],
   "con": [
    "price not at range edge (mid-range risk)",
    "no sweep of prior lows",
    "no higher low yet",
-   "no compression"
+   "no compression",
+   "momentum not turning"
   ],
-  "ts": "2026-12-23T16:56:04+00:00"
+  "ts": "2026-12-23T17:01:07+00:00"
  },
  "paper": {
   "closed": [
@@ -77997,6 +77997,181 @@
      },
      "user": null
     }
+   },
+   {
+    "id": "SB-XAG-SHORT-20261223-006",
+    "strategy": "session_breakout",
+    "sym": "XAG",
+    "key": "session_breakout@XAG",
+    "label": "Session Breakout (experimental) \u00b7 XAG",
+    "side": -1,
+    "entry": 40.88,
+    "sl0": 41.65678571428572,
+    "sl": 41.65678571428572,
+    "risk": 0.7767857142857159,
+    "mode": "fixed",
+    "tp": 39.32642857142857,
+    "t1": null,
+    "t2": null,
+    "t3": null,
+    "partial": 0.5,
+    "qty": 2.0281,
+    "qty_btc": 2.0281,
+    "notional_usd": 82.91,
+    "margin_inr": 2565.18,
+    "margin_released": 2565.18,
+    "rem_wallet": 0.0,
+    "leverage": 3,
+    "fx": 92.819297,
+    "risk_inr": 146.23,
+    "fees_usd": 0.08,
+    "realized_usd": -1.575399107142859,
+    "stage": 0,
+    "remaining": 0,
+    "mfe_R": 0.09,
+    "mae_R": 1.02,
+    "exits": [
+     {
+      "ts": "2026-12-23T17:01:07+00:00",
+      "kind": "STOP-LOSS",
+      "price": 41.65678571428572,
+      "frac": 1.0,
+      "pnl_inr": -146.23
+     }
+    ],
+    "events": [
+     {
+      "ts": "2026-12-23T14:04:29+00:00",
+      "type": "OPENED",
+      "price": 40.88,
+      "note": "qty 2.0281 XAG, margin \u20b92,565"
+     },
+     {
+      "ts": "2026-12-23T17:01:07+00:00",
+      "type": "STOP-LOSS",
+      "price": 41.6568,
+      "note": "100% of position, P/L -\u20b9146"
+     },
+     {
+      "ts": "2026-12-23T17:01:07+00:00",
+      "type": "CLOSED",
+      "price": 41.6568,
+      "note": "STOP-LOSS"
+     }
+    ],
+    "created": "2026-12-23T14:04:29+00:00",
+    "last_ts": 1798044300000.0,
+    "expiry_h": 24,
+    "cfg": {
+     "enabled": true,
+     "label": "Session Breakout (experimental)",
+     "risk_pct": 0.3,
+     "box_hours": 6,
+     "vol_mult": 1.3,
+     "stop_min_atr": 1.0,
+     "stop_max_atr": 2.5,
+     "target_r": 2.0,
+     "expiry_hours": 24,
+     "cooldown_hours": 6,
+     "leverage": 3,
+     "fee_per_side": 0.0005
+    },
+    "ctx": {
+     "side_n": -1,
+     "side": "SHORT",
+     "hour": 14,
+     "wd": 2,
+     "atr_pct": 0.76,
+     "vol_ratio": 3.64,
+     "box_atr": 1.67,
+     "tcls": "HIGH",
+     "regime": null,
+     "funding": 0.0
+    },
+    "entry_ctx": null,
+    "confirm_lvl": 40.72464285714286,
+    "grade": "A",
+    "why": "Pichle 6 ghante bhaav ek tang box mein (1.7 ATR) ghoom raha tha. Ab 1H candle ne box ke neeche mazboot band di, volume normal ka 3.6 guna tha, aur bade (4H) trend ne iska virodh nahi kiya. Active samay mein breakout hone se follow-through ki sambhavna behtar hoti hai. Isliye SELL liya. Stop box ke doosri taraf, target 2.0R. Ye experimental hai: backtest se pehle isse sabit nahi maana jaata.",
+    "capped": false,
+    "regime": {
+     "trend": "RANGE",
+     "strength": "weak",
+     "vol": "NORMAL",
+     "breadth": 67,
+     "r24": 3.84,
+     "text": "SIDEWAYS (range) (weak) | volatility NORMAL | breadth 67% coins upar (zyada coins upar) | BTC 24h +3.8%, 7d +7.1%",
+     "ts": "2026-12-23T14:04:29+00:00"
+    },
+    "last_px": 41.62,
+    "path": {
+     "1h": {
+      "mfe": 0.09,
+      "mae": 0.51,
+      "uR": -0.17
+     },
+     "2h": {
+      "mfe": 0.09,
+      "mae": 0.51,
+      "uR": -0.31
+     }
+    },
+    "mgmt": {
+     "status": "\ud83d\udfe2 HOLD: THESIS INTACT",
+     "stage": "ENTRY",
+     "uR": -0.81,
+     "mfe_R": 0.0,
+     "exhaustion": 0,
+     "reversal_flags": {
+      "structure_break": false,
+      "momentum_negative": false,
+      "gave_back": false
+     },
+     "reasons": [
+      "Momentum trend ke saath chal raha hai (pichle 3 ghante +1.1 ATR)",
+      "Volume theek hai (normal ka 2.1 guna)"
+     ],
+     "stop_advice": "Stop jaisa hai waisa rakho",
+     "suggested_sl": 41.7,
+     "hold_vs_book": "Hold: target 2.8R door, stop tak 0.2R (R/R 14.9). Abhi book karo to +-0.8R pakka.",
+     "next_zone": 39.7,
+     "momentum_atr": 1.11,
+     "volume_ratio": 2.09
+    },
+    "mstatus": "\ud83d\udfe2 HOLD: THESIS INTACT",
+    "mts": "2026-12-23T14:49:52+00:00",
+    "closed": "2026-12-23T17:01:07+00:00",
+    "outcome": "STOP-LOSS",
+    "exit": 41.65678571428572,
+    "R": -1.053,
+    "pnl_inr": -154.0,
+    "net_usd": -1.66,
+    "gross_usd": -1.58,
+    "hold_h": 2.9,
+    "regime_exit": {
+     "trend": "UP",
+     "strength": "weak",
+     "vol": "NORMAL",
+     "breadth": 70,
+     "r24": 2.45,
+     "text": "UPTREND (weak) | volatility NORMAL | breadth 70% coins upar (zyada coins upar) | BTC 24h +2.4%, 7d +9.0%",
+     "ts": "2026-12-23T16:56:04+00:00"
+    },
+    "explain": {
+     "cause": "wrong_regime",
+     "kind": "loss",
+     "text": "SHORT trade sahi market me nahi tha (-1.05R): ye strategy ka style is market (trend/range) ke saath mel nahi khata. Entry ke time market: SIDEWAYS (range) (weak) | volatility NORMAL | breadth 67% coins upar (zyada coins upar) | BTC 24h +3.8%, 7d +7.1%."
+    },
+    "lesson": "Jaldi haar (3 ghante, best +0.1R): entry ka timing theek nahi tha ya achanak volatility ne stop tod diya.",
+    "feedback": {
+     "auto": {
+      "result": "LOSS",
+      "verdict": "\ud83d\udfe1 Normal haar: sirf tay risk (-1.1R) gaya. Is tarah ki strategy mein aksar 3 mein 2 trade harte hain.",
+      "plan_followed": true,
+      "best_R": 0.09,
+      "worst_R": 1.02
+     },
+     "user": null
+    }
    }
   ],
   "n": {
@@ -78187,19 +78362,11 @@
    "session_breakout@ZHIPU": 1,
    "session_breakout@ZHONGJI": 1
   },
-  "balance": 544526.08,
+  "balance": 544375.93,
   "start": 550000.0,
   "peak": 547564.22,
   "max_dd_pct": 9.95,
   "orders": [
-   {
-    "ts": "2026-12-01T19:15:33+00:00",
-    "order_id": "TP-HYPE-LONG-20261201-004",
-    "action": "BUY",
-    "qty_btc": 0.3892,
-    "price": 68.94,
-    "note": "entry (market, paper fill)"
-   },
    {
     "ts": "2026-12-01T19:15:33+00:00",
     "order_id": "TP-SPCX-LONG-20261201-003",
@@ -80591,6 +80758,14 @@
     "qty_btc": 0.1478,
     "price": 41.61,
     "note": "entry (market, paper fill)"
+   },
+   {
+    "ts": "2026-12-23T17:01:07+00:00",
+    "order_id": "SB-XAG-SHORT-20261223-006",
+    "action": "BUY",
+    "qty_btc": 2.0281,
+    "price": 41.6568,
+    "note": "exit: STOP-LOSS"
    }
   ],
   "filters": [],
@@ -80640,7 +80815,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-18T23:00:30+00:00",
     "expiry_h": 120
    },
@@ -80675,7 +80850,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-18T23:00:30+00:00",
     "expiry_h": 120
    },
@@ -80710,7 +80885,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-19T01:01:10+00:00",
     "expiry_h": 120
    },
@@ -80745,7 +80920,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-19T03:01:31+00:00",
     "expiry_h": 120
    },
@@ -80780,7 +80955,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-19T17:03:50+00:00",
     "expiry_h": 120
    },
@@ -80815,7 +80990,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-20T00:00:22+00:00",
     "expiry_h": 120
    },
@@ -80850,7 +81025,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-20T01:05:29+00:00",
     "expiry_h": 120
    },
@@ -80885,7 +81060,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-20T06:53:19+00:00",
     "expiry_h": 120
    },
@@ -80920,7 +81095,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-20T06:53:19+00:00",
     "expiry_h": 120
    },
@@ -81501,7 +81676,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-20T18:01:06+00:00",
     "expiry_h": 120
    },
@@ -81536,7 +81711,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-20T19:01:16+00:00",
     "expiry_h": 120
    },
@@ -81571,7 +81746,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-20T19:01:16+00:00",
     "expiry_h": 120
    },
@@ -82110,7 +82285,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-21T00:02:31+00:00",
     "expiry_h": 120
    },
@@ -82867,7 +83042,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-21T13:01:04+00:00",
     "expiry_h": 120
    },
@@ -83156,7 +83331,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-21T15:01:17+00:00",
     "expiry_h": 120
    },
@@ -83444,7 +83619,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-21T16:01:50+00:00",
     "expiry_h": 120
    },
@@ -83690,7 +83865,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-21T16:01:50+00:00",
     "expiry_h": 120
    },
@@ -83935,7 +84110,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-21T17:01:58+00:00",
     "expiry_h": 120
    },
@@ -84054,7 +84229,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-21T18:02:07+00:00",
     "expiry_h": 120
    },
@@ -84131,7 +84306,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-21T19:02:14+00:00",
     "expiry_h": 120
    },
@@ -84334,7 +84509,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-21T21:03:12+00:00",
     "expiry_h": 120
    },
@@ -84453,7 +84628,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T00:04:00+00:00",
     "expiry_h": 120
    },
@@ -84488,7 +84663,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T00:04:00+00:00",
     "expiry_h": 120
    },
@@ -84523,7 +84698,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T02:04:25+00:00",
     "expiry_h": 120
    },
@@ -84601,7 +84776,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T02:04:25+00:00",
     "expiry_h": 120
    },
@@ -84765,7 +84940,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T08:01:39+00:00",
     "expiry_h": 120
    },
@@ -84926,7 +85101,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T14:03:04+00:00",
     "expiry_h": 120
    },
@@ -84961,7 +85136,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T14:33:09+00:00",
     "expiry_h": 120
    },
@@ -84996,7 +85171,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T16:03:26+00:00",
     "expiry_h": 120
    },
@@ -85073,7 +85248,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T19:04:35+00:00",
     "expiry_h": 120
    },
@@ -85089,7 +85264,7 @@
     "partial": 0.5,
     "stage": 0,
     "remaining": 1.0,
-    "mfe_R": 0.6631578947368421,
+    "mfe_R": 0.6656140350877192,
     "mae_R": 0.41508771929824556,
     "sym": "JELLYJELLY",
     "id": "SHADOW-TR-JELLYJELLY-202612221904",
@@ -85108,7 +85283,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T19:04:35+00:00",
     "expiry_h": 120
    },
@@ -85186,7 +85361,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T20:04:49+00:00",
     "expiry_h": 120
    },
@@ -85221,7 +85396,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T20:04:49+00:00",
     "expiry_h": 120
    },
@@ -85340,7 +85515,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T20:04:49+00:00",
     "expiry_h": 120
    },
@@ -85375,7 +85550,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T20:04:49+00:00",
     "expiry_h": 120
    },
@@ -85410,7 +85585,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T20:04:49+00:00",
     "expiry_h": 120
    },
@@ -85445,7 +85620,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T20:04:49+00:00",
     "expiry_h": 120
    },
@@ -85480,7 +85655,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T20:04:49+00:00",
     "expiry_h": 120
    },
@@ -85515,7 +85690,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T20:49:54+00:00",
     "expiry_h": 120
    },
@@ -85981,7 +86156,7 @@
      "funding": 0.0
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T22:00:02+00:00",
     "expiry_h": 24
    },
@@ -86017,7 +86192,7 @@
      "funding": 0.0
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-22T23:00:14+00:00",
     "expiry_h": 24
    },
@@ -86052,7 +86227,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T01:01:02+00:00",
     "expiry_h": 120
    },
@@ -86173,7 +86348,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T02:06:15+00:00",
     "expiry_h": 120
    },
@@ -86209,7 +86384,7 @@
      "funding": 0.0
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T03:01:27+00:00",
     "expiry_h": 24
    },
@@ -86268,7 +86443,7 @@
     "partial": 0.5,
     "stage": 0,
     "remaining": 1.0,
-    "mfe_R": 0.13182674199623395,
+    "mfe_R": 0.17137476459510356,
     "mae_R": 0.4745762711864411,
     "sym": "GALA",
     "id": "SHADOW-TR-GALA-202612230602",
@@ -86288,7 +86463,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T06:02:33+00:00",
     "expiry_h": 120
    },
@@ -86324,7 +86499,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T07:02:51+00:00",
     "expiry_h": 120
    },
@@ -86360,7 +86535,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T07:02:51+00:00",
     "expiry_h": 120
    },
@@ -86396,7 +86571,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T10:03:20+00:00",
     "expiry_h": 120
    },
@@ -86433,7 +86608,7 @@
      "funding": 0.0
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T12:04:10+00:00",
     "expiry_h": 24
    },
@@ -86514,7 +86689,7 @@
      "funding": 0.0
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T13:04:20+00:00",
     "expiry_h": 24
    },
@@ -86594,7 +86769,7 @@
      "regime": null
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T14:04:29+00:00",
     "expiry_h": 120
    },
@@ -86631,7 +86806,7 @@
      "funding": 0.0
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T14:59:54+00:00",
     "expiry_h": 24
    },
@@ -86668,7 +86843,7 @@
      "funding": 0.0
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T14:59:54+00:00",
     "expiry_h": 24
    },
@@ -86705,7 +86880,7 @@
      "funding": 0.0
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T14:59:54+00:00",
     "expiry_h": 24
    },
@@ -86742,7 +86917,7 @@
      "funding": 0.0
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T14:59:54+00:00",
     "expiry_h": 24
    },
@@ -86779,7 +86954,7 @@
      "funding": 0.0
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T14:59:54+00:00",
     "expiry_h": 24
    },
@@ -86860,7 +87035,7 @@
      "funding": 0.0
     },
     "exits": [],
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "created": "2026-12-23T14:59:54+00:00",
     "expiry_h": 24
    }
@@ -87066,8 +87241,8 @@
    }
   },
   "radar": {
-   "ts": "2026-12-23T16:56:04+00:00",
-   "price": 46844.6,
+   "ts": "2026-12-23T17:01:07+00:00",
+   "price": 46750.2,
    "LONG": [
     [
      "4H trend up",
@@ -87077,7 +87252,7 @@
     [
      "Pullback from recent extreme",
      true,
-     "6.5 ATR, needs 1.5 or more"
+     "7.0 ATR, needs 1.5 or more"
     ],
     [
      "Pullback not broken",
@@ -87099,7 +87274,7 @@
     [
      "Pullback from recent extreme",
      true,
-     "3.9 ATR, needs 1.5 or more"
+     "4.5 ATR, needs 1.5 or more"
     ],
     [
      "Pullback not broken",
@@ -87180,7 +87355,7 @@
      }
     ],
     "created": "2026-12-23T14:04:29+00:00",
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "expiry_h": 24,
     "cfg": {
      "enabled": true,
@@ -87222,7 +87397,7 @@
      "text": "SIDEWAYS (range) (weak) | volatility NORMAL | breadth 67% coins upar (zyada coins upar) | BTC 24h +3.8%, 7d +7.1%",
      "ts": "2026-12-23T14:04:29+00:00"
     },
-    "last_px": 764.59,
+    "last_px": 765.44,
     "path": {
      "1h": {
       "mfe": 0.4,
@@ -87238,7 +87413,7 @@
     "mgmt": {
      "status": "\ud83d\udfe2 HOLD: THESIS INTACT",
      "stage": "ENTRY",
-     "uR": -0.03,
+     "uR": -0.08,
      "mfe_R": 0.37,
      "exhaustion": 0,
      "reversal_flags": {
@@ -87247,15 +87422,15 @@
       "gave_back": false
      },
      "reasons": [
-      "Momentum trend ke saath chal raha hai (pichle 3 ghante +0.9 ATR)",
-      "Volume theek hai (normal ka 3.2 guna)"
+      "Momentum dheema pad raha hai (pichle 3 ghante -0.1 ATR)",
+      "Volume theek hai (normal ka 2.9 guna)"
      ],
      "stop_advice": "Stop jaisa hai waisa rakho",
      "suggested_sl": 782.1,
-     "hold_vs_book": "Hold: target 2.0R door, stop tak 1.0R (R/R 2.1). Abhi book karo to +-0.0R pakka.",
+     "hold_vs_book": "Hold: target 2.1R door, stop tak 0.9R (R/R 2.3). Abhi book karo to +-0.1R pakka.",
      "next_zone": 736.9,
-     "momentum_atr": 0.93,
-     "volume_ratio": 3.18
+     "momentum_atr": -0.05,
+     "volume_ratio": 2.91
     },
     "mstatus": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
     "mts": "2026-12-23T16:51:03+00:00"
@@ -87379,7 +87554,7 @@
      }
     ],
     "created": "2026-12-23T16:00:10+00:00",
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "expiry_h": 24,
     "cfg": {
      "enabled": true,
@@ -87421,13 +87596,19 @@
      "text": "SIDEWAYS (range) (weak) | volatility NORMAL | breadth 69% coins upar (zyada coins upar) | BTC 24h +2.4%, 7d +9.0%",
      "ts": "2026-12-23T16:00:10+00:00"
     },
-    "last_px": 0.788,
-    "path": {},
+    "last_px": 0.7808,
+    "path": {
+     "1h": {
+      "mfe": 0.18,
+      "mae": 0.04,
+      "uR": 0.13
+     }
+    },
     "mgmt": {
      "status": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
      "stage": "ENTRY",
-     "uR": 0.1,
-     "mfe_R": 0.1,
+     "uR": 0.13,
+     "mfe_R": 0.13,
      "exhaustion": 0,
      "reversal_flags": {
       "structure_break": false,
@@ -87436,14 +87617,14 @@
      },
      "reasons": [
       "Momentum trend ke saath chal raha hai (pichle 3 ghante +1.6 ATR)",
-      "Volume theek hai (normal ka 1.3 guna)"
+      "Volume theek hai (normal ka 1.5 guna)"
      ],
      "stop_advice": "Stop jaisa hai waisa rakho",
      "suggested_sl": 1.0,
-     "hold_vs_book": "Hold: target 1.9R door, stop tak 1.1R (R/R 1.7). Abhi book karo to +0.1R pakka.",
+     "hold_vs_book": "Hold: target 1.9R door, stop tak 1.1R (R/R 1.6). Abhi book karo to +0.1R pakka.",
      "next_zone": 0.5,
-     "momentum_atr": 1.56,
-     "volume_ratio": 1.33
+     "momentum_atr": 1.61,
+     "volume_ratio": 1.51
     },
     "mstatus": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
     "mts": "2026-12-23T16:05:12+00:00"
@@ -87514,7 +87695,7 @@
     "stage": 0,
     "remaining": 1.0,
     "mfe_R": 0.32173441734417146,
-    "mae_R": 0.4097560975609766,
+    "mae_R": 0.5038482384823832,
     "exits": [],
     "events": [
      {
@@ -87525,7 +87706,7 @@
      }
     ],
     "created": "2026-12-23T14:04:29+00:00",
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "expiry_h": 24,
     "cfg": {
      "enabled": true,
@@ -87567,7 +87748,7 @@
      "text": "SIDEWAYS (range) (weak) | volatility NORMAL | breadth 67% coins upar (zyada coins upar) | BTC 24h +3.8%, 7d +7.1%",
      "ts": "2026-12-23T14:04:29+00:00"
     },
-    "last_px": 3596.4,
+    "last_px": 3600.7,
     "path": {
      "1h": {
       "mfe": 0.14,
@@ -87583,151 +87764,29 @@
     "mgmt": {
      "status": "\ud83d\udfe2 HOLD: THESIS INTACT",
      "stage": "ENTRY",
-     "uR": -0.32,
+     "uR": -0.45,
      "mfe_R": 0.32,
-     "exhaustion": 20,
+     "exhaustion": 0,
      "reversal_flags": {
       "structure_break": false,
-      "momentum_negative": false,
+      "momentum_negative": true,
       "gave_back": false
      },
      "reasons": [
-      "Momentum trend ke saath chal raha hai (pichle 3 ghante +1.5 ATR)",
-      "Volume theek hai (normal ka 2.6 guna)",
-      "Pichli candle mein upar (trend ki taraf) se rejection wick hai: bhaav wahan tik nahi paya"
+      "Momentum dheema pad raha hai (pichle 3 ghante -0.8 ATR)",
+      "Volume theek hai (normal ka 2.0 guna)"
      ],
      "stop_advice": "Stop jaisa hai waisa rakho",
      "suggested_sl": 3618.9,
-     "hold_vs_book": "Hold: target 2.3R door, stop tak 0.7R (R/R 3.4). Abhi book karo to +-0.3R pakka.",
+     "hold_vs_book": "Hold: target 2.4R door, stop tak 0.6R (R/R 4.4). Abhi book karo to +-0.4R pakka.",
      "next_zone": 3536.6,
-     "momentum_atr": 1.55,
-     "volume_ratio": 2.6
+     "momentum_atr": -0.85,
+     "volume_ratio": 1.99
     },
     "mstatus": "\ud83d\udfe2 HOLD: THESIS INTACT",
     "mts": "2026-12-23T16:25:15+00:00"
    },
-   "session_breakout@XAG": {
-    "id": "SB-XAG-SHORT-20261223-006",
-    "strategy": "session_breakout",
-    "sym": "XAG",
-    "key": "session_breakout@XAG",
-    "label": "Session Breakout (experimental) \u00b7 XAG",
-    "side": -1,
-    "entry": 40.88,
-    "sl0": 41.65678571428572,
-    "sl": 41.65678571428572,
-    "risk": 0.7767857142857159,
-    "mode": "fixed",
-    "tp": 39.32642857142857,
-    "t1": null,
-    "t2": null,
-    "t3": null,
-    "partial": 0.5,
-    "qty": 2.0281,
-    "qty_btc": 2.0281,
-    "notional_usd": 82.91,
-    "margin_inr": 2565.18,
-    "margin_released": 0.0,
-    "rem_wallet": 1.0,
-    "leverage": 3,
-    "fx": 92.819297,
-    "risk_inr": 146.23,
-    "fees_usd": 0.041454364,
-    "realized_usd": 0.0,
-    "stage": 0,
-    "remaining": 1.0,
-    "mfe_R": 0.09011494252873582,
-    "mae_R": 0.8625287356321752,
-    "exits": [],
-    "events": [
-     {
-      "ts": "2026-12-23T14:04:29+00:00",
-      "type": "OPENED",
-      "price": 40.88,
-      "note": "qty 2.0281 XAG, margin \u20b92,565"
-     }
-    ],
-    "created": "2026-12-23T14:04:29+00:00",
-    "last_ts": 1798043400000.0,
-    "expiry_h": 24,
-    "cfg": {
-     "enabled": true,
-     "label": "Session Breakout (experimental)",
-     "risk_pct": 0.3,
-     "box_hours": 6,
-     "vol_mult": 1.3,
-     "stop_min_atr": 1.0,
-     "stop_max_atr": 2.5,
-     "target_r": 2.0,
-     "expiry_hours": 24,
-     "cooldown_hours": 6,
-     "leverage": 3,
-     "fee_per_side": 0.0005
-    },
-    "ctx": {
-     "side_n": -1,
-     "side": "SHORT",
-     "hour": 14,
-     "wd": 2,
-     "atr_pct": 0.76,
-     "vol_ratio": 3.64,
-     "box_atr": 1.67,
-     "tcls": "HIGH",
-     "regime": null,
-     "funding": 0.0
-    },
-    "entry_ctx": null,
-    "confirm_lvl": 40.72464285714286,
-    "grade": "A",
-    "why": "Pichle 6 ghante bhaav ek tang box mein (1.7 ATR) ghoom raha tha. Ab 1H candle ne box ke neeche mazboot band di, volume normal ka 3.6 guna tha, aur bade (4H) trend ne iska virodh nahi kiya. Active samay mein breakout hone se follow-through ki sambhavna behtar hoti hai. Isliye SELL liya. Stop box ke doosri taraf, target 2.0R. Ye experimental hai: backtest se pehle isse sabit nahi maana jaata.",
-    "capped": false,
-    "regime": {
-     "trend": "RANGE",
-     "strength": "weak",
-     "vol": "NORMAL",
-     "breadth": 67,
-     "r24": 3.84,
-     "text": "SIDEWAYS (range) (weak) | volatility NORMAL | breadth 67% coins upar (zyada coins upar) | BTC 24h +3.8%, 7d +7.1%",
-     "ts": "2026-12-23T14:04:29+00:00"
-    },
-    "last_px": 41.51,
-    "path": {
-     "1h": {
-      "mfe": 0.09,
-      "mae": 0.51,
-      "uR": -0.17
-     },
-     "2h": {
-      "mfe": 0.09,
-      "mae": 0.51,
-      "uR": -0.31
-     }
-    },
-    "mgmt": {
-     "status": "\ud83d\udfe2 HOLD: THESIS INTACT",
-     "stage": "ENTRY",
-     "uR": -0.81,
-     "mfe_R": 0.0,
-     "exhaustion": 0,
-     "reversal_flags": {
-      "structure_break": false,
-      "momentum_negative": false,
-      "gave_back": false
-     },
-     "reasons": [
-      "Momentum trend ke saath chal raha hai (pichle 3 ghante +1.1 ATR)",
-      "Volume theek hai (normal ka 2.1 guna)"
-     ],
-     "stop_advice": "Stop jaisa hai waisa rakho",
-     "suggested_sl": 41.7,
-     "hold_vs_book": "Hold: target 2.8R door, stop tak 0.2R (R/R 14.9). Abhi book karo to +-0.8R pakka.",
-     "next_zone": 39.7,
-     "momentum_atr": 1.11,
-     "volume_ratio": 2.09
-    },
-    "mstatus": "\ud83d\udfe2 HOLD: THESIS INTACT",
-    "mts": "2026-12-23T14:49:52+00:00"
-   },
+   "session_breakout@XAG": null,
    "session_breakout@SOXL": null,
    "session_breakout@SPCX": null,
    "session_breakout@LINK": null,
@@ -87795,7 +87854,7 @@
      }
     ],
     "created": "2026-12-20T17:46:04+00:00",
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "expiry_h": 720,
     "cfg": {
      "enabled": true,
@@ -87856,7 +87915,7 @@
      "text": "SIDEWAYS (range) (weak) | volatility NORMAL | breadth 30% coins upar (zyada coins neeche) | BTC 24h -0.9%, 7d -1.9%",
      "ts": "2026-12-20T17:46:04+00:00"
     },
-    "last_px": 42.08,
+    "last_px": 42.11,
     "path": {
      "1h": {
       "mfe": 0.03,
@@ -87916,7 +87975,7 @@
     "realized_usd": 0.0,
     "stage": 0,
     "remaining": 1.0,
-    "mfe_R": 0.06458578720062802,
+    "mfe_R": 0.07283078131134682,
     "mae_R": 0.0,
     "exits": [],
     "events": [
@@ -87928,7 +87987,7 @@
      }
     ],
     "created": "2026-12-23T16:30:59+00:00",
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "expiry_h": 720,
     "cfg": {
      "enabled": true,
@@ -87987,7 +88046,7 @@
      "text": "UPTREND (weak) | volatility NORMAL | breadth 70% coins upar (zyada coins upar) | BTC 24h +2.4%, 7d +9.0%",
      "ts": "2026-12-23T16:30:59+00:00"
     },
-    "last_px": 42.08,
+    "last_px": 42.11,
     "path": {}
    },
    "session_breakout@ALGO": null,
@@ -88035,7 +88094,7 @@
      }
     ],
     "created": "2026-12-23T00:00:20+00:00",
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "expiry_h": 48,
     "cfg": {
      "enabled": true,
@@ -88091,7 +88150,7 @@
      "text": "SIDEWAYS (range) (weak) | volatility HIGH | breadth 60% coins upar (zyada coins upar) | BTC 24h +6.7%, 7d +8.5%",
      "ts": "2026-12-23T00:00:20+00:00"
     },
-    "last_px": 449.2,
+    "last_px": 449.25,
     "path": {
      "1h": {
       "mfe": 0.72,
@@ -88172,7 +88231,7 @@
      }
     ],
     "created": "2026-12-22T20:59:55+00:00",
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "expiry_h": 48,
     "cfg": {
      "enabled": true,
@@ -88226,7 +88285,7 @@
      "text": "SIDEWAYS (range) (weak) | volatility NORMAL | breadth 57% coins upar (mixed (sab alag-alag)) | BTC 24h +5.3%, 7d +3.6%",
      "ts": "2026-12-22T20:59:55+00:00"
     },
-    "last_px": 0.7634,
+    "last_px": 0.7623,
     "path": {
      "1h": {
       "mfe": 0.82,
@@ -88297,7 +88356,7 @@
      }
     ],
     "created": "2026-12-22T20:59:55+00:00",
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "expiry_h": 48,
     "cfg": {
      "enabled": true,
@@ -88351,7 +88410,7 @@
      "text": "SIDEWAYS (range) (weak) | volatility NORMAL | breadth 57% coins upar (mixed (sab alag-alag)) | BTC 24h +5.3%, 7d +3.6%",
      "ts": "2026-12-22T20:59:55+00:00"
     },
-    "last_px": 0.1253,
+    "last_px": 0.125,
     "path": {
      "1h": {
       "mfe": 0.84,
@@ -88422,7 +88481,7 @@
      }
     ],
     "created": "2026-12-23T00:00:20+00:00",
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "expiry_h": 48,
     "cfg": {
      "enabled": true,
@@ -88565,7 +88624,7 @@
      "text": "SIDEWAYS (range) (weak) | volatility HIGH | breadth 60% coins upar (zyada coins upar) | BTC 24h +6.7%, 7d +8.5%",
      "ts": "2026-12-23T00:00:20+00:00"
     },
-    "last_px": 46844.6,
+    "last_px": 46750.2,
     "path": {
      "1h": {
       "mfe": 0.7,
@@ -88638,7 +88697,7 @@
      }
     ],
     "created": "2026-12-23T02:01:11+00:00",
-    "last_ts": 1798043400000.0,
+    "last_ts": 1798044300000.0,
     "expiry_h": 24,
     "cfg": {
      "enabled": true,
@@ -88680,7 +88739,7 @@
      "text": "SIDEWAYS (range) (weak) | volatility HIGH | breadth 55% coins upar (mixed (sab alag-alag)) | BTC 24h +4.8%, 7d +5.9%",
      "ts": "2026-12-23T02:01:11+00:00"
     },
-    "last_px": 56.27,
+    "last_px": 56.29,
     "path": {
      "1h": {
       "mfe": 0.63,
@@ -88711,24 +88770,24 @@
     "mgmt": {
      "status": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
      "stage": "PROFIT DEVELOPING",
-     "uR": 1.1,
+     "uR": 1.09,
      "mfe_R": 1.63,
      "exhaustion": 25,
      "reversal_flags": {
       "structure_break": false,
-      "momentum_negative": false,
+      "momentum_negative": true,
       "gave_back": false
      },
      "reasons": [
-      "Momentum dheema pad raha hai (pichle 3 ghante +0.2 ATR)",
+      "Momentum dheema pad raha hai (pichle 3 ghante -0.6 ATR)",
       "Volume kam ho raha hai (normal ka 0.4 guna)"
      ],
      "stop_advice": "Stop breakeven ($58.19) par le jaana soch sakte ho",
      "suggested_sl": 58.2,
      "hold_vs_book": "Hold: target 0.9R door, stop tak 1.1R (R/R 0.8). Abhi book karo to +1.1R pakka.",
      "next_zone": 55.6,
-     "momentum_atr": 0.17,
-     "volume_ratio": 0.38
+     "momentum_atr": -0.58,
+     "volume_ratio": 0.4
     },
     "mstatus": "\ud83d\udfe2 HOLD: MORE UPSIDE POSSIBLE",
     "mts": "2026-12-23T16:00:10+00:00"
@@ -89083,16 +89142,6 @@
    "session_breakout@PLTR": 1798037994250.132
   },
   "journal": [
-   {
-    "ts": "2026-12-18T03:00:13+00:00",
-    "kind": "OPENED",
-    "text": "SB-XAG-SHORT-20261218-003 SHORT 1.7825 XAG at $42.90 (margin \u20b92,355)"
-   },
-   {
-    "ts": "2026-12-18T10:06:48+00:00",
-    "kind": "SMART EXIT",
-    "text": "SB-ETH-SHORT-20261218-007: 10 ghante mein trade ne kuch nahi kiya (stall, +0.3R)"
-   },
    {
     "ts": "2026-12-18T10:06:48+00:00",
     "kind": "EXIT",
@@ -91582,12 +91631,22 @@
     "ts": "2026-12-23T16:30:59+00:00",
     "kind": "OPENED",
     "text": "TM-LTC-LONG-20261223-002 LONG 0.1478 LTC at $41.61 (margin \u20b9190)"
+   },
+   {
+    "ts": "2026-12-23T17:01:07+00:00",
+    "kind": "EXIT",
+    "text": "SB-XAG-SHORT-20261223-006 STOP-LOSS at $41.66 (100%)"
+   },
+   {
+    "ts": "2026-12-23T17:01:07+00:00",
+    "kind": "CLOSED",
+    "text": "SB-XAG-SHORT-20261223-006 STOP-LOSS -1.05R -\u20b9154"
    }
   ],
   "wallet": {
    "start": 550000.0,
-   "cash": 524102.91,
-   "margin": 20423.17,
+   "cash": 526517.94,
+   "margin": 17857.99,
    "touched": true,
    "ledger": [
     {
@@ -112809,15 +112868,48 @@
      "equity": 544526.08,
      "note": "Entry fee",
      "strategy": "tsmom_daily"
+    },
+    {
+     "ts": "2026-12-23T17:01:07+00:00",
+     "type": "MARGIN_RELEASE",
+     "trade_id": "SB-XAG-SHORT-20261223-006",
+     "amount": 2565.18,
+     "cash": 526668.09,
+     "margin": 17857.99,
+     "equity": 544526.08,
+     "note": "Margin released: STOP-LOSS (100% of position)",
+     "strategy": "session_breakout"
+    },
+    {
+     "ts": "2026-12-23T17:01:07+00:00",
+     "type": "PNL_REALIZED",
+     "trade_id": "SB-XAG-SHORT-20261223-006",
+     "amount": -146.23,
+     "cash": 526521.86,
+     "margin": 17857.99,
+     "equity": 544379.85,
+     "note": "Gross profit/loss: STOP-LOSS (100% of position)",
+     "strategy": "session_breakout"
+    },
+    {
+     "ts": "2026-12-23T17:01:07+00:00",
+     "type": "FEE_EXIT",
+     "trade_id": "SB-XAG-SHORT-20261223-006",
+     "amount": -3.92,
+     "cash": 526517.94,
+     "margin": 17857.99,
+     "equity": 544375.93,
+     "note": "Exit fee",
+     "strategy": "session_breakout"
     }
    ]
   },
   "nearmiss": [],
   "methods": {
    "verdict": "WAIT",
-   "net": 27.5,
+   "net": 19.4,
    "long": 3,
-   "short": 0,
+   "short": 1,
    "total": 7,
    "confidence": "3/7 methods ek taraf",
    "votes": [
@@ -112838,9 +112930,9 @@
     {
      "key": "candles",
      "name": "Candlestick",
-     "dir": 0,
-     "strength": 0.0,
-     "why": "Doji: market confuse hai"
+     "dir": -1,
+     "strength": 0.45,
+     "why": "Shooting star / bearish pin bar (upar se rejection, lambi upar ki wick) (beech mein bana, kamzor)"
     },
     {
      "key": "sr",
@@ -112854,7 +112946,7 @@
      "name": "Momentum",
      "dir": 0,
      "strength": 0.0,
-     "why": "RSI 49: momentum saaf nahi"
+     "why": "RSI 50: momentum saaf nahi"
     },
     {
      "key": "bands",
@@ -112867,15 +112959,15 @@
      "key": "volume",
      "name": "Volume",
      "dir": 1,
-     "strength": 0.59,
-     "why": "Volume normal ka 1.8 guna, buying ke saath"
+     "strength": 0.4,
+     "why": "OBV aur bhaav dono upar: volume trend ka saath de raha hai"
     }
    ],
    "extras": [
     {
      "name": "Order flow (taker)",
      "dir": 1,
-     "why": "Taker delta +0.12: buyers aggressive"
+     "why": "Taker delta +0.18: buyers aggressive"
     },
     {
      "name": "OI + price",
@@ -112885,7 +112977,7 @@
     {
      "name": "Aggression (60 min)",
      "dir": 0,
-     "why": "NORMAL / BALANCED (delta +0%, bade orders 8%)"
+     "why": "NORMAL / BALANCED (delta +3%, bade orders 6%)"
     },
     {
      "name": "Multi-timeframe",
@@ -112893,12 +112985,12 @@
      "why": "0 timeframe UP, 0 DOWN (5m..4H)"
     }
    ],
-   "ts": "2026-12-23T16:56:04+00:00",
-   "price": 46844.6
+   "ts": "2026-12-23T17:01:07+00:00",
+   "price": 46750.2
   },
   "radar_move": {
-   "ts": "2026-12-23T16:56:04+00:00",
-   "score": 53,
+   "ts": "2026-12-23T17:01:07+00:00",
+   "score": 45,
    "state": "BUILDING",
    "lean": 1,
    "parts": {
@@ -112906,14 +112998,14 @@
     "tight_box": 15,
     "volume_buildup": 0,
     "time_window": 15,
-    "near_box_edge": 8,
+    "near_box_edge": 0,
     "methods_lean": 15
    },
    "notes": [],
-   "box_hi": 47458.0,
+   "box_hi": 47413.0,
    "box_lo": 46106.4,
-   "atr": 531.9,
-   "exp_pts": 943,
+   "atr": 516.5,
+   "exp_pts": 957,
    "tm": {
     "now": "HIGH",
     "next": "HIGH"
@@ -114723,15 +114815,15 @@
   ],
   "coins": {
    "ETH": {
-    "ts": "2026-12-23T16:56:04+00:00",
-    "price": 1505.55,
+    "ts": "2026-12-23T17:01:07+00:00",
+    "price": 1503.2,
     "methods": {
      "verdict": "WAIT",
-     "net": -7.7,
-     "long": 2,
-     "short": 1,
+     "net": 4.3,
+     "long": 1,
+     "short": 0,
      "total": 7,
-     "confidence": "2/7 methods ek taraf",
+     "confidence": "1/7 methods ek taraf",
      "votes": [
       {
        "key": "trend",
@@ -114743,16 +114835,16 @@
       {
        "key": "structure",
        "name": "Market structure",
-       "dir": -1,
-       "strength": 1.0,
-       "why": "Pichla swing-low toota (break of structure neeche)"
+       "dir": 0,
+       "strength": 0.0,
+       "why": "Swings mixed: sideways/range"
       },
       {
        "key": "candles",
        "name": "Candlestick",
-       "dir": 1,
-       "strength": 0.45,
-       "why": "Hammer / bullish pin bar (neeche se tez wapsi, lambi neeche ki wick) (beech mein bana, kamzor)"
+       "dir": 0,
+       "strength": 0.0,
+       "why": "Doji: market confuse hai"
       },
       {
        "key": "sr",
@@ -114779,8 +114871,8 @@
        "key": "volume",
        "name": "Volume",
        "dir": 1,
-       "strength": 0.59,
-       "why": "Volume normal ka 1.8 guna, buying ke saath"
+       "strength": 0.4,
+       "why": "OBV aur bhaav dono upar: volume trend ka saath de raha hai"
       }
      ]
     },
@@ -114794,7 +114886,7 @@
       [
        "Pullback from recent extreme",
        true,
-       "5.6 ATR, needs 1.5 or more"
+       "6.0 ATR, needs 1.5 or more"
       ],
       [
        "Pullback not broken",
@@ -114816,7 +114908,7 @@
       [
        "Pullback from recent extreme",
        true,
-       "3.0 ATR, needs 1.5 or more"
+       "3.4 ATR, needs 1.5 or more"
       ],
       [
        "Pullback not broken",
@@ -114832,22 +114924,22 @@
     }
    },
    "SOL": {
-    "ts": "2026-12-23T16:56:04+00:00",
-    "price": 58.7,
+    "ts": "2026-12-23T17:01:07+00:00",
+    "price": 58.62,
     "methods": {
-     "verdict": "WAIT",
-     "net": 16.3,
-     "long": 2,
+     "verdict": "LONG",
+     "net": 48.5,
+     "long": 5,
      "short": 0,
      "total": 7,
-     "confidence": "2/7 methods ek taraf",
+     "confidence": "5/7 methods ek taraf",
      "votes": [
       {
        "key": "trend",
        "name": "Trend",
-       "dir": 0,
-       "strength": 0.0,
-       "why": "EMAs mile-jule: saaf trend nahi"
+       "dir": 1,
+       "strength": 0.48,
+       "why": "EMA20>EMA50>EMA200 aur bhaav EMA50 ke upar: uptrend"
       },
       {
        "key": "structure",
@@ -114859,23 +114951,23 @@
       {
        "key": "candles",
        "name": "Candlestick",
-       "dir": 0,
-       "strength": 0.0,
-       "why": "Doji: market confuse hai"
+       "dir": 1,
+       "strength": 0.9,
+       "why": "Bullish engulfing candle (pichli laal candle puri nigal li) (support/resistance ke paas, isliye bharosemand)"
       },
       {
        "key": "sr",
        "name": "Support/Resistance",
-       "dir": 0,
-       "strength": 0.0,
-       "why": "Bhaav kisi major support/resistance ke paas nahi"
+       "dir": 1,
+       "strength": 0.8,
+       "why": "Bhaav support ($58) ke bilkul paas aur wahan se upar bandh hua"
       },
       {
        "key": "momentum",
        "name": "Momentum",
        "dir": 0,
        "strength": 0.0,
-       "why": "RSI 48: momentum saaf nahi"
+       "why": "RSI 49: momentum saaf nahi"
       },
       {
        "key": "bands",
@@ -114903,29 +114995,7 @@
       [
        "Pullback from recent extreme",
        true,
-       "6.5 ATR, needs 1.5 or more"
-      ],
-      [
-       "Pullback not broken",
-       true,
-       "price holds above recent swing"
-      ],
-      [
-       "Bounce candle",
-       false,
-       "last 1H candle closed against the trend"
-      ]
-     ],
-     "SHORT": [
-      [
-       "4H trend down",
-       false,
-       "strength 0.11, needs above 0.30"
-      ],
-      [
-       "Pullback from recent extreme",
-       true,
-       "2.7 ATR, needs 1.5 or more"
+       "6.7 ATR, needs 1.5 or more"
       ],
       [
        "Pullback not broken",
@@ -114937,11 +115007,33 @@
        true,
        "last 1H candle closed with the trend"
       ]
+     ],
+     "SHORT": [
+      [
+       "4H trend down",
+       false,
+       "strength 0.11, needs above 0.30"
+      ],
+      [
+       "Pullback from recent extreme",
+       true,
+       "3.1 ATR, needs 1.5 or more"
+      ],
+      [
+       "Pullback not broken",
+       true,
+       "price holds above recent swing"
+      ],
+      [
+       "Bounce candle",
+       false,
+       "last 1H candle closed against the trend"
+      ]
      ]
     }
    }
   },
-  "last_px_btc": 46844.6,
+  "last_px_btc": 46750.2,
   "last_digest": "2026-12-23T16:15:14+00:00",
   "loss_guard_day": "2026-12-06",
   "gate": {
@@ -115453,17 +115545,17 @@
    "trend": "UP",
    "strength": "weak",
    "vol": "NORMAL",
-   "vol_pct": 38,
-   "breadth": 70,
-   "breadth_text": "zyada coins upar",
-   "er24": 0.14,
-   "er96": 0.03,
-   "r24": 2.45,
-   "r7": 8.95,
-   "btc": 46657.7,
-   "text": "UPTREND (weak) | volatility NORMAL | breadth 70% coins upar (zyada coins upar) | BTC 24h +2.4%, 7d +9.0%",
+   "vol_pct": 30,
+   "breadth": 78,
+   "breadth_text": "sab coins ek saath upar",
+   "er24": 0.17,
+   "er96": 0.02,
+   "r24": 3.05,
+   "r7": 9.03,
+   "btc": 46737.1,
+   "text": "UPTREND (weak) | volatility NORMAL | breadth 78% coins upar (sab coins ek saath upar) | BTC 24h +3.1%, 7d +9.0%",
    "tip": "trend-following (Donchian, Trend Pullback LONG) ko madad; mean-reversion SHORT risky",
-   "ts": "2026-12-23T16:56:04+00:00"
+   "ts": "2026-12-23T17:01:07+00:00"
   },
   "regime_log": [
    {
@@ -116751,8 +116843,8 @@
    },
    "session_breakout": {
     "start": 50000.0,
-    "cash": 37003.95,
-    "margin": 11736.27,
+    "cash": 39418.98,
+    "margin": 9171.09,
     "touched": true,
     "ledger": [
      {
@@ -118414,6 +118506,36 @@
       "margin": 11736.27,
       "equity": 48740.22,
       "note": "Entry fee"
+     },
+     {
+      "ts": "2026-12-23T17:01:07+00:00",
+      "type": "MARGIN_RELEASE",
+      "trade_id": "SB-XAG-SHORT-20261223-006",
+      "amount": 2565.18,
+      "cash": 39569.13,
+      "margin": 9171.09,
+      "equity": 48740.22,
+      "note": "Margin released: STOP-LOSS (100% of position)"
+     },
+     {
+      "ts": "2026-12-23T17:01:07+00:00",
+      "type": "PNL_REALIZED",
+      "trade_id": "SB-XAG-SHORT-20261223-006",
+      "amount": -146.23,
+      "cash": 39422.9,
+      "margin": 9171.09,
+      "equity": 48593.99,
+      "note": "Gross profit/loss: STOP-LOSS (100% of position)"
+     },
+     {
+      "ts": "2026-12-23T17:01:07+00:00",
+      "type": "FEE_EXIT",
+      "trade_id": "SB-XAG-SHORT-20261223-006",
+      "amount": -3.92,
+      "cash": 39418.98,
+      "margin": 9171.09,
+      "equity": 48590.07,
+      "note": "Exit fee"
      }
     ],
     "peak": 51749.37,
@@ -118858,29 +118980,11 @@
   "bot": "btcstochbot",
   "poll_error": "",
   "last_error": "",
-  "last_send_ok": "2026-12-23T16:51:30+00:00",
-  "last_run": "2026-12-23T16:56:04+00:00",
+  "last_send_ok": "2026-12-23T17:01:39+00:00",
+  "last_run": "2026-12-23T17:01:07+00:00",
   "last_cmd_ts": "2026-12-23T02:13:44+00:00",
   "last_cmd": "/stats",
   "log": [
-   {
-    "ts": "2026-12-23T13:35:01+00:00",
-    "cat": "timing",
-    "ok": true,
-    "text": "\u23f0 ACTIVE WINDOW SHURU HONE WALI HAI (26 min baad) Samay: 19:30-20:30 I"
-   },
-   {
-    "ts": "2026-12-23T14:05:04+00:00",
-    "cat": "-",
-    "ok": true,
-    "text": "\ud83d\udcdd PAPER ORDER PLACED (virtual)  \ud83d\udd52 23 Dec 19:34 IST \ud83e\udde0 Strategy: Session"
-   },
-   {
-    "ts": "2026-12-23T14:05:06+00:00",
-    "cat": "-",
-    "ok": true,
-    "text": "\ud83d\udcdd PAPER ORDER PLACED (virtual)  \ud83d\udd52 23 Dec 19:34 IST \ud83e\udde0 Strategy: Session"
-   },
    {
     "ts": "2026-12-23T14:05:07+00:00",
     "cat": "-",
@@ -119042,79 +119146,76 @@
     "cat": "advice",
     "ok": true,
     "text": "\ud83d\udcca POSITION UPDATE \ud83e\udde0 Strategy: Session Breakout (experimental) | \ud83e\ude99 MU |"
+   },
+   {
+    "ts": "2026-12-23T17:01:35+00:00",
+    "cat": "-",
+    "ok": true,
+    "text": "\ud83d\udcdd PAPER ORDER CLOSED (virtual)  \ud83d\udd52 23 Dec 22:31 IST \ud83e\udde0 Strategy: Session"
+   },
+   {
+    "ts": "2026-12-23T17:01:39+00:00",
+    "cat": "setup",
+    "ok": true,
+    "text": "\ud83d\udc40 SOL: SETUP BAN RAHA HAI (BUY) 3/4 SOL $58.62 Baaki ek shart: 4H tren"
+   },
+   {
+    "ts": "2026-12-23T17:01:39+00:00",
+    "cat": "setup",
+    "ok": true,
+    "text": "\ud83e\udde9 SOL: TAREEKE EK SAATH AAYE \ud83e\udde9 MULTI-METHOD CHECK: LONG (net +48, 5/7 "
    }
   ]
  },
  "analysis": {
-  "price": 46842.8,
+  "price": 46750.1,
   "regime": "RANGE",
   "stage": "Stage 4-5: trade active",
   "status": "TRADE ACTIVE (see Home)",
-  "direction": "SHORT",
+  "direction": "NONE",
   "scores": {
    "structure": 50,
-   "volume": 51.32810308598602,
-   "momentum": 17.107395745088972,
-   "order_flow": 15.842500000000001,
-   "liquidity": 49.286159551172226,
+   "volume": 51.997803619214835,
+   "momentum": 30.10794465638801,
+   "order_flow": 12.32,
+   "liquidity": 53.778062973576404,
    "htf": 54.631664487863475,
-   "accumulation": 30,
+   "accumulation": 15,
    "distribution": 15,
-   "volatility_pct": 33.5,
+   "volatility_pct": 25.0,
    "large_move_potential": 100,
-   "continuation": 58.97761222702051,
-   "exhaustion_risk": 13.935180005221792,
-   "setup": 60.07750719660904
+   "continuation": 45.57913758782211,
+   "exhaustion_risk": 14.258188147184512,
+   "setup": 0.0
   },
-  "levels": {
-   "early_zone": [
-    46798.11214285714,
-    46976.86357142858
-   ],
-   "confirmation": 46106.4,
-   "retest_zone": [
-    46061.71214285714,
-    46240.463571428576
-   ],
-   "late_above": 45659.52142857143,
-   "hard_invalidation": 47658.75142857143,
-   "preferred_sl": 47658.75142857143,
-   "emergency_sl": 48183.43571428572,
-   "t1": 45899.854436,
-   "t2": 45139.595792,
-   "t3": 44036.447852000005,
-   "extended": 43191.872168,
-   "rr_t1": 1.16,
-   "targets_from": "history quantiles",
-   "entry_state": "inside EARLY entry zone"
-  },
+  "levels": null,
   "expected_move": {
    "expected": [
-    942.945564,
-    1703.2042080000003
+    957.442048,
+    1728.8186979999998
    ],
    "strong": [
-    1703.2042080000003,
-    2806.352148
+    1728.8186979999998,
+    2733.945848
    ],
    "extended": [
-    2806.352148,
-    3650.927832
+    2733.945848,
+    3606.302714
    ],
-   "side": "dn",
+   "side": "up",
    "sample": 15935,
    "odds": {
     "500": [
-     0.724,
-     0.711
+     0.723,
+     0.71
     ],
     "1000": [
      0.483,
      0.477
     ],
     "2000": [
-     0.193,
-     0.194
+     0.192,
+     0.193
     ],
     "5000": [
      0.016,
@@ -119126,96 +119227,55 @@
     ]
    }
   },
-  "checklist": [
-   [
-    "Volume not supporting the move",
-    true
-   ],
-   [
-    "Market structure not supporting",
-    false
-   ],
-   [
-    "Liquidity against the trade (level within 1 ATR)",
-    true
-   ],
-   [
-    "Higher timeframe against",
-    false
-   ],
-   [
-    "Momentum not improving",
-    false
-   ],
-   [
-    "Price rejecting the direction (wick)",
-    true
-   ],
-   [
-    "Possible liquidity trap (sweep and reverse)",
-    false
-   ],
-   [
-    "Failed-breakout signs",
-    false
-   ],
-   [
-    "Volatility too high (top 10%)",
-    false
-   ],
-   [
-    "Middle of range",
-    true
-   ]
-  ],
-  "false_signal_risk": "Medium",
+  "checklist": [],
+  "false_signal_risk": "n/a",
   "range": {
    "high": 49577.9,
    "low": 44423.0,
    "mid": 47000.45,
-   "position_pct": 46.94174474771581
+   "position_pct": 45.14345574113946
   },
   "breakout": "none",
   "notes": {
-   "order_flow": "book imbalance -0.37, OI +1.33% (4h)",
-   "atr": 446.8785714285722,
+   "order_flow": "book imbalance -0.51, OI +1.02% (4h)",
+   "atr": 406.29285714285805,
    "funding": 0.0001,
-   "oi": 1551581331.2712085
+   "oi": 1543466325.0314085
   }
  },
  "desk": {
-  "price": 46842.8,
-  "atr1h": 446.8785714285722,
+  "price": 46750.1,
+  "atr1h": 406.29285714285805,
   "atr4h": 1143.0000000000011,
   "derivs": {
    "crowding": "balanced",
    "quadrant": "new_shorts",
-   "oi_change_4h": 1.33,
-   "oi_change_24h": 7.29,
-   "price_change_4h": -1.0,
-   "taker_delta": 0.125,
+   "oi_change_4h": 1.02,
+   "oi_change_24h": 6.92,
+   "price_change_4h": -1.02,
+   "taker_delta": 0.181,
    "liquidations": null,
-   "bias": -0.63,
+   "bias": -0.46,
    "items": [
     "Funding 0.0100% per 8h is normal: no obvious crowding",
     "Price down and open interest up: new shorts are entering, selling pressure has fresh participation",
-    "Taker flow (last ~1h of samples): buyers (+0.12)"
+    "Taker flow (last ~1h of samples): buyers (+0.18)"
    ]
   },
   "levels": {
-   "price": 46842.8,
+   "price": 46750.1,
    "resistance": [
     {
-     "price": 47029.8,
+     "price": 47028.3,
      "names": [
       "Round number",
       "Today's VWAP"
      ],
      "count": 2,
      "strength": "medium",
-     "dist_pts": 187.0,
-     "dist_pct": 0.4,
-     "dist_atr1h": 0.42,
+     "dist_pts": 278.2,
+     "dist_pct": 0.59,
+     "dist_atr1h": 0.68,
      "side": "resistance"
     },
     {
@@ -119226,9 +119286,9 @@
      ],
      "count": 2,
      "strength": "medium",
-     "dist_pts": 647.2,
-     "dist_pct": 1.38,
-     "dist_atr1h": 1.45,
+     "dist_pts": 739.9,
+     "dist_pct": 1.58,
+     "dist_atr1h": 1.82,
      "side": "resistance"
     },
     {
@@ -119240,9 +119300,9 @@
      ],
      "count": 3,
      "strength": "strong",
-     "dist_pts": 1173.7,
-     "dist_pct": 2.51,
-     "dist_atr1h": 2.63,
+     "dist_pts": 1266.4,
+     "dist_pct": 2.71,
+     "dist_atr1h": 3.12,
      "side": "resistance"
     },
     {
@@ -119252,9 +119312,9 @@
      ],
      "count": 1,
      "strength": "light",
-     "dist_pts": 1297.2,
-     "dist_pct": 2.77,
-     "dist_atr1h": 2.9,
+     "dist_pts": 1389.9,
+     "dist_pct": 2.97,
+     "dist_atr1h": 3.42,
      "side": "resistance"
     }
    ],
@@ -119266,9 +119326,9 @@
      ],
      "count": 1,
      "strength": "light",
-     "dist_pts": -187.8,
-     "dist_pct": -0.4,
-     "dist_atr1h": -0.42,
+     "dist_pts": -95.1,
+     "dist_pct": -0.2,
+     "dist_atr1h": -0.23,
      "side": "support"
     },
     {
@@ -119278,54 +119338,52 @@
      ],
      "count": 1,
      "strength": "light",
-     "dist_pts": -342.8,
-     "dist_pct": -0.73,
-     "dist_atr1h": -0.77,
+     "dist_pts": -250.1,
+     "dist_pct": -0.53,
+     "dist_atr1h": -0.62,
      "side": "support"
     },
     {
-     "price": 46053.2,
+     "price": 46106.4,
      "names": [
-      "Round number",
       "Today's low"
      ],
-     "count": 2,
-     "strength": "medium",
-     "dist_pts": -789.6,
-     "dist_pct": -1.69,
-     "dist_atr1h": -1.77,
+     "count": 1,
+     "strength": "light",
+     "dist_pts": -643.7,
+     "dist_pct": -1.38,
+     "dist_atr1h": -1.58,
      "side": "support"
     },
     {
-     "price": 45851.6,
+     "price": 46000.0,
      "names": [
-      "7-day VWAP",
-      "Swing high"
+      "Round number"
      ],
-     "count": 2,
-     "strength": "medium",
-     "dist_pts": -991.2,
-     "dist_pct": -2.12,
-     "dist_atr1h": -2.22,
+     "count": 1,
+     "strength": "light",
+     "dist_pts": -750.1,
+     "dist_pct": -1.6,
+     "dist_atr1h": -1.85,
      "side": "support"
     }
    ],
    "vwap": {
-    "vwap": 47059.6,
-    "dev_atr": -0.49,
+    "vwap": 47056.5,
+    "dev_atr": -0.75,
     "note": "near VWAP (not stretched)"
    },
    "nearest_resistance": {
-    "price": 47029.8,
+    "price": 47028.3,
     "names": [
      "Round number",
      "Today's VWAP"
     ],
     "count": 2,
     "strength": "medium",
-    "dist_pts": 187.0,
-    "dist_pct": 0.4,
-    "dist_atr1h": 0.42,
+    "dist_pts": 278.2,
+    "dist_pct": 0.59,
+    "dist_atr1h": 0.68,
     "side": "resistance"
    },
    "nearest_support": {
@@ -119335,9 +119393,9 @@
     ],
     "count": 1,
     "strength": "light",
-    "dist_pts": -187.8,
-    "dist_pct": -0.4,
-    "dist_atr1h": -0.42,
+    "dist_pts": -95.1,
+    "dist_pct": -0.2,
+    "dist_atr1h": -0.23,
     "side": "support"
    }
   },
@@ -119351,65 +119409,65 @@
      "pct": 1.07,
      "atr4h_multiple": 0.44,
      "size_class": "SMALL",
-     "atr1h_multiple": 1.1,
-     "up_24h": 0.724,
-     "dn_24h": 0.711,
-     "up_72h": 0.846,
+     "atr1h_multiple": 1.2,
+     "up_24h": 0.723,
+     "dn_24h": 0.71,
+     "up_72h": 0.845,
      "dn_72h": 0.834
     },
     {
      "points": 1000,
-     "pct": 2.13,
+     "pct": 2.14,
      "atr4h_multiple": 0.87,
      "size_class": "SMALL",
-     "atr1h_multiple": 2.2,
+     "atr1h_multiple": 2.5,
      "up_24h": 0.483,
      "dn_24h": 0.477,
      "up_72h": 0.687,
-     "dn_72h": 0.669
+     "dn_72h": 0.668
     },
     {
      "points": 2000,
-     "pct": 4.27,
+     "pct": 4.28,
      "atr4h_multiple": 1.75,
      "size_class": "MEDIUM",
-     "atr1h_multiple": 4.5,
-     "up_24h": 0.193,
-     "dn_24h": 0.194,
-     "up_72h": 0.409,
-     "dn_72h": 0.397
+     "atr1h_multiple": 4.9,
+     "up_24h": 0.192,
+     "dn_24h": 0.193,
+     "up_72h": 0.408,
+     "dn_72h": 0.396
     },
     {
      "points": 5000,
-     "pct": 10.67,
+     "pct": 10.7,
      "atr4h_multiple": 4.37,
      "size_class": "VERY LARGE / EXTENDED",
-     "atr1h_multiple": 11.2,
+     "atr1h_multiple": 12.3,
      "up_24h": 0.016,
      "dn_24h": 0.022,
      "up_72h": 0.082,
-     "dn_72h": 0.079
+     "dn_72h": 0.078
     },
     {
      "points": 10000,
-     "pct": 21.35,
+     "pct": 21.39,
      "atr4h_multiple": 8.75,
      "size_class": "VERY LARGE / EXTENDED",
-     "atr1h_multiple": 22.4
+     "atr1h_multiple": 24.6
     }
    ],
    "typical_24h_points": {
     "up": [
-     959,
-     1732,
-     2739,
-     3613
+     957,
+     1729,
+     2734,
+     3606
     ],
     "dn": [
-     943,
-     1703,
-     2806,
-     3651
+     941,
+     1700,
+     2801,
+     3644
     ]
    },
    "note": "Class is relative to the 4H ATR (SMALL <1x, MEDIUM 1-2x, LARGE 2-4x, VERY LARGE >4x). Probabilities are history, not forecasts."
@@ -119439,25 +119497,25 @@
      "tf": "1H",
      "role": "Structure and key levels",
      "direction": "FLAT",
-     "strength": 0.12
+     "strength": 0.17
     },
     {
      "tf": "30m",
      "role": "Setup context",
      "direction": "FLAT",
-     "strength": 0.08
+     "strength": 0.01
     },
     {
      "tf": "15m",
      "role": "Setup",
      "direction": "FLAT",
-     "strength": 0.16
+     "strength": 0.19
     },
     {
      "tf": "5m",
      "role": "Entry refinement",
      "direction": "FLAT",
-     "strength": 0.05
+     "strength": 0.16
     }
    ],
    "alignment": "MIXED (timeframes disagree: lower confidence)"
@@ -121606,9 +121664,9 @@
   "radar-ETH-SHORT": "2026-12-23T14:04:29+00:00",
   "radar-SOL-SHORT": "2026-12-23T14:04:29+00:00",
   "radar-ETH-LONG": "2026-12-23T16:05:12+00:00",
-  "radar-SOL-LONG": "2026-12-23T12:04:10+00:00",
+  "radar-SOL-LONG": "2026-12-23T17:01:07+00:00",
   "methods-ETH-LONG": "2026-12-23T06:02:33+00:00",
-  "methods-SOL-LONG": "2026-12-23T07:02:51+00:00",
+  "methods-SOL-LONG": "2026-12-23T17:01:07+00:00",
   "stage-Stage 0: no clear opportunity>Stage 6: exhaustion risk": "2026-11-05T15:01:23+00:00",
   "methods-SOL-SHORT": "2026-12-21T11:00:48+00:00",
   "stage-Stage 6: exhaustion risk>Stage 4-5: trade active": "2026-12-09T17:06:50+00:00",
@@ -121632,23 +121690,23 @@
   200
  ],
  "timing": {
-  "hr": 16,
-  "ist": "21:30-22:30",
+  "hr": 17,
+  "ist": "22:30-23:30",
   "cls": "HIGH",
-  "activity": 119,
-  "avg_range": 557.2,
-  "avg_up": 274.0,
-  "avg_down": 283.1,
-  "p_range_500": 0.474,
-  "p_range_1000": 0.084,
+  "activity": 113,
+  "avg_range": 530.8,
+  "avg_up": 250.1,
+  "avg_down": 280.7,
+  "p_range_500": 0.42,
+  "p_range_1000": 0.082,
   "session": "US",
   "next_high": {
-   "hr": 17,
-   "ist": "22:30-23:30",
-   "in_min": 4,
-   "avg_range": 530.8,
-   "avg_up": 250.1,
-   "avg_down": 280.7
+   "hr": 18,
+   "ist": "23:30-00:30",
+   "in_min": 59,
+   "avg_range": 486.9,
+   "avg_up": 221.1,
+   "avg_down": 265.7
   },
   "top": [
    [
@@ -121680,110 +121738,110 @@
   "hist_days": 367
  },
  "sr": {
-  "px": 46842.8,
+  "px": 46750.1,
   "tf": {
    "5m": {
-    "atr": 128.0,
+    "atr": 129.0,
     "supports": [
      {
-      "price": 46766.0,
-      "touches": 11,
-      "recent": true,
-      "dist_pct": -0.16,
-      "dist_atr": -0.6
+      "price": 46705.0,
+      "touches": 12,
+      "recent": false,
+      "dist_pct": -0.1,
+      "dist_atr": -0.3
      },
      {
-      "price": 46705.0,
-      "touches": 10,
+      "price": 46655.0,
+      "touches": 8,
       "recent": false,
-      "dist_pct": -0.29,
-      "dist_atr": -1.1
+      "dist_pct": -0.2,
+      "dist_atr": -0.7
      }
     ],
     "resistances": [
      {
+      "price": 46766.0,
+      "touches": 12,
+      "recent": true,
+      "dist_pct": 0.03,
+      "dist_atr": 0.1
+     },
+     {
       "price": 46906.7,
       "touches": 16,
       "recent": true,
-      "dist_pct": 0.14,
-      "dist_atr": 0.5
-     },
-     {
-      "price": 46955.1,
-      "touches": 14,
-      "recent": false,
-      "dist_pct": 0.24,
-      "dist_atr": 0.9
+      "dist_pct": 0.33,
+      "dist_atr": 1.2
      }
     ]
    },
    "15m": {
-    "atr": 229.3,
+    "atr": 218.0,
     "supports": [
      {
       "price": 46655.0,
-      "touches": 7,
+      "touches": 8,
       "recent": false,
-      "dist_pct": -0.4,
-      "dist_atr": -0.8
+      "dist_pct": -0.2,
+      "dist_atr": -0.4
      },
      {
       "price": 46106.4,
-      "touches": 2,
+      "touches": 1,
       "recent": true,
-      "dist_pct": -1.57,
-      "dist_atr": -3.2
+      "dist_pct": -1.38,
+      "dist_atr": -3.0
      }
     ],
     "resistances": [
      {
       "price": 46960.6,
-      "touches": 13,
+      "touches": 12,
       "recent": true,
-      "dist_pct": 0.25,
-      "dist_atr": 0.5
+      "dist_pct": 0.45,
+      "dist_atr": 1.0
      },
      {
       "price": 47088.0,
       "touches": 23,
       "recent": true,
-      "dist_pct": 0.52,
-      "dist_atr": 1.1
+      "dist_pct": 0.72,
+      "dist_atr": 1.6
      }
     ]
    },
    "1H": {
-    "atr": 516.5,
+    "atr": 483.0,
     "supports": [
      {
       "price": 46595.2,
-      "touches": 32,
+      "touches": 30,
       "recent": true,
-      "dist_pct": -0.53,
-      "dist_atr": -0.5
+      "dist_pct": -0.33,
+      "dist_atr": -0.3
      },
      {
       "price": 46107.2,
-      "touches": 21,
+      "touches": 20,
       "recent": false,
-      "dist_pct": -1.57,
-      "dist_atr": -1.4
+      "dist_pct": -1.38,
+      "dist_atr": -1.3
      }
     ],
     "resistances": [
      {
       "price": 46998.7,
-      "touches": 40,
+      "touches": 37,
       "recent": false,
-      "dist_pct": 0.33,
-      "dist_atr": 0.3
+      "dist_pct": 0.53,
+      "dist_atr": 0.5
      },
      {
       "price": 47394.5,
-      "touches": 23,
+      "touches": 22,
       "recent": true,
-      "dist_pct": 1.18,
-      "dist_atr": 1.1
+      "dist_pct": 1.38,
+      "dist_atr": 1.3
      }
     ]
    },
@@ -121794,15 +121852,15 @@
       "price": 46270.5,
       "touches": 20,
       "recent": true,
-      "dist_pct": -1.22,
-      "dist_atr": -0.6
+      "dist_pct": -1.03,
+      "dist_atr": -0.5
      },
      {
       "price": 45749.8,
       "touches": 20,
       "recent": true,
-      "dist_pct": -2.33,
-      "dist_atr": -1.1
+      "dist_pct": -2.14,
+      "dist_atr": -1.0
      }
     ],
     "resistances": [
@@ -121810,15 +121868,15 @@
       "price": 47479.0,
       "touches": 33,
       "recent": true,
-      "dist_pct": 1.36,
-      "dist_atr": 0.6
+      "dist_pct": 1.56,
+      "dist_atr": 0.7
      },
      {
       "price": 48225.6,
       "touches": 16,
       "recent": false,
-      "dist_pct": 2.95,
-      "dist_atr": 1.3
+      "dist_pct": 3.16,
+      "dist_atr": 1.4
      }
     ]
    },
@@ -121829,14 +121887,14 @@
       "price": 45610.7,
       "touches": 9,
       "recent": true,
-      "dist_pct": -2.63,
+      "dist_pct": -2.44,
       "dist_atr": -0.4
      },
      {
       "price": 42466.4,
       "touches": 3,
       "recent": true,
-      "dist_pct": -9.34,
+      "dist_pct": -9.16,
       "dist_atr": -1.5
      }
     ],
@@ -121845,43 +121903,43 @@
       "price": 51126.6,
       "touches": 4,
       "recent": true,
-      "dist_pct": 9.15,
+      "dist_pct": 9.36,
       "dist_atr": 1.5
      },
      {
       "price": 55100.0,
       "touches": 2,
       "recent": true,
-      "dist_pct": 17.63,
-      "dist_atr": 2.8
+      "dist_pct": 17.86,
+      "dist_atr": 2.9
      }
     ]
    }
   },
   "zones": [
    {
-    "lo": 46906.7,
-    "hi": 47088.0,
-    "mid": 46981.8,
-    "tfs": [
-     "5m",
-     "15m",
-     "1H"
-    ],
-    "score": 14.5,
-    "kind": "resistance"
-   },
-   {
     "lo": 46595.2,
     "hi": 46766.0,
-    "mid": 46680.3,
+    "mid": 46675.2,
     "tfs": [
      "5m",
      "15m",
      "1H"
     ],
-    "score": 11.5,
+    "score": 14.0,
     "kind": "support"
+   },
+   {
+    "lo": 46906.7,
+    "hi": 47088.0,
+    "mid": 46988.5,
+    "tfs": [
+     "5m",
+     "15m",
+     "1H"
+    ],
+    "score": 12.0,
+    "kind": "resistance"
    },
    {
     "lo": 47394.5,
@@ -121902,57 +121960,48 @@
      "15m",
      "1H"
     ],
-    "score": 5.6,
+    "score": 5.3,
     "kind": "support"
    }
   ]
  },
  "orderflow": {
-  "ts": "2026-12-23T16:56:04+00:00",
-  "px": 46842.8,
+  "ts": "2026-12-23T17:01:07+00:00",
+  "px": 46750.1,
   "now": {
    "state": "NORMAL / BALANCED",
-   "buy": 722.7,
-   "sell": 716.7,
-   "big_buy": 60.0,
-   "big_sell": 56.6,
-   "vol": 1439.4,
-   "delta": 6.0,
-   "ratio": 0.004,
-   "big_share": 0.081
+   "buy": 526.1,
+   "sell": 498.6,
+   "big_buy": 30.4,
+   "big_sell": 35.3,
+   "vol": 1024.7,
+   "delta": 27.5,
+   "ratio": 0.027,
+   "big_share": 0.064
   },
   "h4": {
    "state": "NORMAL / BALANCED",
-   "buy": 2247.7,
-   "sell": 2074.9,
-   "big_buy": 210.3,
-   "big_sell": 191.8,
-   "vol": 4322.6,
-   "delta": 172.8,
-   "ratio": 0.04,
-   "big_share": 0.093
+   "buy": 1986.2,
+   "sell": 1838.3,
+   "big_buy": 141.5,
+   "big_sell": 153.3,
+   "vol": 3824.5,
+   "delta": 147.9,
+   "ratio": 0.039,
+   "big_share": 0.077
   },
   "h24": {
    "state": "NORMAL / BALANCED",
-   "buy": 11658.9,
-   "sell": 10696.7,
-   "big_buy": 1155.5,
-   "big_sell": 1224.9,
-   "vol": 22355.5,
-   "delta": 962.2,
-   "ratio": 0.043,
-   "big_share": 0.106
+   "buy": 11465.0,
+   "sell": 10401.0,
+   "big_buy": 1135.5,
+   "big_sell": 1132.3,
+   "vol": 21866.0,
+   "delta": 1064.0,
+   "ratio": 0.049,
+   "big_share": 0.104
   },
   "buy_zones": [
-   {
-    "lo": 47250,
-    "hi": 47300,
-    "buy": 207.0,
-    "sell": 74.3,
-    "vol": 281.3,
-    "ratio": 0.47,
-    "big_share": 0.18
-   },
    {
     "lo": 46200,
     "hi": 46250,
@@ -121961,6 +122010,15 @@
     "vol": 109.7,
     "ratio": 0.67,
     "big_share": 0.19
+   },
+   {
+    "lo": 47250,
+    "hi": 47300,
+    "buy": 112.7,
+    "sell": 61.9,
+    "vol": 174.6,
+    "ratio": 0.29,
+    "big_share": 0.07
    },
    {
     "lo": 46550,
@@ -122807,17 +122865,17 @@
  "move_watch": null,
  "ask_state": {
   "5m": {
-   "net": -19.7,
+   "net": -30.2,
    "bucket": 1,
-   "rsi": 58.0,
-   "atr_pct": 0.2877,
-   "price": 46856.1,
-   "ts": 1798044600000.0,
+   "rsi": 51.0,
+   "atr_pct": 0.2892,
+   "price": 46737.1,
+   "ts": 1798044900000.0,
    "votes": [
     [
      "Trend",
-     0,
-     "EMAs mile-jule: saaf trend nahi"
+     -1,
+     "EMA20<EMA50<EMA200 aur bhaav EMA50 ke neeche: downtrend"
     ],
     [
      "Market structure",
@@ -122827,7 +122885,7 @@
     [
      "Candlestick",
      -1,
-     "Shooting star / bearish pin bar (upar se rejection, lambi upar ki wick) (support/resistance ke paas, isliye bharosemand)"
+     "Bearish engulfing candle (pichli hari candle puri nigal li) (support/resistance ke paas, isliye bharosemand)"
     ],
     [
      "Support/Resistance",
@@ -122837,7 +122895,7 @@
     [
      "Momentum",
      0,
-     "RSI 58: momentum saaf nahi"
+     "RSI 51: momentum saaf nahi"
     ],
     [
      "Bollinger bands",
@@ -122852,12 +122910,12 @@
    ]
   },
   "1H": {
-   "net": 27.5,
+   "net": 19.4,
    "bucket": 3,
-   "rsi": 48.5,
-   "atr_pct": 1.1401,
-   "price": 46657.7,
-   "ts": 1798038000000.0,
+   "rsi": 49.8,
+   "atr_pct": 1.105,
+   "price": 46737.1,
+   "ts": 1798041600000.0,
    "votes": [
     [
      "Trend",
@@ -122871,8 +122929,8 @@
     ],
     [
      "Candlestick",
-     0,
-     "Doji: market confuse hai"
+     -1,
+     "Shooting star / bearish pin bar (upar se rejection, lambi upar ki wick) (beech mein bana, kamzor)"
     ],
     [
      "Support/Resistance",
@@ -122882,7 +122940,7 @@
     [
      "Momentum",
      0,
-     "RSI 49: momentum saaf nahi"
+     "RSI 50: momentum saaf nahi"
     ],
     [
      "Bollinger bands",
@@ -122892,7 +122950,7 @@
     [
      "Volume",
      1,
-     "Volume normal ka 1.8 guna, buying ke saath"
+     "OBV aur bhaav dono upar: volume trend ka saath de raha hai"
     ]
    ]
   }
@@ -123064,20 +123122,20 @@
    {
     "day": "2026-12-23",
     "today": true,
-    "bars": 22,
+    "bars": 23,
     "open": 45293.3,
     "high": 49577.9,
     "low": 45163.5,
-    "close": 46842.8,
+    "close": 46750.1,
     "up": 4284.6,
     "dn": 129.8,
     "rng": 4414.4,
     "up_pct": 9.46,
     "dn_pct": 0.29,
     "rng_pct": 9.75,
-    "chg": 1549.5,
-    "chg_pct": 3.42,
-    "full": false
+    "chg": 1456.8,
+    "chg_pct": 3.22,
+    "full": true
    }
   ],
   "avg7": {
@@ -123089,144 +123147,144 @@
    "max_rng": 3306.0,
    "min_rng": 1466.0
   },
-  "ts": "2026-12-23T16:56:04+00:00"
+  "ts": "2026-12-23T17:01:07+00:00"
  },
  "ask_log": [],
  "analog": {
-  "ts": 1798038000000.0,
-  "price": 46657.7,
+  "ts": 1798041600000.0,
+  "price": 46737.1,
   "feats": {
-   "trend20": -0.43,
-   "trend50": 0.83,
-   "trend200": 0.66,
-   "rsi": 0.49,
+   "trend20": -0.26,
+   "trend50": 0.81,
+   "trend200": 0.67,
+   "rsi": 0.5,
    "macd": -0.27,
-   "mom6": -0.94,
-   "vol_rank": 0.61,
-   "vol_ratio": 1.77,
-   "pos48": 0.43,
-   "bands": 0.47
+   "mom6": -0.88,
+   "vol_rank": 0.57,
+   "vol_ratio": 0.69,
+   "pos48": 0.45,
+   "bands": 0.48
   },
   "hz": {
    "1": {
     "h": 1,
     "n": 150,
     "neff": 150,
-    "p_up": 0.5067,
-    "lo": 0.4275,
-    "hi": 0.5855,
+    "p_up": 0.5733,
+    "lo": 0.4933,
+    "hi": 0.6497,
     "base": 0.4928,
-    "avg": 0.042,
+    "avg": 0.039,
     "rng": [
-     0.658,
-     0.939,
-     1.448
+     0.472,
+     0.729,
+     1.216
     ],
-    "up50": 0.262,
-    "dn50": 0.254,
+    "up50": 0.23,
+    "dn50": 0.172,
     "touch_up": [
-     0.593,
-     0.433,
-     0.233,
-     0.147,
-     0.093,
-     0.04,
+     0.567,
+     0.413,
+     0.22,
+     0.087,
+     0.06,
      0.013,
+     0.0,
      0.0,
      0.0
     ],
     "touch_dn": [
-     0.58,
-     0.44,
-     0.26,
-     0.14,
-     0.06,
+     0.453,
+     0.28,
+     0.127,
+     0.08,
+     0.047,
      0.027,
-     0.007,
+     0.013,
      0.0,
      0.0
     ],
-    "dist": 1.69
+    "dist": 1.49
    },
    "4": {
     "h": 4,
     "n": 150,
     "neff": 75,
-    "p_up": 0.54,
-    "lo": 0.428,
-    "hi": 0.6481,
+    "p_up": 0.5267,
+    "lo": 0.4151,
+    "hi": 0.6356,
     "base": 0.4957,
-    "avg": 0.129,
+    "avg": 0.062,
     "rng": [
-     1.272,
-     1.874,
-     2.541
+     1.072,
+     1.679,
+     2.525
     ],
-    "up50": 0.465,
-    "dn50": 0.481,
+    "up50": 0.503,
+    "dn50": 0.421,
     "touch_up": [
-     0.773,
-     0.64,
-     0.487,
-     0.38,
-     0.293,
-     0.173,
-     0.073,
-     0.007,
-     0.007
+     0.793,
+     0.653,
+     0.5,
+     0.327,
+     0.213,
+     0.127,
+     0.067,
+     0.013,
+     0.013
     ],
     "touch_dn": [
-     0.753,
-     0.653,
-     0.493,
-     0.327,
-     0.193,
-     0.12,
-     0.053,
+     0.773,
+     0.62,
+     0.447,
+     0.287,
+     0.213,
+     0.113,
+     0.06,
      0.007,
      0.007
     ],
-    "dist": 1.69
+    "dist": 1.49
    },
    "24": {
     "h": 24,
     "n": 150,
     "neff": 17,
-    "p_up": 0.4733,
-    "lo": 0.2653,
-    "hi": 0.691,
+    "p_up": 0.52,
+    "lo": 0.3034,
+    "hi": 0.7293,
     "base": 0.4931,
-    "avg": 0.042,
+    "avg": 0.021,
     "rng": [
-     3.311,
-     4.386,
-     7.109
+     3.263,
+     4.314,
+     6.264
     ],
-    "up50": 1.461,
-    "dn50": 1.428,
+    "up50": 1.366,
+    "dn50": 1.274,
     "touch_up": [
-     0.873,
-     0.84,
-     0.793,
-     0.707,
-     0.633,
-     0.48,
-     0.333,
-     0.187,
+     0.88,
+     0.847,
+     0.78,
+     0.68,
+     0.613,
+     0.453,
+     0.32,
+     0.153,
      0.12
     ],
     "touch_dn": [
-     0.94,
-     0.9,
-     0.82,
-     0.72,
-     0.607,
-     0.48,
-     0.387,
-     0.187,
-     0.06
+     0.913,
+     0.853,
+     0.793,
+     0.667,
+     0.587,
+     0.447,
+     0.367,
+     0.2,
+     0.067
     ],
-    "dist": 1.69
+    "dist": 1.49
    }
   },
   "val": {
@@ -123264,37 +123322,37 @@
   "days": 366,
   "built": "2026-12-17T19:24:05+00:00",
   "signal": null,
-  "p4": 0.54,
+  "p4": 0.5267,
   "validated": false
  },
  "coindesk": {
   "ETH": {
    "sym": "ETH",
-   "ts": "2026-12-23T16:56:04+00:00",
+   "ts": "2026-12-23T17:01:07+00:00",
    "market": {
-    "price": 1505.72,
+    "price": 1502.78,
     "regime": "RANGE",
     "signal": "NO TRADE",
-    "side": "LONG",
+    "side": "SHORT",
     "score": 30,
     "scores": {
-     "LONG": 30,
-     "SHORT": 15
+     "LONG": 15,
+     "SHORT": 30
     },
-    "atr1h": 13.853571428571465,
+    "atr1h": 12.827142857142901,
     "atr4h": 37.699285714285715,
     "reversal": "none",
     "tf": {
      "5m": {
-      "er": 0.05,
+      "er": 0.13,
       "label": "FLAT"
      },
      "15m": {
-      "er": 0.2,
-      "label": "FLAT"
+      "er": 0.22,
+      "label": "DOWN"
      },
      "1H": {
-      "er": 0.09,
+      "er": 0.14,
       "label": "FLAT"
      },
      "4H": {
@@ -123302,58 +123360,58 @@
       "label": "FLAT"
      }
     },
-    "funding": 4.93039650916e-05,
-    "oi": 1015323023.3311819,
+    "funding": 4.93020662548e-05,
+    "oi": 1011227832.045522,
     "pro": [
-     "selling volume fading",
-     "momentum turning up"
+     "lower high forming",
+     "buying volume fading"
     ],
     "con": [
      "price not at range edge (mid-range risk)",
-     "no sweep of prior lows",
-     "no higher low yet",
-     "no compression"
+     "no sweep of prior highs",
+     "no compression",
+     "momentum not turning"
     ],
-    "ts": "2026-12-23T16:56:04+00:00"
+    "ts": "2026-12-23T17:01:07+00:00"
    },
    "scan": {
     "signal": "NO TRADE",
-    "side": "LONG",
+    "side": "SHORT",
     "score": 30,
-    "entry": 1505.72,
+    "entry": 1502.78,
     "zone": [
-     1502.7324285714285,
-     1506.7158571428572
+     1501.8744285714286,
+     1505.4967142857142
     ],
-    "sl": 1477.0265714285715,
-    "t1": 1548.760142857143,
-    "t2": 1591.8002857142856,
-    "t3": 1649.1871428571426,
-    "ext": 1735.2674285714281,
-    "confirm": 1509.26,
-    "move_class": "LARGE",
+    "sl": 1513.4422857142856,
+    "t1": 1486.7865714285715,
+    "t2": 1470.793142857143,
+    "t3": 1449.4685714285717,
+    "ext": 1417.4817142857148,
+    "confirm": 1481.01,
+    "move_class": "MEDIUM",
     "risk": "High",
     "regime": "RANGE"
    },
    "analysis": {
-    "price": 1505.72,
+    "price": 1502.78,
     "regime": "RANGE",
     "stage": "Stage 0: no clear opportunity",
     "status": "NO TRADE",
     "direction": "NONE",
     "scores": {
      "structure": 50,
-     "volume": 44.97385065107472,
-     "momentum": 12.389058913542334,
+     "volume": 46.490753861397536,
+     "momentum": 33.823665893271446,
      "order_flow": 50.0,
-     "liquidity": 49.779074215761334,
+     "liquidity": 54.006187161639716,
      "htf": 50.34223134839151,
-     "accumulation": 30,
-     "distribution": 15,
-     "volatility_pct": 23.5,
+     "accumulation": 15,
+     "distribution": 30,
+     "volatility_pct": 13.0,
      "large_move_potential": null,
-     "continuation": 35.90171363766952,
-     "exhaustion_risk": 19.918467865340478,
+     "continuation": 43.5522170343535,
+     "exhaustion_risk": 21.12511815760073,
      "setup": 0.0
     },
     "levels": null,
@@ -123364,19 +123422,19 @@
      "high": 1585.0,
      "low": 1444.0,
      "mid": 1514.5,
-     "position_pct": 43.77304964539009
+     "position_pct": 41.68794326241132
     },
     "breakout": "none",
     "notes": {
      "order_flow": "no order-flow data yet",
-     "atr": 14.937142857142883,
-     "funding": 4.93039650916e-05,
-     "oi": 1015323023.3311819
+     "atr": 13.853571428571465,
+     "funding": 4.93020662548e-05,
+     "oi": 1011227832.045522
     }
    },
    "desk": {
-    "price": 1505.72,
-    "atr1h": 14.937142857142883,
+    "price": 1502.78,
+    "atr1h": 13.853571428571465,
     "atr4h": 39.82285714285714,
     "derivs": {
      "crowding": "balanced",
@@ -123394,7 +123452,7 @@
      ]
     },
     "levels": {
-     "price": 1505.72,
+     "price": 1502.78,
      "resistance": [
       {
        "price": 1514.5,
@@ -123404,21 +123462,33 @@
        ],
        "count": 2,
        "strength": "medium",
-       "dist_pts": 8.8,
-       "dist_pct": 0.58,
-       "dist_atr1h": 0.59,
+       "dist_pts": 11.7,
+       "dist_pct": 0.78,
+       "dist_atr1h": 0.84,
        "side": "resistance"
       },
       {
-       "price": 1528.8,
+       "price": 1527.0,
        "names": [
         "Swing high"
        ],
-       "count": 2,
-       "strength": "medium",
-       "dist_pts": 23.1,
-       "dist_pct": 1.54,
-       "dist_atr1h": 1.55,
+       "count": 1,
+       "strength": "light",
+       "dist_pts": 24.2,
+       "dist_pct": 1.61,
+       "dist_atr1h": 1.75,
+       "side": "resistance"
+      },
+      {
+       "price": 1530.7,
+       "names": [
+        "Swing high"
+       ],
+       "count": 1,
+       "strength": "light",
+       "dist_pts": 27.9,
+       "dist_pct": 1.86,
+       "dist_atr1h": 2.01,
        "side": "resistance"
       },
       {
@@ -123430,22 +123500,9 @@
        ],
        "count": 3,
        "strength": "strong",
-       "dist_pts": 41.6,
-       "dist_pct": 2.76,
-       "dist_atr1h": 2.78,
-       "side": "resistance"
-      },
-      {
-       "price": 1584.6,
-       "names": [
-        "Previous day high",
-        "Swing high"
-       ],
-       "count": 2,
-       "strength": "strong",
-       "dist_pts": 78.9,
-       "dist_pct": 5.24,
-       "dist_atr1h": 5.28,
+       "dist_pts": 44.5,
+       "dist_pct": 2.96,
+       "dist_atr1h": 3.21,
        "side": "resistance"
       }
      ],
@@ -123458,52 +123515,52 @@
        ],
        "count": 2,
        "strength": "medium",
-       "dist_pts": -4.5,
-       "dist_pct": -0.3,
-       "dist_atr1h": -0.3,
+       "dist_pts": -1.6,
+       "dist_pct": -0.1,
+       "dist_atr1h": -0.11,
        "side": "support"
       },
       {
-       "price": 1490.3,
+       "price": 1491.7,
        "names": [
         "7-day VWAP"
        ],
        "count": 1,
        "strength": "light",
-       "dist_pts": -15.4,
-       "dist_pct": -1.02,
-       "dist_atr1h": -1.03,
+       "dist_pts": -11.1,
+       "dist_pct": -0.74,
+       "dist_atr1h": -0.8,
        "side": "support"
       },
       {
-       "price": 1482.0,
+       "price": 1484.5,
+       "names": [
+        "Swing high"
+       ],
+       "count": 1,
+       "strength": "light",
+       "dist_pts": -18.3,
+       "dist_pct": -1.22,
+       "dist_atr1h": -1.32,
+       "side": "support"
+      },
+      {
+       "price": 1480.7,
        "names": [
         "Swing high",
         "Today's low"
        ],
-       "count": 3,
-       "strength": "strong",
-       "dist_pts": -23.7,
-       "dist_pct": -1.58,
+       "count": 2,
+       "strength": "medium",
+       "dist_pts": -22.0,
+       "dist_pct": -1.47,
        "dist_atr1h": -1.59,
-       "side": "support"
-      },
-      {
-       "price": 1468.3,
-       "names": [
-        "Swing low"
-       ],
-       "count": 1,
-       "strength": "light",
-       "dist_pts": -37.4,
-       "dist_pct": -2.48,
-       "dist_atr1h": -2.5,
        "side": "support"
       }
      ],
      "vwap": {
-      "vwap": 1514.0,
-      "dev_atr": -0.56,
+      "vwap": 1513.9,
+      "dev_atr": -0.8,
       "note": "near VWAP (not stretched)"
      },
      "nearest_resistance": {
@@ -123514,9 +123571,9 @@
       ],
       "count": 2,
       "strength": "medium",
-      "dist_pts": 8.8,
-      "dist_pct": 0.58,
-      "dist_atr1h": 0.59,
+      "dist_pts": 11.7,
+      "dist_pct": 0.78,
+      "dist_atr1h": 0.84,
       "side": "resistance"
      },
      "nearest_support": {
@@ -123527,9 +123584,9 @@
       ],
       "count": 2,
       "strength": "medium",
-      "dist_pts": -4.5,
-      "dist_pct": -0.3,
-      "dist_atr1h": -0.3,
+      "dist_pts": -1.6,
+      "dist_pct": -0.1,
+      "dist_atr1h": -0.11,
       "side": "support"
      }
     },
@@ -123540,38 +123597,38 @@
      "rows": [
       {
        "points": 500,
-       "pct": 33.21,
+       "pct": 33.27,
        "atr4h_multiple": 12.56,
        "size_class": "VERY LARGE / EXTENDED",
-       "atr1h_multiple": 33.5
+       "atr1h_multiple": 36.1
       },
       {
        "points": 1000,
-       "pct": 66.41,
+       "pct": 66.54,
        "atr4h_multiple": 25.11,
        "size_class": "VERY LARGE / EXTENDED",
-       "atr1h_multiple": 66.9
+       "atr1h_multiple": 72.2
       },
       {
        "points": 2000,
-       "pct": 132.83,
+       "pct": 133.09,
        "atr4h_multiple": 50.22,
        "size_class": "VERY LARGE / EXTENDED",
-       "atr1h_multiple": 133.9
+       "atr1h_multiple": 144.4
       },
       {
        "points": 5000,
-       "pct": 332.07,
+       "pct": 332.72,
        "atr4h_multiple": 125.56,
        "size_class": "VERY LARGE / EXTENDED",
-       "atr1h_multiple": 334.7
+       "atr1h_multiple": 360.9
       },
       {
        "points": 10000,
-       "pct": 664.13,
+       "pct": 665.43,
        "atr4h_multiple": 251.11,
        "size_class": "VERY LARGE / EXTENDED",
-       "atr1h_multiple": 669.5
+       "atr1h_multiple": 721.8
       }
      ],
      "typical_24h_points": null,
@@ -123602,113 +123659,113 @@
        "tf": "1H",
        "role": "Structure and key levels",
        "direction": "FLAT",
-       "strength": 0.09
+       "strength": 0.14
       },
       {
        "tf": "15m",
        "role": "Setup",
-       "direction": "FLAT",
-       "strength": 0.2
+       "direction": "DOWN",
+       "strength": 0.22
       },
       {
        "tf": "5m",
        "role": "Entry refinement",
        "direction": "FLAT",
-       "strength": 0.05
+       "strength": 0.13
       }
      ],
      "alignment": "MIXED (timeframes disagree: lower confidence)"
     }
    },
    "sr": {
-    "px": 1505.7,
+    "px": 1502.8,
     "tf": {
      "5m": {
       "atr": 4.5,
       "supports": [
        {
-        "price": 1503.6,
-        "touches": 13,
-        "recent": true,
-        "dist_pct": -0.14,
-        "dist_atr": -0.5
-       },
-       {
         "price": 1487.6,
         "touches": 2,
         "recent": true,
-        "dist_pct": -1.21,
-        "dist_atr": -4.0
+        "dist_pct": -1.01,
+        "dist_atr": -3.4
+       },
+       {
+        "price": 1485.1,
+        "touches": 3,
+        "recent": true,
+        "dist_pct": -1.18,
+        "dist_atr": -3.9
        }
       ],
       "resistances": [
        {
+        "price": 1503.6,
+        "touches": 14,
+        "recent": true,
+        "dist_pct": 0.05,
+        "dist_atr": 0.2
+       },
+       {
         "price": 1507.6,
         "touches": 9,
         "recent": true,
-        "dist_pct": 0.13,
-        "dist_atr": 0.4
-       },
-       {
-        "price": 1511.5,
-        "touches": 8,
-        "recent": false,
-        "dist_pct": 0.39,
-        "dist_atr": 1.3
+        "dist_pct": 0.32,
+        "dist_atr": 1.1
        }
       ]
      },
      "15m": {
-      "atr": 8.0,
+      "atr": 7.6,
       "supports": [
        {
         "price": 1502.4,
-        "touches": 13,
+        "touches": 12,
         "recent": false,
-        "dist_pct": -0.22,
-        "dist_atr": -0.4
+        "dist_pct": -0.02,
+        "dist_atr": -0.0
        },
        {
-        "price": 1496.7,
-        "touches": 20,
+        "price": 1498.5,
+        "touches": 18,
         "recent": false,
-        "dist_pct": -0.6,
-        "dist_atr": -1.1
+        "dist_pct": -0.28,
+        "dist_atr": -0.6
        }
       ],
       "resistances": [
        {
         "price": 1514.1,
-        "touches": 17,
+        "touches": 16,
         "recent": true,
-        "dist_pct": 0.56,
-        "dist_atr": 1.1
+        "dist_pct": 0.76,
+        "dist_atr": 1.5
        },
        {
         "price": 1517.6,
-        "touches": 26,
+        "touches": 24,
         "recent": true,
-        "dist_pct": 0.79,
-        "dist_atr": 1.5
+        "dist_pct": 0.99,
+        "dist_atr": 1.9
        }
       ]
      },
      "1H": {
-      "atr": 17.3,
+      "atr": 16.2,
       "supports": [
        {
         "price": 1502.4,
-        "touches": 10,
+        "touches": 11,
         "recent": true,
-        "dist_pct": -0.22,
-        "dist_atr": -0.2
+        "dist_pct": -0.02,
+        "dist_atr": -0.0
        },
        {
         "price": 1492.9,
-        "touches": 25,
-        "recent": true,
-        "dist_pct": -0.85,
-        "dist_atr": -0.7
+        "touches": 23,
+        "recent": false,
+        "dist_pct": -0.66,
+        "dist_atr": -0.6
        }
       ],
       "resistances": [
@@ -123716,15 +123773,15 @@
         "price": 1512.4,
         "touches": 21,
         "recent": true,
-        "dist_pct": 0.44,
-        "dist_atr": 0.4
+        "dist_pct": 0.64,
+        "dist_atr": 0.6
        },
        {
-        "price": 1529.4,
-        "touches": 13,
+        "price": 1528.3,
+        "touches": 15,
         "recent": true,
-        "dist_pct": 1.57,
-        "dist_atr": 1.4
+        "dist_pct": 1.7,
+        "dist_atr": 1.6
        }
       ]
      },
@@ -123735,15 +123792,15 @@
         "price": 1493.7,
         "touches": 22,
         "recent": false,
-        "dist_pct": -0.8,
-        "dist_atr": -0.3
+        "dist_pct": -0.6,
+        "dist_atr": -0.2
        },
        {
         "price": 1474.9,
         "touches": 30,
         "recent": false,
-        "dist_pct": -2.05,
-        "dist_atr": -0.8
+        "dist_pct": -1.86,
+        "dist_atr": -0.7
        }
       ],
       "resistances": [
@@ -123751,15 +123808,15 @@
         "price": 1513.9,
         "touches": 13,
         "recent": true,
-        "dist_pct": 0.54,
-        "dist_atr": 0.2
+        "dist_pct": 0.74,
+        "dist_atr": 0.3
        },
        {
         "price": 1536.0,
         "touches": 17,
         "recent": true,
-        "dist_pct": 2.01,
-        "dist_atr": 0.8
+        "dist_pct": 2.21,
+        "dist_atr": 0.9
        }
       ]
      },
@@ -123770,14 +123827,14 @@
         "price": 1302.5,
         "touches": 2,
         "recent": true,
-        "dist_pct": -13.5,
-        "dist_atr": -2.1
+        "dist_pct": -13.33,
+        "dist_atr": -2.0
        },
        {
         "price": 1242.2,
         "touches": 1,
         "recent": true,
-        "dist_pct": -17.5,
+        "dist_pct": -17.34,
         "dist_atr": -2.7
        }
       ],
@@ -123786,14 +123843,14 @@
         "price": 1523.1,
         "touches": 13,
         "recent": true,
-        "dist_pct": 1.15,
+        "dist_pct": 1.35,
         "dist_atr": 0.2
        },
        {
         "price": 1600.0,
         "touches": 16,
         "recent": true,
-        "dist_pct": 6.26,
+        "dist_pct": 6.47,
         "dist_atr": 1.0
        }
       ]
@@ -123801,29 +123858,16 @@
     },
     "zones": [
      {
-      "lo": 1511.5,
+      "lo": 1512.4,
       "hi": 1517.6,
-      "mid": 1513.9,
+      "mid": 1514.5,
       "tfs": [
-       "5m",
        "15m",
        "1H",
        "4H"
       ],
-      "score": 16.5,
+      "score": 14.0,
       "kind": "resistance"
-     },
-     {
-      "lo": 1492.9,
-      "hi": 1496.7,
-      "mid": 1494.4,
-      "tfs": [
-       "15m",
-       "1H",
-       "4H"
-      ],
-      "score": 11.0,
-      "kind": "support"
      },
      {
       "lo": 1502.4,
@@ -123835,6 +123879,17 @@
        "1H"
       ],
       "score": 9.0,
+      "kind": "resistance"
+     },
+     {
+      "lo": 1492.9,
+      "hi": 1493.7,
+      "mid": 1493.3,
+      "tfs": [
+       "1H",
+       "4H"
+      ],
+      "score": 8.0,
       "kind": "support"
      }
     ]
@@ -123842,31 +123897,31 @@
   },
   "SOL": {
    "sym": "SOL",
-   "ts": "2026-12-23T16:56:04+00:00",
+   "ts": "2026-12-23T17:01:07+00:00",
    "market": {
-    "price": 58.7,
+    "price": 58.62,
     "regime": "RANGE",
     "signal": "NO TRADE",
     "side": "LONG",
-    "score": 30,
+    "score": 15,
     "scores": {
-     "LONG": 30,
+     "LONG": 15,
      "SHORT": 15
     },
-    "atr1h": 0.5785714285714302,
+    "atr1h": 0.5307142857142872,
     "atr4h": 1.4257142857142853,
     "reversal": "none",
     "tf": {
      "5m": {
-      "er": 0.03,
+      "er": 0.1,
       "label": "FLAT"
      },
      "15m": {
-      "er": 0.05,
+      "er": 0.12,
       "label": "FLAT"
      },
      "1H": {
-      "er": 0.06,
+      "er": 0.1,
       "label": "FLAT"
      },
      "4H": {
@@ -123874,58 +123929,58 @@
       "label": "FLAT"
      }
     },
-    "funding": 4.07761498574e-05,
-    "oi": 163577081.70600006,
+    "funding": 4.02047931099e-05,
+    "oi": 163084711.40390006,
     "pro": [
-     "selling volume fading",
-     "momentum turning up"
+     "selling volume fading"
     ],
     "con": [
      "price not at range edge (mid-range risk)",
      "no sweep of prior lows",
      "no higher low yet",
-     "no compression"
+     "no compression",
+     "momentum not turning"
     ],
-    "ts": "2026-12-23T16:56:04+00:00"
+    "ts": "2026-12-23T17:01:07+00:00"
    },
    "scan": {
     "signal": "NO TRADE",
     "side": "LONG",
-    "score": 30,
-    "entry": 58.7,
+    "score": 15,
+    "entry": 58.62,
     "zone": [
-     58.593500000000006,
-     58.7355
+     58.524428571428565,
+     58.65185714285714
     ],
-    "sl": 57.738,
-    "t1": 60.14300000000001,
-    "t2": 61.58600000000001,
-    "t3": 63.51000000000002,
-    "ext": 66.39600000000003,
-    "confirm": 58.86,
+    "sl": 57.75257142857143,
+    "t1": 59.921142857142854,
+    "t2": 61.222285714285704,
+    "t3": 62.95714285714284,
+    "ext": 65.55942857142855,
+    "confirm": 58.84,
     "move_class": "LARGE",
     "risk": "High",
     "regime": "RANGE"
    },
    "analysis": {
-    "price": 58.7,
+    "price": 58.62,
     "regime": "RANGE",
     "stage": "Stage 0: no clear opportunity",
     "status": "NO TRADE",
     "direction": "NONE",
     "scores": {
      "structure": 100,
-     "volume": 37.44505591747189,
-     "momentum": 17.903225806451516,
+     "volume": 38.0739861153683,
+     "momentum": 45.5061728395061,
      "order_flow": 50.0,
-     "liquidity": 54.03225806451612,
+     "liquidity": 44.98765432098781,
      "htf": 55.59529892692897,
-     "accumulation": 30,
+     "accumulation": 15,
      "distribution": 15,
-     "volatility_pct": 46.5,
+     "volatility_pct": 31.0,
      "large_move_potential": null,
-     "continuation": 36.981193550284125,
-     "exhaustion_risk": 14.005376344086098,
+     "continuation": 46.391819293934454,
+     "exhaustion_risk": 13.236625514403006,
      "setup": 0.0
     },
     "levels": null,
@@ -123936,19 +123991,19 @@
      "high": 62.47,
      "low": 56.44,
      "mid": 59.455,
-     "position_pct": 37.47927031509129
+     "position_pct": 36.15257048092868
     },
     "breakout": "none",
     "notes": {
      "order_flow": "no order-flow data yet",
-     "atr": 0.620000000000001,
-     "funding": 4.07761498574e-05,
-     "oi": 163577081.70600006
+     "atr": 0.5785714285714302,
+     "funding": 4.02047931099e-05,
+     "oi": 163084711.40390006
     }
    },
    "desk": {
-    "price": 58.7,
-    "atr1h": 0.620000000000001,
+    "price": 58.62,
+    "atr1h": 0.5785714285714302,
     "atr4h": 1.5135714285714275,
     "derivs": {
      "crowding": "balanced",
@@ -123960,13 +124015,13 @@
      "liquidations": null,
      "bias": 0.0,
      "items": [
-      "Funding 0.0041% per 8h is normal: no obvious crowding",
+      "Funding 0.0040% per 8h is normal: no obvious crowding",
       "Open interest history is still being collected (needs a few hours of scans)",
       "Order-flow (taker buy/sell) history is still being collected"
      ]
     },
     "levels": {
-     "price": 58.7,
+     "price": 58.62,
      "resistance": [
       {
        "price": 58.8,
@@ -123975,9 +124030,9 @@
        ],
        "count": 1,
        "strength": "light",
-       "dist_pts": 0.1,
-       "dist_pct": 0.22,
-       "dist_atr1h": 0.21,
+       "dist_pts": 0.2,
+       "dist_pct": 0.36,
+       "dist_atr1h": 0.36,
        "side": "resistance"
       },
       {
@@ -123987,9 +124042,9 @@
        ],
        "count": 3,
        "strength": "strong",
-       "dist_pts": 0.7,
-       "dist_pct": 1.22,
-       "dist_atr1h": 1.15,
+       "dist_pts": 0.8,
+       "dist_pct": 1.35,
+       "dist_atr1h": 1.37,
        "side": "resistance"
       },
       {
@@ -124001,9 +124056,9 @@
        ],
        "count": 3,
        "strength": "strong",
-       "dist_pts": 1.7,
-       "dist_pct": 2.95,
-       "dist_atr1h": 2.79,
+       "dist_pts": 1.8,
+       "dist_pct": 3.09,
+       "dist_atr1h": 3.13,
        "side": "resistance"
       },
       {
@@ -124015,9 +124070,9 @@
        ],
        "count": 3,
        "strength": "strong",
-       "dist_pts": 3.8,
-       "dist_pct": 6.42,
-       "dist_atr1h": 6.08,
+       "dist_pts": 3.9,
+       "dist_pct": 6.57,
+       "dist_atr1h": 6.65,
        "side": "resistance"
       }
      ],
@@ -124029,9 +124084,21 @@
        ],
        "count": 1,
        "strength": "light",
-       "dist_pts": -0.4,
-       "dist_pct": -0.66,
-       "dist_atr1h": -0.63,
+       "dist_pts": -0.3,
+       "dist_pct": -0.53,
+       "dist_atr1h": -0.54,
+       "side": "support"
+      },
+      {
+       "price": 58.1,
+       "names": [
+        "7-day VWAP"
+       ],
+       "count": 1,
+       "strength": "light",
+       "dist_pts": -0.5,
+       "dist_pct": -0.86,
+       "dist_atr1h": -0.87,
        "side": "support"
       },
       {
@@ -124039,13 +124106,12 @@
        "names": [
         "Today's low",
         "Swing high",
-        "Swing low",
-        "7-day VWAP"
+        "Swing low"
        ],
-       "count": 4,
+       "count": 3,
        "strength": "strong",
        "dist_pts": -0.7,
-       "dist_pct": -1.22,
+       "dist_pct": -1.14,
        "dist_atr1h": -1.16,
        "side": "support"
       },
@@ -124057,26 +124123,14 @@
        "count": 1,
        "strength": "light",
        "dist_pts": -1.3,
-       "dist_pct": -2.28,
-       "dist_atr1h": -2.16,
-       "side": "support"
-      },
-      {
-       "price": 57.0,
-       "names": [
-        "Swing low"
-       ],
-       "count": 1,
-       "strength": "light",
-       "dist_pts": -1.7,
-       "dist_pct": -2.91,
-       "dist_atr1h": -2.76,
+       "dist_pct": -2.15,
+       "dist_atr1h": -2.18,
        "side": "support"
       }
      ],
      "vwap": {
       "vwap": 58.8,
-      "dev_atr": -0.21,
+      "dev_atr": -0.36,
       "note": "near VWAP (not stretched)"
      },
      "nearest_resistance": {
@@ -124086,9 +124140,9 @@
       ],
       "count": 1,
       "strength": "light",
-      "dist_pts": 0.1,
-      "dist_pct": 0.22,
-      "dist_atr1h": 0.21,
+      "dist_pts": 0.2,
+      "dist_pct": 0.36,
+      "dist_atr1h": 0.36,
       "side": "resistance"
      },
      "nearest_support": {
@@ -124098,9 +124152,9 @@
       ],
       "count": 1,
       "strength": "light",
-      "dist_pts": -0.4,
-      "dist_pct": -0.66,
-      "dist_atr1h": -0.63,
+      "dist_pts": -0.3,
+      "dist_pct": -0.53,
+      "dist_atr1h": -0.54,
       "side": "support"
      }
     },
@@ -124111,38 +124165,38 @@
      "rows": [
       {
        "points": 500,
-       "pct": 851.79,
+       "pct": 852.95,
        "atr4h_multiple": 330.34,
        "size_class": "VERY LARGE / EXTENDED",
-       "atr1h_multiple": 806.5
+       "atr1h_multiple": 864.2
       },
       {
        "points": 1000,
-       "pct": 1703.58,
+       "pct": 1705.9,
        "atr4h_multiple": 660.69,
        "size_class": "VERY LARGE / EXTENDED",
-       "atr1h_multiple": 1612.9
+       "atr1h_multiple": 1728.4
       },
       {
        "points": 2000,
-       "pct": 3407.16,
+       "pct": 3411.8,
        "atr4h_multiple": 1321.38,
        "size_class": "VERY LARGE / EXTENDED",
-       "atr1h_multiple": 3225.8
+       "atr1h_multiple": 3456.8
       },
       {
        "points": 5000,
-       "pct": 8517.89,
+       "pct": 8529.51,
        "atr4h_multiple": 3303.45,
        "size_class": "VERY LARGE / EXTENDED",
-       "atr1h_multiple": 8064.5
+       "atr1h_multiple": 8642.0
       },
       {
        "points": 10000,
-       "pct": 17035.78,
+       "pct": 17059.02,
        "atr4h_multiple": 6606.89,
        "size_class": "VERY LARGE / EXTENDED",
-       "atr1h_multiple": 16129.0
+       "atr1h_multiple": 17284.0
       }
      ],
      "typical_24h_points": null,
@@ -124171,43 +124225,43 @@
        "tf": "1H",
        "role": "Structure and key levels",
        "direction": "FLAT",
-       "strength": 0.06
+       "strength": 0.1
       },
       {
        "tf": "15m",
        "role": "Setup",
        "direction": "FLAT",
-       "strength": 0.05
+       "strength": 0.12
       },
       {
        "tf": "5m",
        "role": "Entry refinement",
        "direction": "FLAT",
-       "strength": 0.03
+       "strength": 0.1
       }
      ],
      "alignment": "MIXED (timeframes disagree: lower confidence)"
     }
    },
    "sr": {
-    "px": 58.7,
+    "px": 58.6,
     "tf": {
      "5m": {
       "atr": 0.2,
       "supports": [
        {
         "price": 58.6,
-        "touches": 28,
+        "touches": 29,
         "recent": false,
-        "dist_pct": -0.14,
-        "dist_atr": -0.5
+        "dist_pct": 0.0,
+        "dist_atr": 0.0
        },
        {
         "price": 58.5,
         "touches": 29,
         "recent": false,
-        "dist_pct": -0.39,
-        "dist_atr": -1.3
+        "dist_pct": -0.26,
+        "dist_atr": -0.9
        }
       ],
       "resistances": [
@@ -124215,15 +124269,15 @@
         "price": 58.8,
         "touches": 21,
         "recent": false,
-        "dist_pct": 0.09,
-        "dist_atr": 0.3
+        "dist_pct": 0.23,
+        "dist_atr": 0.8
        },
        {
         "price": 58.8,
-        "touches": 20,
+        "touches": 23,
         "recent": true,
-        "dist_pct": 0.24,
-        "dist_atr": 0.8
+        "dist_pct": 0.38,
+        "dist_atr": 1.3
        }
       ]
      },
@@ -124234,31 +124288,31 @@
         "price": 58.2,
         "touches": 21,
         "recent": false,
-        "dist_pct": -0.78,
-        "dist_atr": -1.5
+        "dist_pct": -0.65,
+        "dist_atr": -1.3
        },
        {
         "price": 58.0,
         "touches": 22,
         "recent": false,
-        "dist_pct": -1.16,
-        "dist_atr": -2.2
+        "dist_pct": -1.02,
+        "dist_atr": -2.0
        }
       ],
       "resistances": [
        {
         "price": 58.8,
-        "touches": 21,
+        "touches": 20,
         "recent": true,
-        "dist_pct": 0.16,
-        "dist_atr": 0.3
+        "dist_pct": 0.3,
+        "dist_atr": 0.6
        },
        {
         "price": 59.0,
         "touches": 21,
         "recent": false,
-        "dist_pct": 0.55,
-        "dist_atr": 1.0
+        "dist_pct": 0.68,
+        "dist_atr": 1.4
        }
       ]
      },
@@ -124266,34 +124320,34 @@
       "atr": 0.7,
       "supports": [
        {
-        "price": 58.2,
-        "touches": 27,
+        "price": 58.3,
+        "touches": 15,
         "recent": true,
-        "dist_pct": -0.9,
-        "dist_atr": -0.7
+        "dist_pct": -0.53,
+        "dist_atr": -0.5
        },
        {
-        "price": 57.3,
-        "touches": 32,
+        "price": 58.0,
+        "touches": 27,
         "recent": true,
-        "dist_pct": -2.37,
-        "dist_atr": -2.0
+        "dist_pct": -0.98,
+        "dist_atr": -0.9
        }
       ],
       "resistances": [
        {
-        "price": 59.4,
-        "touches": 29,
-        "recent": true,
-        "dist_pct": 1.14,
-        "dist_atr": 0.9
-       },
-       {
-        "price": 59.8,
+        "price": 58.7,
         "touches": 19,
         "recent": false,
-        "dist_pct": 1.81,
-        "dist_atr": 1.5
+        "dist_pct": 0.19,
+        "dist_atr": 0.2
+       },
+       {
+        "price": 59.4,
+        "touches": 24,
+        "recent": true,
+        "dist_pct": 1.28,
+        "dist_atr": 1.1
        }
       ]
      },
@@ -124304,15 +124358,15 @@
         "price": 58.5,
         "touches": 23,
         "recent": true,
-        "dist_pct": -0.32,
+        "dist_pct": -0.18,
         "dist_atr": -0.1
        },
        {
         "price": 56.7,
         "touches": 18,
         "recent": true,
-        "dist_pct": -3.45,
-        "dist_atr": -1.5
+        "dist_pct": -3.32,
+        "dist_atr": -1.4
        }
       ],
       "resistances": [
@@ -124320,14 +124374,14 @@
         "price": 60.9,
         "touches": 11,
         "recent": true,
-        "dist_pct": 3.73,
+        "dist_pct": 3.87,
         "dist_atr": 1.6
        },
        {
         "price": 61.6,
         "touches": 5,
         "recent": true,
-        "dist_pct": 4.89,
+        "dist_pct": 5.03,
         "dist_atr": 2.1
        }
       ]
@@ -124339,15 +124393,15 @@
         "price": 55.9,
         "touches": 8,
         "recent": true,
-        "dist_pct": -4.75,
+        "dist_pct": -4.62,
         "dist_atr": -0.7
        },
        {
         "price": 52.3,
         "touches": 2,
         "recent": true,
-        "dist_pct": -10.92,
-        "dist_atr": -1.7
+        "dist_pct": -10.8,
+        "dist_atr": -1.6
        }
       ],
       "resistances": [
@@ -124355,14 +124409,14 @@
         "price": 60.0,
         "touches": 4,
         "recent": false,
-        "dist_pct": 2.25,
-        "dist_atr": 0.3
+        "dist_pct": 2.39,
+        "dist_atr": 0.4
        },
        {
         "price": 63.2,
         "touches": 11,
         "recent": true,
-        "dist_pct": 7.6,
+        "dist_pct": 7.75,
         "dist_atr": 1.2
        }
       ]
@@ -124371,29 +124425,31 @@
     "zones": [
      {
       "lo": 58.5,
-      "hi": 58.6,
-      "mid": 58.5,
+      "hi": 58.8,
+      "mid": 58.7,
       "tfs": [
        "5m",
+       "15m",
+       "1H",
        "4H"
       ],
-      "score": 9.5,
-      "kind": "support"
-     },
-     {
-      "lo": 58.8,
-      "hi": 58.8,
-      "mid": 58.8,
-      "tfs": [
-       "5m",
-       "15m"
-      ],
-      "score": 8.0,
+      "score": 21.0,
       "kind": "resistance"
      },
      {
+      "lo": 58.0,
+      "hi": 58.0,
+      "mid": 58.0,
+      "tfs": [
+       "15m",
+       "1H"
+      ],
+      "score": 6.5,
+      "kind": "support"
+     },
+     {
       "lo": 58.2,
-      "hi": 58.2,
+      "hi": 58.3,
       "mid": 58.2,
       "tfs": [
        "15m",
@@ -124407,120 +124463,42 @@
   }
  },
  "universe": {
-  "ts": "2026-12-23T16:56:04+00:00",
-  "n_listed": 97,
-  "n_data": 97,
+  "ts": "2026-12-23T17:01:07+00:00",
+  "n_listed": 96,
+  "n_data": 96,
   "rows": [
    {
     "sym": "ETH",
-    "px": 1505.54,
-    "chg": 2.42,
-    "vol": 6980250354.09808
+    "px": 1503.2,
+    "chg": 2.34,
+    "vol": 6980198766.6688
    },
    {
     "sym": "ZEC",
-    "px": 700.96,
-    "chg": 16.02,
-    "vol": 2748801770.3744,
+    "px": 697.14,
+    "chg": 15.51,
+    "vol": 2740837657.7556,
     "verdict": "WAIT",
-    "net": 0.9,
+    "net": -11.1,
     "long": 2,
-    "short": 1,
+    "short": 2,
     "total": 7,
     "rb": 3,
     "rs": 2
    },
    {
     "sym": "SOL",
-    "px": 58.7,
-    "chg": 2.18,
-    "vol": 834669936.258
+    "px": 58.62,
+    "chg": 2.13,
+    "vol": 835164270.4223999
    },
    {
     "sym": "SOXL",
-    "px": 37.77,
-    "chg": 1.94,
-    "vol": 831284964.741,
+    "px": 37.85,
+    "chg": 2.44,
+    "vol": 831379104.2655,
     "verdict": "WAIT",
-    "net": -30.5,
-    "long": 0,
-    "short": 3,
-    "total": 7,
-    "rb": 2,
-    "rs": 2
-   },
-   {
-    "sym": "ANTHROPIC",
-    "px": 150.79,
-    "chg": 8.46,
-    "vol": 811495670.89021,
-    "verdict": "WAIT",
-    "net": 18.7,
-    "long": 3,
-    "short": 2,
-    "total": 7,
-    "rb": 2,
-    "rs": 2
-   },
-   {
-    "sym": "SNDK",
-    "px": 85.35,
-    "chg": -0.77,
-    "vol": 333203605.1289,
-    "verdict": "SHORT",
-    "net": -55.0,
-    "long": 0,
-    "short": 4,
-    "total": 7,
-    "rb": 2,
-    "rs": 2
-   },
-   {
-    "sym": "NVDA",
-    "px": 135.85,
-    "chg": 0.21,
-    "vol": 267715683.87849998,
-    "verdict": "WAIT",
-    "net": -22.7,
-    "long": 0,
-    "short": 2,
-    "total": 7,
-    "rb": 1,
-    "rs": 3
-   },
-   {
-    "sym": "XRP",
-    "px": 0.7634,
-    "chg": 3.16,
-    "vol": 250899425.7,
-    "verdict": "WAIT",
-    "net": 26.9,
-    "long": 3,
-    "short": 0,
-    "total": 7,
-    "rb": 3,
-    "rs": 2
-   },
-   {
-    "sym": "XAU",
-    "px": 3596.4,
-    "chg": -0.2,
-    "vol": 246976300.0764,
-    "verdict": "SHORT",
-    "net": -52.1,
-    "long": 0,
-    "short": 5,
-    "total": 7,
-    "rb": 2,
-    "rs": 2
-   },
-   {
-    "sym": "STRK",
-    "px": 0.05477,
-    "chg": 11.05,
-    "vol": 221041829.74294,
-    "verdict": "WAIT",
-    "net": 1.6,
+    "net": -6.8,
     "long": 1,
     "short": 1,
     "total": 7,
@@ -124528,77 +124506,25 @@
     "rs": 2
    },
    {
-    "sym": "HYPE",
-    "px": 67.143,
-    "chg": 3.86,
-    "vol": 209511781.76880002,
+    "sym": "ANTHROPIC",
+    "px": 151.02,
+    "chg": 9.79,
+    "vol": 806767246.92168,
     "verdict": "WAIT",
-    "net": 26.9,
+    "net": 30.3,
     "long": 3,
-    "short": 0,
-    "total": 7,
-    "rb": 3,
-    "rs": 2
-   },
-   {
-    "sym": "DOGE",
-    "px": 0.04869,
-    "chg": 2.79,
-    "vol": 208632971.9574,
-    "verdict": "WAIT",
-    "net": -9.7,
-    "long": 2,
     "short": 1,
-    "total": 7,
-    "rb": 3,
-    "rs": 2
-   },
-   {
-    "sym": "INIT",
-    "px": 0.20017,
-    "chg": 11.0,
-    "vol": 194021534.2426,
-    "verdict": "WAIT",
-    "net": 30.7,
-    "long": 2,
-    "short": 0,
     "total": 7,
     "rb": 2,
     "rs": 2
    },
    {
-    "sym": "HOME",
-    "px": 0.008566,
-    "chg": 26.27,
-    "vol": 183839838.601,
-    "verdict": "LONG",
-    "net": 47.4,
-    "long": 4,
-    "short": 1,
-    "total": 7,
-    "rb": 3,
-    "rs": 2
-   },
-   {
-    "sym": "SPCX",
-    "px": 157.63,
-    "chg": 6.29,
-    "vol": 134346857.31719998,
+    "sym": "SNDK",
+    "px": 85.45,
+    "chg": -0.62,
+    "vol": 333383177.2217,
     "verdict": "WAIT",
-    "net": 17.1,
-    "long": 3,
-    "short": 3,
-    "total": 7,
-    "rb": 2,
-    "rs": 2
-   },
-   {
-    "sym": "PEPE",
-    "px": 3.8494e-06,
-    "chg": -0.76,
-    "vol": 128832169.5798,
-    "verdict": "WAIT",
-    "net": -4.3,
+    "net": -12.4,
     "long": 1,
     "short": 2,
     "total": 7,
@@ -124606,26 +124532,156 @@
     "rs": 1
    },
    {
-    "sym": "MU",
-    "px": 764.59,
-    "chg": -0.81,
-    "vol": 110633649.85300002,
-    "verdict": "SHORT",
-    "net": -50.6,
+    "sym": "NVDA",
+    "px": 135.91,
+    "chg": 0.27,
+    "vol": 266502632.6962,
+    "verdict": "WAIT",
+    "net": -24.0,
     "long": 0,
-    "short": 4,
+    "short": 2,
     "total": 7,
     "rb": 2,
     "rs": 2
    },
    {
-    "sym": "BTW",
-    "px": 0.788,
-    "chg": -33.5,
-    "vol": 98935828.61600001,
-    "verdict": "SHORT",
-    "net": -52.5,
+    "sym": "XAU",
+    "px": 3600.7,
+    "chg": -0.05,
+    "vol": 249802422.4504,
+    "verdict": "WAIT",
+    "net": 16.8,
+    "long": 3,
+    "short": 2,
+    "total": 7,
+    "rb": 3,
+    "rs": 2
+   },
+   {
+    "sym": "XRP",
+    "px": 0.7623,
+    "chg": 3.29,
+    "vol": 249409514.4849,
+    "verdict": "WAIT",
+    "net": 8.9,
+    "long": 2,
+    "short": 1,
+    "total": 7,
+    "rb": 3,
+    "rs": 2
+   },
+   {
+    "sym": "STRK",
+    "px": 0.05433,
+    "chg": 10.09,
+    "vol": 219331431.06675002,
+    "verdict": "WAIT",
+    "net": 1.5,
     "long": 1,
+    "short": 1,
+    "total": 7,
+    "rb": 2,
+    "rs": 3
+   },
+   {
+    "sym": "HYPE",
+    "px": 66.993,
+    "chg": 3.43,
+    "vol": 209526181.31759998,
+    "verdict": "WAIT",
+    "net": 15.0,
+    "long": 2,
+    "short": 0,
+    "total": 7,
+    "rb": 3,
+    "rs": 2
+   },
+   {
+    "sym": "DOGE",
+    "px": 0.04862,
+    "chg": 2.7,
+    "vol": 208699041.5224,
+    "verdict": "WAIT",
+    "net": -32.4,
+    "long": 1,
+    "short": 3,
+    "total": 7,
+    "rb": 2,
+    "rs": 3
+   },
+   {
+    "sym": "INIT",
+    "px": 0.19478,
+    "chg": 9.16,
+    "vol": 188091928.73880002,
+    "verdict": "WAIT",
+    "net": 5.6,
+    "long": 2,
+    "short": 1,
+    "total": 7,
+    "rb": 1,
+    "rs": 3
+   },
+   {
+    "sym": "HOME",
+    "px": 0.008191,
+    "chg": 18.64,
+    "vol": 176386210.3635,
+    "verdict": "WAIT",
+    "net": 33.4,
+    "long": 4,
+    "short": 2,
+    "total": 7,
+    "rb": 2,
+    "rs": 2
+   },
+   {
+    "sym": "SPCX",
+    "px": 157.55,
+    "chg": 6.34,
+    "vol": 135003449.6115,
+    "verdict": "WAIT",
+    "net": 24.1,
+    "long": 3,
+    "short": 3,
+    "total": 7,
+    "rb": 2,
+    "rs": 3
+   },
+   {
+    "sym": "PEPE",
+    "px": 3.849e-06,
+    "chg": -0.66,
+    "vol": 128961076.014,
+    "verdict": "WAIT",
+    "net": -16.3,
+    "long": 0,
+    "short": 2,
+    "total": 7,
+    "rb": 2,
+    "rs": 2
+   },
+   {
+    "sym": "MU",
+    "px": 765.44,
+    "chg": -0.72,
+    "vol": 110693470.28480002,
+    "verdict": "WAIT",
+    "net": -22.3,
+    "long": 1,
+    "short": 3,
+    "total": 7,
+    "rb": 3,
+    "rs": 1
+   },
+   {
+    "sym": "BTW",
+    "px": 0.7808,
+    "chg": -32.69,
+    "vol": 98248064.0,
+    "verdict": "SHORT",
+    "net": -54.9,
+    "long": 0,
     "short": 4,
     "total": 7,
     "rb": 1,
@@ -124633,11 +124689,11 @@
    },
    {
     "sym": "WLD",
-    "px": 0.257,
-    "chg": 8.12,
-    "vol": 97173382.836,
+    "px": 0.2567,
+    "chg": 8.54,
+    "vol": 97350107.3527,
     "verdict": "WAIT",
-    "net": 34.2,
+    "net": 26.7,
     "long": 3,
     "short": 0,
     "total": 7,
@@ -124646,74 +124702,74 @@
    },
    {
     "sym": "RIVER",
-    "px": 1.1789,
-    "chg": 16.53,
-    "vol": 92799361.6623,
-    "verdict": "LONG",
-    "net": 56.7,
-    "long": 5,
-    "short": 0,
+    "px": 1.1792,
+    "chg": 16.73,
+    "vol": 93092159.67568001,
+    "verdict": "WAIT",
+    "net": 20.8,
+    "long": 3,
+    "short": 1,
     "total": 7,
-    "rb": 3,
-    "rs": 2
+    "rb": 2,
+    "rs": 3
    },
    {
     "sym": "SOXS",
-    "px": 38.25,
-    "chg": -1.19,
-    "vol": 86816721.15,
+    "px": 38.17,
+    "chg": -1.57,
+    "vol": 86556654.723,
     "verdict": "WAIT",
-    "net": 30.8,
-    "long": 3,
+    "net": 12.0,
+    "long": 1,
     "short": 0,
     "total": 7,
     "rb": 2,
-    "rs": 2
+    "rs": 3
    },
    {
     "sym": "NEAR",
-    "px": 2.157,
-    "chg": 4.25,
-    "vol": 85692758.907,
+    "px": 2.153,
+    "chg": 4.06,
+    "vol": 85595111.518,
     "verdict": "WAIT",
-    "net": 13.1,
-    "long": 3,
-    "short": 1,
+    "net": -11.0,
+    "long": 2,
+    "short": 2,
     "total": 7,
     "rb": 3,
     "rs": 2
    },
    {
     "sym": "SKHYNIX",
-    "px": 879.7,
-    "chg": 0.03,
-    "vol": 73016118.6926,
-    "verdict": "SHORT",
-    "net": -54.3,
-    "long": 0,
-    "short": 4,
+    "px": 880.1,
+    "chg": 0.19,
+    "vol": 72963183.7688,
+    "verdict": "WAIT",
+    "net": -7.4,
+    "long": 2,
+    "short": 2,
     "total": 7,
-    "rb": 2,
-    "rs": 2
+    "rb": 3,
+    "rs": 1
    },
    {
     "sym": "XAG",
-    "px": 41.51,
-    "chg": 0.22,
-    "vol": 64446158.3087,
+    "px": 41.62,
+    "chg": 0.56,
+    "vol": 64891735.59799999,
     "verdict": "WAIT",
-    "net": -16.5,
-    "long": 1,
-    "short": 3,
+    "net": -13.2,
+    "long": 0,
+    "short": 1,
     "total": 7,
     "rb": 2,
     "rs": 2
    },
    {
     "sym": "TRUMP",
-    "px": 0.7508,
-    "chg": 5.93,
-    "vol": 63131119.358,
+    "px": 0.7497,
+    "chg": 5.84,
+    "vol": 63093618.15372,
     "verdict": "WAIT",
     "net": 16.3,
     "long": 2,
@@ -124724,63 +124780,63 @@
    },
    {
     "sym": "KORU",
-    "px": 6.474,
-    "chg": 3.37,
-    "vol": 57104791.57266,
+    "px": 6.482,
+    "chg": 3.78,
+    "vol": 57160800.67418,
     "verdict": "WAIT",
-    "net": 0.0,
-    "long": 0,
-    "short": 0,
-    "total": 7,
-    "rb": 2,
-    "rs": 3
-   },
-   {
-    "sym": "CL",
-    "px": 81.63,
-    "chg": -3.06,
-    "vol": 49680336.357,
-    "verdict": "WAIT",
-    "net": -12.3,
+    "net": 4.3,
     "long": 1,
-    "short": 2,
-    "total": 7,
-    "rb": 2,
-    "rs": 2
-   },
-   {
-    "sym": "PUMP",
-    "px": 0.002596,
-    "chg": 3.76,
-    "vol": 48228327.04799999,
-    "verdict": "WAIT",
-    "net": 6.9,
-    "long": 2,
-    "short": 1,
+    "short": 0,
     "total": 7,
     "rb": 3,
     "rs": 2
    },
    {
-    "sym": "MSTR",
-    "px": 60.23,
-    "chg": 3.42,
-    "vol": 46273776.6396,
+    "sym": "CL",
+    "px": 81.73,
+    "chg": -2.97,
+    "vol": 49695803.905,
     "verdict": "WAIT",
-    "net": -26.4,
+    "net": 6.4,
+    "long": 2,
+    "short": 2,
+    "total": 7,
+    "rb": 3,
+    "rs": 2
+   },
+   {
+    "sym": "PUMP",
+    "px": 0.002582,
+    "chg": 3.36,
+    "vol": 47949302.11,
+    "verdict": "WAIT",
+    "net": -17.1,
     "long": 1,
     "short": 2,
     "total": 7,
     "rb": 2,
-    "rs": 3
+    "rs": 2
+   },
+   {
+    "sym": "MSTR",
+    "px": 60.1,
+    "chg": 3.3,
+    "vol": 46216332.656,
+    "verdict": "WAIT",
+    "net": -20.4,
+    "long": 2,
+    "short": 2,
+    "total": 7,
+    "rb": 3,
+    "rs": 2
    },
    {
     "sym": "ENA",
-    "px": 0.12344,
-    "chg": 6.03,
-    "vol": 45794795.752,
+    "px": 0.12292,
+    "chg": 5.6,
+    "vol": 45663668.8032,
     "verdict": "WAIT",
-    "net": 22.2,
+    "net": 34.9,
     "long": 3,
     "short": 0,
     "total": 7,
@@ -124789,25 +124845,25 @@
    },
    {
     "sym": "PIEVERSE",
-    "px": 3.9323,
-    "chg": 5.15,
-    "vol": 45267328.1441,
+    "px": 3.9188,
+    "chg": 5.05,
+    "vol": 45026369.3168,
     "verdict": "WAIT",
-    "net": -6.0,
-    "long": 1,
-    "short": 1,
+    "net": -24.0,
+    "long": 0,
+    "short": 2,
     "total": 7,
     "rb": 2,
     "rs": 3
    },
    {
     "sym": "SUI",
-    "px": 0.5636,
-    "chg": 2.27,
-    "vol": 42999302.3452,
+    "px": 0.5627,
+    "chg": 2.18,
+    "vol": 42878337.0247,
     "verdict": "WAIT",
-    "net": 6.4,
-    "long": 2,
+    "net": -5.6,
+    "long": 1,
     "short": 1,
     "total": 7,
     "rb": 3,
@@ -124815,89 +124871,50 @@
    },
    {
     "sym": "QQQ",
-    "px": 672.82,
-    "chg": 0.82,
-    "vol": 41679866.8164,
+    "px": 673.22,
+    "chg": 0.96,
+    "vol": 42121449.9908,
     "verdict": "WAIT",
-    "net": 9.3,
-    "long": 1,
-    "short": 1,
-    "total": 7,
-    "rb": 1,
-    "rs": 3
-   },
-   {
-    "sym": "UNI",
-    "px": 4.295,
-    "chg": 2.16,
-    "vol": 40352572.98,
-    "verdict": "WAIT",
-    "net": 12.0,
-    "long": 1,
+    "net": 36.1,
+    "long": 3,
     "short": 0,
     "total": 7,
-    "rb": 3,
+    "rb": 2,
     "rs": 2
    },
    {
     "sym": "MINIMAX",
-    "px": 31.86,
-    "chg": 11.05,
-    "vol": 40333192.488,
+    "px": 31.9,
+    "chg": 11.73,
+    "vol": 40382095.16,
     "verdict": "WAIT",
-    "net": 28.8,
+    "net": 35.1,
     "long": 3,
     "short": 0,
     "total": 7,
-    "rb": 1,
-    "rs": 3
-   },
-   {
-    "sym": "LTC",
-    "px": 42.08,
-    "chg": 0.94,
-    "vol": 39824903.344,
-    "verdict": "WAIT",
-    "net": -4.3,
-    "long": 1,
-    "short": 2,
-    "total": 7,
-    "rb": 3,
-    "rs": 1
-   },
-   {
-    "sym": "ONDO",
-    "px": 0.1574,
-    "chg": 6.86,
-    "vol": 36602708.92,
-    "verdict": "WAIT",
-    "net": -15.7,
-    "long": 1,
-    "short": 1,
-    "total": 7,
     "rb": 2,
-    "rs": 4
+    "rs": 2
    },
    {
-    "sym": "ADA",
-    "px": 0.1253,
-    "chg": 1.87,
-    "vol": 34944901.964,
+    "sym": "UNI",
+    "px": 4.283,
+    "chg": 2.0,
+    "vol": 40348087.160000004,
     "verdict": "WAIT",
-    "net": 18.0,
-    "long": 3,
-    "short": 1,
+    "net": 20.0,
+    "long": 1,
+    "short": 0,
     "total": 7,
     "rb": 3,
     "rs": 2
    },
    {
-    "sym": "FIL",
-    "px": 0.438,
-    "chg": 4.34,
-    "vol": 33382359.741600003,
+    "sym": "LTC",
+    "px": 42.11,
+    "chg": 0.98,
+    "vol": 39933654.136,
     "verdict": "WAIT",
-    "net": -20.0,
+    "net": -12.0,
     "long": 0,
     "short": 1,
     "total": 7,
@@ -124905,26 +124922,65 @@
     "rs": 2
    },
    {
-    "sym": "BNB",
-    "px": 449.2,
-    "chg": 1.7,
-    "vol": 32092878.384,
+    "sym": "ONDO",
+    "px": 0.1574,
+    "chg": 7.22,
+    "vol": 36599688.414000005,
     "verdict": "WAIT",
-    "net": 32.8,
-    "long": 3,
-    "short": 0,
+    "net": -3.7,
+    "long": 2,
+    "short": 1,
+    "total": 7,
+    "rb": 3,
+    "rs": 3
+   },
+   {
+    "sym": "ADA",
+    "px": 0.125,
+    "chg": 1.79,
+    "vol": 34872875.0,
+    "verdict": "WAIT",
+    "net": -15.4,
+    "long": 1,
+    "short": 2,
+    "total": 7,
+    "rb": 2,
+    "rs": 3
+   },
+   {
+    "sym": "FIL",
+    "px": 0.4382,
+    "chg": 4.51,
+    "vol": 33381775.6139,
+    "verdict": "WAIT",
+    "net": -14.0,
+    "long": 1,
+    "short": 1,
     "total": 7,
     "rb": 3,
     "rs": 2
    },
    {
-    "sym": "LINK",
-    "px": 7.656,
-    "chg": 1.42,
-    "vol": 31009030.192799997,
+    "sym": "BNB",
+    "px": 449.25,
+    "chg": 1.77,
+    "vol": 32107012.4775,
     "verdict": "WAIT",
-    "net": 26.9,
-    "long": 3,
+    "net": 2.4,
+    "long": 2,
+    "short": 1,
+    "total": 7,
+    "rb": 2,
+    "rs": 3
+   },
+   {
+    "sym": "LINK",
+    "px": 7.644,
+    "chg": 1.31,
+    "vol": 30955487.908800002,
+    "verdict": "WAIT",
+    "net": 14.9,
+    "long": 2,
     "short": 0,
     "total": 7,
     "rb": 3,
@@ -124932,9 +124988,9 @@
    },
    {
     "sym": "BCH",
-    "px": 180.67,
-    "chg": 2.53,
-    "vol": 26973425.755499996,
+    "px": 180.52,
+    "chg": 2.52,
+    "vol": 26982920.116,
     "verdict": "WAIT",
     "net": 0.0,
     "long": 0,
@@ -124945,76 +125001,76 @@
    },
    {
     "sym": "LIT",
-    "px": 2.302,
-    "chg": 2.89,
-    "vol": 26857666.502,
+    "px": 2.299,
+    "chg": 3.29,
+    "vol": 26810436.818,
     "verdict": "WAIT",
-    "net": -0.9,
-    "long": 2,
-    "short": 1,
+    "net": 28.9,
+    "long": 3,
+    "short": 0,
     "total": 7,
     "rb": 3,
     "rs": 2
    },
    {
     "sym": "O",
-    "px": 0.169,
-    "chg": -26.9,
-    "vol": 26541563.23,
-    "verdict": "WAIT",
-    "net": -13.6,
-    "long": 2,
-    "short": 3,
-    "total": 7,
-    "rb": 3,
-    "rs": 2
-   },
-   {
-    "sym": "ZHIPU",
-    "px": 58.91,
-    "chg": -3.46,
-    "vol": 26031131.359699998,
-    "verdict": "WAIT",
-    "net": -13.1,
-    "long": 1,
-    "short": 2,
-    "total": 7,
-    "rb": 3,
-    "rs": 2
-   },
-   {
-    "sym": "AAVE",
-    "px": 90.24,
-    "chg": 0.37,
-    "vol": 24863283.052799996,
-    "verdict": "WAIT",
-    "net": -2.0,
-    "long": 2,
-    "short": 3,
-    "total": 7,
-    "rb": 3,
-    "rs": 1
-   },
-   {
-    "sym": "TQQQ",
-    "px": 52.54,
-    "chg": 2.22,
-    "vol": 23577372.286000002,
-    "verdict": "WAIT",
-    "net": 4.3,
-    "long": 1,
-    "short": 1,
+    "px": 0.1677,
+    "chg": -26.99,
+    "vol": 26275121.963999998,
+    "verdict": "SHORT",
+    "net": -42.3,
+    "long": 0,
+    "short": 4,
     "total": 7,
     "rb": 1,
     "rs": 3
    },
    {
-    "sym": "ARB",
-    "px": 0.10517,
-    "chg": 4.87,
-    "vol": 23284057.98745,
+    "sym": "ZHIPU",
+    "px": 59.06,
+    "chg": -2.91,
+    "vol": 26107496.033400003,
     "verdict": "WAIT",
-    "net": 12.0,
+    "net": -23.4,
+    "long": 0,
+    "short": 3,
+    "total": 7,
+    "rb": 2,
+    "rs": 3
+   },
+   {
+    "sym": "AAVE",
+    "px": 90.3,
+    "chg": 0.62,
+    "vol": 24847590.935999997,
+    "verdict": "WAIT",
+    "net": -9.8,
+    "long": 0,
+    "short": 1,
+    "total": 7,
+    "rb": 3,
+    "rs": 2
+   },
+   {
+    "sym": "TQQQ",
+    "px": 52.67,
+    "chg": 2.69,
+    "vol": 23605466.789,
+    "verdict": "WAIT",
+    "net": 24.7,
+    "long": 2,
+    "short": 0,
+    "total": 7,
+    "rb": 2,
+    "rs": 2
+   },
+   {
+    "sym": "ARB",
+    "px": 0.10496,
+    "chg": 4.84,
+    "vol": 23337558.123519998,
+    "verdict": "WAIT",
+    "net": 4.3,
     "long": 1,
     "short": 0,
     "total": 7,
@@ -125023,37 +125079,102 @@
    },
    {
     "sym": "SKHY",
-    "px": 124.64,
-    "chg": -0.12,
-    "vol": 23155383.6304,
-    "verdict": "SHORT",
-    "net": -49.6,
+    "px": 124.73,
+    "chg": 0.03,
+    "vol": 23091590.445299998,
+    "verdict": "WAIT",
+    "net": -11.7,
     "long": 0,
-    "short": 4,
+    "short": 1,
     "total": 7,
-    "rb": 2,
-    "rs": 2
+    "rb": 3,
+    "rs": 1
    },
    {
     "sym": "TAO",
-    "px": 164.81,
-    "chg": 1.14,
-    "vol": 22901338.36,
+    "px": 164.72,
+    "chg": 1.16,
+    "vol": 22942956.017599996,
     "verdict": "WAIT",
-    "net": -16.3,
+    "net": -12.0,
     "long": 0,
-    "short": 2,
+    "short": 1,
     "total": 7,
     "rb": 3,
     "rs": 2
    },
    {
     "sym": "WLFI",
-    "px": 0.00655,
-    "chg": 8.73,
-    "vol": 22332525.710500002,
+    "px": 0.006544,
+    "chg": 9.6,
+    "vol": 22270073.95104,
     "verdict": "WAIT",
-    "net": 22.3,
+    "net": 10.3,
+    "long": 2,
+    "short": 1,
+    "total": 7,
+    "rb": 2,
+    "rs": 3
+   },
+   {
+    "sym": "SNXX",
+    "px": 14.196,
+    "chg": -1.16,
+    "vol": 22263254.6136,
+    "verdict": "WAIT",
+    "net": -2.4,
+    "long": 1,
+    "short": 1,
+    "total": 7,
+    "rb": 3,
+    "rs": 1
+   },
+   {
+    "sym": "ZHONGJI",
+    "px": 56.29,
+    "chg": -3.84,
+    "vol": 22087029.6712,
+    "verdict": "WAIT",
+    "net": -36.3,
+    "long": 0,
+    "short": 3,
+    "total": 7,
+    "rb": 3,
+    "rs": 2
+   },
+   {
+    "sym": "CRCL",
+    "px": 46.18,
+    "chg": 2.42,
+    "vol": 21813127.617999997,
+    "verdict": "WAIT",
+    "net": 14.9,
+    "long": 2,
+    "short": 0,
+    "total": 7,
+    "rb": 3,
+    "rs": 2
+   },
+   {
+    "sym": "AVAX",
+    "px": 5.673,
+    "chg": 1.81,
+    "vol": 19036346.0304,
+    "verdict": "WAIT",
+    "net": 3.7,
+    "long": 2,
+    "short": 1,
+    "total": 7,
+    "rb": 3,
+    "rs": 2
+   },
+   {
+    "sym": "VVV",
+    "px": 29.974,
+    "chg": 3.04,
+    "vol": 18161561.327,
+    "verdict": "WAIT",
+    "net": 31.7,
     "long": 3,
     "short": 0,
     "total": 7,
@@ -125061,131 +125182,66 @@
     "rs": 2
    },
    {
-    "sym": "SNXX",
-    "px": 14.158,
-    "chg": -1.49,
-    "vol": 22136140.6008,
-    "verdict": "WAIT",
-    "net": -41.3,
-    "long": 0,
-    "short": 3,
-    "total": 7,
-    "rb": 2,
-    "rs": 2
-   },
-   {
-    "sym": "ZHONGJI",
-    "px": 56.27,
-    "chg": -3.98,
-    "vol": 22074692.865000002,
-    "verdict": "SHORT",
-    "net": -46.9,
-    "long": 0,
-    "short": 4,
-    "total": 7,
-    "rb": 2,
-    "rs": 3
-   },
-   {
-    "sym": "CRCL",
-    "px": 46.34,
-    "chg": 2.52,
-    "vol": 21912953.356000002,
-    "verdict": "SHORT",
-    "net": -48.3,
-    "long": 0,
-    "short": 4,
-    "total": 7,
-    "rb": 2,
-    "rs": 3
-   },
-   {
-    "sym": "AVAX",
-    "px": 5.679,
-    "chg": 1.81,
-    "vol": 19130948.9541,
-    "verdict": "WAIT",
-    "net": -20.9,
-    "long": 2,
-    "short": 2,
+    "sym": "OKB",
+    "px": 81.16,
+    "chg": 2.19,
+    "vol": 16404907.322,
+    "verdict": "LONG",
+    "net": 36.4,
+    "long": 4,
+    "short": 0,
     "total": 7,
     "rb": 3,
     "rs": 2
    },
    {
-    "sym": "VVV",
-    "px": 30.01,
-    "chg": 2.9,
-    "vol": 18163165.371,
-    "verdict": "WAIT",
-    "net": 13.7,
-    "long": 1,
-    "short": 0,
-    "total": 7,
-    "rb": 2,
-    "rs": 3
-   },
-   {
-    "sym": "OKB",
-    "px": 81.23,
-    "chg": 2.11,
-    "vol": 16442266.3014,
-    "verdict": "WAIT",
-    "net": 13.7,
-    "long": 2,
-    "short": 0,
-    "total": 7,
-    "rb": 2,
-    "rs": 3
-   },
-   {
     "sym": "GOOGL",
-    "px": 288.36,
-    "chg": -0.15,
-    "vol": 16023905.676,
+    "px": 288.6,
+    "chg": 0.02,
+    "vol": 16063946.418,
     "verdict": "WAIT",
-    "net": -30.7,
+    "net": -17.9,
     "long": 1,
-    "short": 3,
+    "short": 2,
     "total": 7,
-    "rb": 1,
-    "rs": 2
+    "rb": 3,
+    "rs": 1
    },
    {
     "sym": "ALGO",
-    "px": 0.10795,
-    "chg": 3.35,
-    "vol": 15298948.193,
-    "verdict": "WAIT",
-    "net": -4.3,
-    "long": 2,
-    "short": 2,
+    "px": 0.10758,
+    "chg": 3.24,
+    "vol": 15224857.150799999,
+    "verdict": "LONG",
+    "net": 50.3,
+    "long": 5,
+    "short": 0,
     "total": 7,
-    "rb": 2,
+    "rb": 3,
     "rs": 2
    },
    {
     "sym": "INTC",
-    "px": 56.53,
-    "chg": 0.98,
-    "vol": 15014091.002999999,
+    "px": 56.56,
+    "chg": 1.14,
+    "vol": 14956686.808,
     "verdict": "WAIT",
-    "net": -7.3,
-    "long": 0,
-    "short": 1,
+    "net": 4.3,
+    "long": 1,
+    "short": 0,
     "total": 7,
-    "rb": 2,
-    "rs": 3
+    "rb": 3,
+    "rs": 2
    },
    {
     "sym": "TSLA",
-    "px": 391.45,
-    "chg": 0.37,
-    "vol": 14397981.1675,
+    "px": 391.69,
+    "chg": 0.69,
+    "vol": 14437454.4691,
     "verdict": "WAIT",
-    "net": 10.7,
+    "net": -1.3,
     "long": 1,
-    "short": 0,
+    "short": 1,
     "total": 7,
     "rb": 2,
     "rs": 2
@@ -125193,89 +125249,89 @@
    {
     "sym": "MMT",
     "px": 0.1472,
-    "chg": 6.9,
-    "vol": 14302163.968,
+    "chg": 6.36,
+    "vol": 14253025.663999999,
     "verdict": "WAIT",
-    "net": 27.1,
+    "net": 27.2,
     "long": 3,
-    "short": 0,
-    "total": 7,
-    "rb": 1,
-    "rs": 3
-   },
-   {
-    "sym": "UNITREE",
-    "px": 100.96,
-    "chg": -2.9,
-    "vol": 13081564.8896,
-    "verdict": "SHORT",
-    "net": -46.9,
-    "long": 0,
-    "short": 4,
-    "total": 7,
-    "rb": 2,
-    "rs": 4
-   },
-   {
-    "sym": "ALLO",
-    "px": 0.18308,
-    "chg": 4.73,
-    "vol": 12930735.350399999,
-    "verdict": "WAIT",
-    "net": 24.4,
-    "long": 2,
     "short": 0,
     "total": 7,
     "rb": 2,
     "rs": 2
    },
    {
+    "sym": "UNITREE",
+    "px": 101.01,
+    "chg": -2.87,
+    "vol": 13085153.5815,
+    "verdict": "WAIT",
+    "net": -10.3,
+    "long": 1,
+    "short": 2,
+    "total": 7,
+    "rb": 3,
+    "rs": 3
+   },
+   {
+    "sym": "ALLO",
+    "px": 0.18326,
+    "chg": 5.31,
+    "vol": 12969269.8828,
+    "verdict": "WAIT",
+    "net": 12.6,
+    "long": 1,
+    "short": 0,
+    "total": 7,
+    "rb": 3,
+    "rs": 2
+   },
+   {
     "sym": "SQQQ",
-    "px": 39.69,
-    "chg": -2.82,
-    "vol": 12063668.337,
+    "px": 39.61,
+    "chg": -3.2,
+    "vol": 12041150.847000001,
     "verdict": "WAIT",
     "net": -34.9,
     "long": 0,
     "short": 3,
     "total": 7,
-    "rb": 3,
-    "rs": 1
+    "rb": 2,
+    "rs": 2
    },
    {
     "sym": "BZ",
-    "px": 88.86,
-    "chg": -2.49,
-    "vol": 12022674.4716,
+    "px": 88.94,
+    "chg": -2.42,
+    "vol": 12032650.7982,
     "verdict": "WAIT",
     "net": 7.7,
     "long": 1,
     "short": 1,
     "total": 7,
-    "rb": 2,
+    "rb": 3,
     "rs": 2
    },
    {
     "sym": "MON",
-    "px": 0.008396,
-    "chg": 13.44,
-    "vol": 11958283.342440002,
+    "px": 0.008409,
+    "chg": 13.87,
+    "vol": 11996353.73556,
     "verdict": "WAIT",
-    "net": 14.3,
-    "long": 2,
+    "net": 21.3,
+    "long": 3,
     "short": 1,
     "total": 7,
-    "rb": 2,
-    "rs": 3
+    "rb": 3,
+    "rs": 2
    },
    {
     "sym": "USELESS",
-    "px": 0.11022,
-    "chg": 1.59,
-    "vol": 11425259.7096,
+    "px": 0.10951,
+    "chg": 1.63,
+    "vol": 11316537.8094,
     "verdict": "WAIT",
-    "net": 10.7,
-    "long": 1,
+    "net": 0.0,
+    "long": 0,
     "short": 0,
     "total": 7,
     "rb": 3,
@@ -125283,48 +125339,48 @@
    },
    {
     "sym": "SAMSUNG",
-    "px": 135.14,
-    "chg": 1.42,
-    "vol": 11298399.970999999,
+    "px": 135.23,
+    "chg": 1.61,
+    "vol": 11308300.4256,
     "verdict": "WAIT",
-    "net": -8.4,
-    "long": 0,
-    "short": 1,
-    "total": 7,
-    "rb": 2,
-    "rs": 3
-   },
-   {
-    "sym": "INJ",
-    "px": 4.928,
-    "chg": 2.35,
-    "vol": 10982959.68,
-    "verdict": "WAIT",
-    "net": 20.5,
-    "long": 2,
+    "net": 23.8,
+    "long": 3,
     "short": 0,
     "total": 7,
     "rb": 3,
     "rs": 2
    },
    {
-    "sym": "DOT",
-    "px": 0.5429,
-    "chg": 3.51,
-    "vol": 10108573.239400001,
+    "sym": "INJ",
+    "px": 4.92,
+    "chg": 2.24,
+    "vol": 10970257.824000001,
     "verdict": "WAIT",
-    "net": 5.1,
-    "long": 2,
+    "net": 0.0,
+    "long": 0,
+    "short": 0,
+    "total": 7,
+    "rb": 2,
+    "rs": 3
+   },
+   {
+    "sym": "DOT",
+    "px": 0.543,
+    "chg": 3.53,
+    "vol": 10091722.332,
+    "verdict": "WAIT",
+    "net": -7.0,
+    "long": 1,
     "short": 1,
     "total": 7,
-    "rb": 3,
-    "rs": 2
+    "rb": 2,
+    "rs": 3
    },
    {
     "sym": "OP",
-    "px": 0.06299,
-    "chg": 5.11,
-    "vol": 9852548.91407,
+    "px": 0.0631,
+    "chg": 5.47,
+    "vol": 9870178.7927,
     "verdict": "WAIT",
     "net": 4.3,
     "long": 1,
@@ -125335,25 +125391,51 @@
    },
    {
     "sym": "USAR",
-    "px": 6.738,
-    "chg": 24.89,
-    "vol": 9484484.2656,
+    "px": 6.699,
+    "chg": 23.92,
+    "vol": 9601974.805499999,
     "verdict": "WAIT",
-    "net": 16.0,
+    "net": 31.5,
     "long": 3,
-    "short": 3,
+    "short": 2,
+    "total": 7,
+    "rb": 3,
+    "rs": 2
+   },
+   {
+    "sym": "TRX",
+    "px": 0.28262,
+    "chg": 1.48,
+    "vol": 9445909.342999998,
+    "verdict": "WAIT",
+    "net": 23.9,
+    "long": 3,
+    "short": 1,
     "total": 7,
     "rb": 2,
     "rs": 3
    },
    {
-    "sym": "TRX",
-    "px": 0.28268,
-    "chg": 1.52,
-    "vol": 9458255.1364,
+    "sym": "XPL",
+    "px": 0.02399,
+    "chg": 7.72,
+    "vol": 9298385.3378,
     "verdict": "WAIT",
-    "net": 29.9,
-    "long": 3,
+    "net": -7.7,
+    "long": 1,
+    "short": 1,
+    "total": 7,
+    "rb": 2,
+    "rs": 3
+   },
+   {
+    "sym": "KAITO",
+    "px": 0.1104,
+    "chg": 9.42,
+    "vol": 9290403.8736,
+    "verdict": "WAIT",
+    "net": 16.3,
+    "long": 2,
     "short": 0,
     "total": 7,
     "rb": 3,
@@ -125361,51 +125443,25 @@
    },
    {
     "sym": "PONS",
-    "px": 0.1316,
-    "chg": 2.28,
-    "vol": 9312191.027999999,
+    "px": 0.13104,
+    "chg": 2.27,
+    "vol": 9280923.7248,
     "verdict": "WAIT",
-    "net": -2.0,
-    "long": 2,
-    "short": 2,
-    "total": 7,
-    "rb": 3,
-    "rs": 2
-   },
-   {
-    "sym": "XPL",
-    "px": 0.02407,
-    "chg": 7.89,
-    "vol": 9309807.5978,
-    "verdict": "WAIT",
-    "net": 16.3,
-    "long": 2,
-    "short": 0,
-    "total": 7,
-    "rb": 3,
-    "rs": 2
-   },
-   {
-    "sym": "KAITO",
-    "px": 0.1107,
-    "chg": 9.71,
-    "vol": 9301547.795400001,
-    "verdict": "WAIT",
-    "net": 22.3,
-    "long": 3,
-    "short": 0,
+    "net": -36.6,
+    "long": 0,
+    "short": 3,
     "total": 7,
     "rb": 3,
     "rs": 2
    },
    {
     "sym": "XLM",
-    "px": 0.11381,
+    "px": 0.11371,
     "chg": 3.01,
-    "vol": 9070087.95,
+    "vol": 9091593.2191,
     "verdict": "WAIT",
-    "net": 16.3,
-    "long": 2,
+    "net": 4.3,
+    "long": 1,
     "short": 0,
     "total": 7,
     "rb": 3,
@@ -125413,24 +125469,76 @@
    },
    {
     "sym": "CYPH",
-    "px": 10.196,
-    "chg": 16.16,
-    "vol": 8998897.836,
+    "px": 10.1459,
+    "chg": 15.23,
+    "vol": 8959692.101499999,
     "verdict": "WAIT",
-    "net": -14.0,
+    "net": -24.7,
     "long": 0,
-    "short": 1,
+    "short": 2,
     "total": 7,
-    "rb": 3,
-    "rs": 2
+    "rb": 2,
+    "rs": 3
    },
    {
     "sym": "SPY",
-    "px": 730.93,
-    "chg": 0.41,
-    "vol": 8077339.3160999995,
+    "px": 731.31,
+    "chg": 0.51,
+    "vol": 8080419.704399999,
     "verdict": "WAIT",
-    "net": -3.2,
+    "net": 39.7,
+    "long": 3,
+    "short": 0,
+    "total": 7,
+    "rb": 2,
+    "rs": 2
+   },
+   {
+    "sym": "META",
+    "px": 728.58,
+    "chg": -0.65,
+    "vol": 7903213.2636,
+    "verdict": "WAIT",
+    "net": 7.7,
+    "long": 2,
+    "short": 2,
+    "total": 7,
+    "rb": 3,
+    "rs": 1
+   },
+   {
+    "sym": "CRML",
+    "px": 3.4118,
+    "chg": 38.66,
+    "vol": 7795451.2299999995,
+    "verdict": "WAIT",
+    "net": 25.7,
+    "long": 3,
+    "short": 2,
+    "total": 7,
+    "rb": 3,
+    "rs": 1
+   },
+   {
+    "sym": "MEME",
+    "px": 0.000363,
+    "chg": 1.4,
+    "vol": 7715899.1415,
+    "verdict": "WAIT",
+    "net": 27.2,
+    "long": 3,
+    "short": 0,
+    "total": 7,
+    "rb": 2,
+    "rs": 3
+   },
+   {
+    "sym": "SHIB",
+    "px": 3.153e-06,
+    "chg": 1.84,
+    "vol": 7410589.228800001,
+    "verdict": "WAIT",
+    "net": -12.4,
     "long": 1,
     "short": 2,
     "total": 7,
@@ -125438,75 +125546,23 @@
     "rs": 3
    },
    {
-    "sym": "META",
-    "px": 727.74,
-    "chg": -0.71,
-    "vol": 7910613.851400001,
-    "verdict": "WAIT",
-    "net": -28.9,
-    "long": 0,
-    "short": 3,
-    "total": 7,
-    "rb": 1,
-    "rs": 2
-   },
-   {
-    "sym": "MEME",
-    "px": 0.0003624,
-    "chg": 1.74,
-    "vol": 7767189.497040001,
-    "verdict": "LONG",
-    "net": 43.9,
-    "long": 5,
-    "short": 0,
-    "total": 7,
-    "rb": 3,
-    "rs": 2
-   },
-   {
-    "sym": "CRML",
-    "px": 3.4095,
-    "chg": 38.6,
-    "vol": 7623836.3415,
-    "verdict": "WAIT",
-    "net": 31.4,
-    "long": 4,
-    "short": 2,
-    "total": 7,
-    "rb": 3,
-    "rs": 1
-   },
-   {
     "sym": "AMD",
-    "px": 474.97,
-    "chg": 0.69,
-    "vol": 7421819.473900001,
+    "px": 475.82,
+    "chg": 1.05,
+    "vol": 7399177.053400001,
     "verdict": "WAIT",
-    "net": -20.9,
-    "long": 0,
+    "net": -18.4,
+    "long": 1,
     "short": 2,
     "total": 7,
     "rb": 1,
     "rs": 3
    },
    {
-    "sym": "SHIB",
-    "px": 3.154e-06,
-    "chg": 1.77,
-    "vol": 7417129.332,
-    "verdict": "WAIT",
-    "net": 26.9,
-    "long": 3,
-    "short": 0,
-    "total": 7,
-    "rb": 3,
-    "rs": 2
-   },
-   {
     "sym": "ASTER",
-    "px": 0.4013,
-    "chg": 2.95,
-    "vol": 7376658.8778,
+    "px": 0.4012,
+    "chg": 2.9,
+    "vol": 7350828.526,
     "verdict": "WAIT",
     "net": 25.8,
     "long": 3,
@@ -125517,50 +125573,50 @@
    },
    {
     "sym": "RESOLV",
-    "px": 0.008046,
-    "chg": 1.84,
-    "vol": 6928701.38244,
+    "px": 0.008043,
+    "chg": 2.5,
+    "vol": 6911442.23364,
     "verdict": "WAIT",
-    "net": -12.3,
+    "net": -18.6,
     "long": 1,
-    "short": 1,
+    "short": 2,
     "total": 7,
     "rb": 2,
     "rs": 3
    },
    {
     "sym": "DGAI",
-    "px": 0.7316,
-    "chg": 0.27,
-    "vol": 6705684.648,
+    "px": 0.735,
+    "chg": 0.96,
+    "vol": 6726176.1,
     "verdict": "WAIT",
-    "net": 1.3,
-    "long": 1,
-    "short": 1,
+    "net": 16.3,
+    "long": 2,
+    "short": 0,
     "total": 7,
-    "rb": 1,
-    "rs": 2
+    "rb": 3,
+    "rs": 1
    },
    {
     "sym": "AAPL",
-    "px": 341.89,
-    "chg": -0.05,
-    "vol": 6026659.1372,
+    "px": 342.17,
+    "chg": -0.03,
+    "vol": 5975533.6988,
     "verdict": "WAIT",
-    "net": -24.3,
-    "long": 0,
-    "short": 2,
+    "net": 23.9,
+    "long": 2,
+    "short": 0,
     "total": 7,
-    "rb": 2,
+    "rb": 3,
     "rs": 2
    },
    {
     "sym": "GRAM",
-    "px": 0.7129,
-    "chg": 0.69,
-    "vol": 5855453.3401,
+    "px": 0.7151,
+    "chg": 1.03,
+    "vol": 5869424.2387,
     "verdict": "WAIT",
-    "net": -30.4,
+    "net": -32.6,
     "long": 0,
     "short": 3,
     "total": 7,
@@ -125569,24 +125625,24 @@
    },
    {
     "sym": "DASH",
-    "px": 28.79,
-    "chg": 4.81,
-    "vol": 5803423.1345999995,
-    "verdict": "WAIT",
-    "net": 14.1,
-    "long": 2,
+    "px": 28.75,
+    "chg": 4.74,
+    "vol": 5794958.100000001,
+    "verdict": "LONG",
+    "net": 36.9,
+    "long": 4,
     "short": 0,
     "total": 7,
-    "rb": 2,
-    "rs": 3
+    "rb": 3,
+    "rs": 2
    },
    {
     "sym": "HBAR",
-    "px": 0.04472,
-    "chg": 1.47,
-    "vol": 5684353.3864,
+    "px": 0.04466,
+    "chg": 1.5,
+    "vol": 5676028.7584,
     "verdict": "WAIT",
-    "net": -31.6,
+    "net": -32.0,
     "long": 0,
     "short": 2,
     "total": 7,
@@ -125595,50 +125651,37 @@
    },
    {
     "sym": "EDEN",
-    "px": 0.05752,
-    "chg": -4.99,
-    "vol": 5511406.26432,
+    "px": 0.05771,
+    "chg": -4.01,
+    "vol": 5519611.835109999,
     "verdict": "WAIT",
     "net": -44.3,
     "long": 0,
     "short": 3,
     "total": 7,
-    "rb": 3,
-    "rs": 2
-   },
-   {
-    "sym": "ETC",
-    "px": 4.848,
-    "chg": 1.57,
-    "vol": 5497866.6432,
-    "verdict": "WAIT",
-    "net": -14.0,
-    "long": 1,
-    "short": 1,
-    "total": 7,
-    "rb": 3,
-    "rs": 2
-   },
-   {
-    "sym": "BASED",
-    "px": 0.0606,
-    "chg": 6.73,
-    "vol": 5192149.218,
-    "verdict": "WAIT",
-    "net": 7.3,
-    "long": 2,
-    "short": 1,
-    "total": 7,
     "rb": 2,
     "rs": 3
    },
    {
-    "sym": "PENGU",
-    "px": 0.003174,
-    "chg": 4.24,
-    "vol": 5145737.0448,
+    "sym": "ETC",
+    "px": 4.843,
+    "chg": 1.55,
+    "vol": 5490140.0634,
     "verdict": "WAIT",
-    "net": 5.8,
+    "net": -20.0,
+    "long": 0,
+    "short": 1,
+    "total": 7,
+    "rb": 2,
+    "rs": 2
+   },
+   {
+    "sym": "BASED",
+    "px": 0.06054,
+    "chg": 6.21,
+    "vol": 5167994.6784,
+    "verdict": "WAIT",
+    "net": 7.4,
     "long": 2,
     "short": 1,
     "total": 7,
@@ -125646,17 +125689,17 @@
     "rs": 2
    },
    {
-    "sym": "GALA",
-    "px": 0.000804,
-    "chg": 7.77,
-    "vol": 5058573.1506,
+    "sym": "PENGU",
+    "px": 0.003174,
+    "chg": 4.27,
+    "vol": 5140899.5514,
     "verdict": "WAIT",
-    "net": -3.7,
-    "long": 2,
-    "short": 1,
+    "net": 4.3,
+    "long": 1,
+    "short": 0,
     "total": 7,
-    "rb": 2,
-    "rs": 4
+    "rb": 3,
+    "rs": 2
    }
   ]
  },
