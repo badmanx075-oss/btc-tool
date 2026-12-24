@@ -334,3 +334,12 @@ Band bucket ke shadow results "jo pehle khatam hue" us order me ginte the, isliy
 3. **Notes/Chat hamesha rahe:** Streamlit ki disk temporary hai. Free hal: PRIVATE GitHub repo (jaise `btc-tool-data`) + token. Steps: (a) GitHub me naya PRIVATE repo banao. (b) Settings -> Developer settings -> Fine-grained tokens -> sirf us repo, Contents = Read and write. (c) Streamlit Secrets me: `GH_TOKEN = "..."`, `DATA_REPO = "badmanx075-oss/btc-tool-data"` (optional `DATA_KEY`, warna NOTES_PIN se encrypt). Repo private na ho to kuch store nahi hota. Token kabhi repo me mat likhna.
 4. **Telegram par file:** Notes me "📎 Notes ki file Telegram par bhejo"; Chat tab me "💾 Chat history" expander me Download + "📎 File Telegram par bhejo" (TG_TOKEN / TG_CHAT_ID secrets chahiye).
 5. **Wallet me kitna bacha:** Strategy Wallets tab ke upar table: har strategy ka equity, free (bacha), trades me laga, return, max DD + total.
+
+
+## V15 by market type (23 Dec) -> action
+Backtest (24 mahine, 10 coins, fees ke baad): koi cell multiple-testing ke baad pakka positive nahi. Saaf negative: vwap_profile (har market), vol_squeeze (trend me -0.25R / -0.51R), breakout_retest (-0.06R). `regime_router.manual_block`: momentum_accel DOWNTREND me (n=366, -0.14R, t=-2.0), zscore_reversion SIDEWAYS me (n=773, -0.10R, t=-2.0). Baaki live data se router khud tay karega.
+
+## 24 Dec - losses ke baad safai
+- Live data: session_breakout (LONG/SHORT) aur trend_pullback ka auto-gate band hai; session_breakout SHORT 16 Dec ko 20 shadow (+0.45R) par reopen hua, phir 23 Dec ko dobara band (20 trade, -0.29R) -> reopen rule dhila tha.
+- Badlav: auto-gate reopen ab 30 shadow, avg >= +0.20R, z >= 2.0. zscore_reversion band (backtest -0.067R, live 0/4).
+- Koi strategy "sirf profit" ki guarantee nahi deti; ye sirf proven-loser ko roakta hai.
